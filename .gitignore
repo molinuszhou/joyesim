@@ -1,0 +1,13 @@
+.gradle/
+**/build/
+.idea/
+*.iml
+local.properties
+*.jks
+*.keystore
+.env
+.env.*
+node_modules/
+dist/.vite/
+backend/logs/
+backend/.cache/

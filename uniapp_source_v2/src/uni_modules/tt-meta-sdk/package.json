@@ -1,0 +1,123 @@
+{
+	"id": "tt-meta-sdk",
+	"displayName": "【Android+iOS】Facebook授权登录",
+	"version": "1.0.1",
+	"description": "Facebook授权登录功能",
+	"keywords": [
+        "facebook授权",
+        "facebook登录",
+        "facebook授权登录"
+    ],
+	"repository": "",
+	"engines": {
+		"HBuilderX": "^3.6.8",
+		"uni-app": "^4.36",
+		"uni-app-x": "^4.36"
+	},
+	"dcloudext": {
+		"type": "uts",
+		"sale": {
+			"regular": {
+				"price": "9.99"
+			},
+			"sourcecode": {
+				"price": "199.99"
+			}
+		},
+		"contact": {
+			"qq": "3914078257"
+		},
+		"declaration": {
+			"ads": "无",
+			"data": "无",
+			"permissions": "无"
+		},
+		"npmurl": "",
+		"darkmode": "x",
+		"i18n": "x",
+		"widescreen": "x"
+	},
+	"uni_modules": {
+		"dependencies": [],
+		"encrypt": [],
+		"platforms": {
+			"cloud": {
+				"tcb": "x",
+				"aliyun": "x",
+				"alipay": "x"
+			},
+			"client": {
+				"uni-app": {
+					"vue": {
+						"vue2": {
+                            "extVersion": "1.0.0",
+                            "minVersion": ""
+                        },
+						"vue3": {
+                            "extVersion": "1.0.0",
+                            "minVersion": ""
+                        }
+					},
+					"web": {
+						"safari": "x",
+						"chrome": "x"
+					},
+					"app": {
+						"vue": {
+                            "extVersion": "1.0.0",
+                            "minVersion": ""
+                        },
+						"nvue": {
+                            "extVersion": "1.0.0",
+                            "minVersion": ""
+                        },
+						"android": {
+                            "extVersion": "1.0.0",
+                            "minVersion": "21"
+                        },
+						"ios": {
+                            "extVersion": "1.0.0",
+                            "minVersion": "13"
+                        },
+						"harmony": "x"
+					},
+					"mp": {
+						"weixin": "x",
+						"alipay": "x",
+						"toutiao": "x",
+						"baidu": "x",
+						"kuaishou": "x",
+						"jd": "x",
+						"harmony": "x",
+						"qq": "x",
+						"lark": "x"
+					},
+					"quickapp": {
+						"huawei": "x",
+						"union": "x"
+					}
+				},
+				"uni-app-x": {
+					"web": {
+						"safari": "x",
+						"chrome": "x"
+					},
+					"app": {
+						"android": {
+                            "extVersion": "1.0.0",
+                            "minVersion": "21"
+                        },
+						"ios": {
+                            "extVersion": "1.0.0",
+                            "minVersion": "13"
+                        },
+						"harmony": "x"
+					},
+					"mp": {
+						"weixin": "x"
+					}
+				}
+			}
+		}
+	}
+}

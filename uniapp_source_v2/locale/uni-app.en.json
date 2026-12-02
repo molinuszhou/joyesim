@@ -1,0 +1,15 @@
+{
+  "privacy.camera": "This app needs camera access to scan QR codes",
+  "privacy.photoLibrary": "This app needs photo library access to save screenshots",
+  "privacy.photoLibraryAdd": "This app needs photo library access to save screenshots",
+  "privacy.localNetwork": "This app needs local network access",
+  "privacy.bluetooth": "Access Bluetooth permission for device data transmission",
+  "privacy.userTracking": "Please rest assured, enabling this permission will not obtain your privacy information from other sites. This permission is only used to identify devices and ensure service security and browsing experience",
+  "privacy.location": "Always allow access to your location information",
+  "privacy.contacts": "Contacts",
+  "privacy.contactsAlways": "Always get",
+  "privacy.locationWhenInUse": "Location during user use",
+  "privacy.microphone": "Access microphone",
+  "profile.appleEmailEditBlocked": "Email editing is not supported for Apple sign-in users",
+  "profile.applePasswordEditBlocked": "Password changes are not supported for Apple sign-in users"
+}

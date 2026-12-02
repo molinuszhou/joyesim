@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>JoyeSIM - 全球移动数据连接解决方案</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+         .header .description {
+             font-size: 1.1rem;
+             max-width: 800px;
+             margin: 0 auto;
+             opacity: 0.95;
+         }
+
+         .header-content {
+             display: flex;
+             justify-content: space-between;
+             align-items: flex-start;
+             position: relative;
+         }
+
+         .header-text {
+             flex: 1;
+             text-align: center;
+         }
+
+         .language-selector {
+             position: absolute;
+             top: 0;
+             right: 0;
+         }
+
+         .language-selector select {
+             background: rgba(255, 255, 255, 0.2);
+             border: 2px solid rgba(255, 255, 255, 0.3);
+             border-radius: 8px;
+             color: white;
+             padding: 8px 12px;
+             font-size: 14px;
+             font-weight: 500;
+             cursor: pointer;
+             backdrop-filter: blur(10px);
+             transition: all 0.3s ease;
+         }
+
+         .language-selector select:hover {
+             background: rgba(255, 255, 255, 0.3);
+             border-color: rgba(255, 255, 255, 0.5);
+         }
+
+         .language-selector select:focus {
+             outline: none;
+             background: rgba(255, 255, 255, 0.3);
+             border-color: rgba(255, 255, 255, 0.7);
+         }
+
+         .language-selector select option {
+             background: #2c3e50;
+             color: white;
+         }
+
+        /* Product Info Section */
+        .product-info {
+            padding: 25px 0;
+            background: white;
+        }
+
+         .section-title {
+             text-align: center;
+             font-size: 2.5rem;
+             font-weight: 600;
+             margin-bottom: 30px;
+             color: #2c3e50;
+         }
+
+         .info-grid {
+             display: grid;
+             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+             gap: 40px;
+             margin-bottom: 30px;
+         }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+         /* Screenshots Section */
+         .screenshots {
+             padding: 25px 0;
+             background: #f8f9fa;
+         }
+
+         .screenshot-grid {
+             display: grid;
+             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+             gap: 30px;
+             margin-top: 30px;
+         }
+
+        .screenshot-item {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .screenshot-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .screenshot-item p {
+            margin-top: 15px;
+            color: #666;
+            font-weight: 500;
+        }
+
+         /* Features Section */
+         .features {
+             padding: 25px 0;
+             background: white;
+         }
+
+         .features-grid {
+             display: grid;
+             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+             gap: 40px;
+             margin-top: 30px;
+         }
+
+        .feature-item {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .feature-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+         /* Company Info Section */
+         .company-info {
+             background: #2c3e50;
+             color: white;
+             padding: 25px 0;
+         }
+
+         .company-content {
+             display: grid;
+             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+             gap: 40px;
+         }
+
+         @media (max-width: 768px) {
+             .company-content {
+                 grid-template-columns: 1fr;
+                 gap: 30px;
+             }
+         }
+
+         .company-section {
+             background: rgba(255,255,255,0.1);
+             padding: 25px;
+             border-radius: 15px;
+             backdrop-filter: blur(10px);
+         }
+
+         .company-section h3 {
+             font-size: 1.5rem;
+             margin-bottom: 20px;
+             color: #ecf0f1;
+         }
+
+         .company-section p {
+             margin-bottom: 10px;
+             opacity: 0.9;
+         }
+
+         .contact-info {
+             background: rgba(255,255,255,0.15);
+             padding: 20px;
+             border-radius: 10px;
+             margin-top: 15px;
+         }
+
+         .contact-info h4 {
+             margin-bottom: 15px;
+             color: #ecf0f1;
+             font-size: 1.1rem;
+         }
+
+         .contact-info p {
+             margin-bottom: 8px;
+         }
+
+        /* Footer */
+        .footer {
+            background: #1a252f;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* Responsive Design */
+         @media (max-width: 768px) {
+             .header h1 {
+                 font-size: 2rem;
+             }
+             
+             .header .subtitle {
+                 font-size: 1.1rem;
+             }
+             
+             .section-title {
+                 font-size: 2rem;
+             }
+             
+             .screenshot-grid {
+                 grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                 gap: 20px;
+             }
+             
+             .info-grid {
+                 grid-template-columns: 1fr;
+             }
+             
+             .features-grid {
+                 grid-template-columns: 1fr;
+             }
+
+             .header-content {
+                 flex-direction: column;
+                 align-items: center;
+             }
+
+             .language-selector {
+                 position: static;
+                 margin-top: 20px;
+             }
+
+             .language-selector select {
+                 font-size: 16px;
+                 padding: 10px 15px;
+             }
+         }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .header {
+                padding: 40px 0;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .product-info, .screenshots, .features, .company-info {
+                padding: 25px 0;
+            }
+            
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1 class="fade-in">JoyeSIM</h1>
+                    <p class="subtitle fade-in" data-lang="subtitle">Travel mobile data, including call and SMS functions</p>
+                    <p class="description fade-in" data-lang="description">
+                        Find and purchase eSIMs applicable to over 200 countries/regions worldwide. Using JoyeSIM (data SIM), 
+                        you can install eSIM and get online in just a few minutes, staying connected anytime, anywhere in over 200 
+                        countries and regions globally, with no roaming fees, achieving economical global connectivity.
+                    </p>
+                </div>
+                <div class="language-selector">
+                    <select id="languageSelect" onchange="changeLanguage()">
+                        <option value="en">English</option>
+                        <option value="zh">中文简体</option>
+                        <option value="zh-tw">中文繁體</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Information Section -->
+    <section class="product-info">
+        <div class="container">
+            <h2 class="section-title" data-lang="product-intro">Product Introduction</h2>
+            <div class="info-grid">
+                <div class="info-card fade-in">
+                    <h3 data-lang="what-is-esim">What is eSIM?</h3>
+                    <p data-lang="esim-desc">
+                        eSIM is an electronic SIM card, a data file that can be downloaded to mobile terminals, enabling electronic devices to connect to the internet, make calls and send SMS, functionally similar to ordinary SIM cards. Any device that can connect to a mobile network can use eSIM, provided the hardware supports it.
+                    </p>
+                </div>
+                <div class="info-card fade-in">
+                    <h3 data-lang="tech-advantage">Technical Advantages</h3>
+                    <p data-lang="tech-desc">
+                        The eSIM solution integrated into hardware only occupies 1/3 of the space of a Nano SIM card and will develop towards smaller sizes. This innovative technology provides more flexible and convenient connection methods for mobile devices.
+                    </p>
+                </div>
+                <div class="info-card fade-in">
+                    <h3 data-lang="joyesim-packages">JoyeSIM Packages</h3>
+                    <p data-lang="packages-desc">
+                        JoyeSIM packages provide mobile data, call and SMS services. You can purchase local, regional or global eSIM packages, download and install eSIM according to the instructions, and connect to the mobile network when you reach the package coverage area.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Section -->
+    <section class="screenshots">
+        <div class="container">
+            <h2 class="section-title" data-lang="screenshots">App Screenshots</h2>
+            <p style="text-align: center; color: #666; font-size: 1.1rem; margin-bottom: 30px;" data-lang="screenshots-desc">
+                Accurate screenshots on the latest devices help showcase the app's user experience
+            </p>
+            <div class="screenshot-grid">
+                <div class="screenshot-item fade-in">
+                    <img src="images/400x800bb.png" alt="JoyeSIM App Screenshot 1">
+                    <p data-lang="main-interface">Main Interface</p>
+                </div>
+                <div class="screenshot-item fade-in">
+                    <img src="images/400x800bb (1).png" alt="JoyeSIM App Screenshot 2">
+                    <p data-lang="package-selection">Package Selection</p>
+                </div>
+                <div class="screenshot-item fade-in">
+                    <img src="images/400x800bb (2).png" alt="JoyeSIM App Screenshot 3">
+                    <p data-lang="region-selection">Region Selection</p>
+                </div>
+                <div class="screenshot-item fade-in">
+                    <img src="images/400x800bb (3).png" alt="JoyeSIM App Screenshot 4">
+                    <p data-lang="purchase-process">Purchase Process</p>
+                </div>
+                <div class="screenshot-item fade-in">
+                    <img src="images/400x800bb (4).png" alt="JoyeSIM App Screenshot 5">
+                    <p data-lang="installation-guide">Installation Guide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title" data-lang="core-features">Core Features</h2>
+            <div class="features-grid">
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">🌍</div>
+                    <h3 data-lang="global-coverage">Global Coverage</h3>
+                    <p data-lang="global-coverage-desc">Support mobile network connections in over 200 countries and regions, keeping you connected worldwide</p>
+                </div>
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">⚡</div>
+                    <h3 data-lang="quick-install">Quick Installation</h3>
+                    <p data-lang="quick-install-desc">Complete eSIM download and installation in minutes, no need to wait for physical SIM card delivery</p>
+                </div>
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">💰</div>
+                    <h3 data-lang="cost-effective">Cost Effective</h3>
+                    <p data-lang="cost-effective-desc">No roaming fees, local pricing, enjoy the most affordable mobile data services</p>
+                </div>
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">🔒</div>
+                    <h3 data-lang="secure-reliable">Secure & Reliable</h3>
+                    <p data-lang="secure-reliable-desc">Advanced encryption technology ensures your data security and privacy protection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Information Section -->
+    <section class="company-info">
+        <div class="container">
+            <h2 class="section-title" style="color: white;" data-lang="company-info">Company Information</h2>
+            <div class="company-content">
+                <div class="company-section fade-in">
+                    <h3 data-lang="about-us">About Us</h3>
+                    <div class="contact-info">
+                        <p><strong data-lang="company-name">Company Name:</strong> Joyelle Asia Limited</p>
+                        <p><strong data-lang="company-phone">Company Phone:</strong> +852-57796652</p>
+                        <p><strong data-lang="company-email">Company Email:</strong> lulu.xin@joyelleasia.com</p>
+                    </div>
+                </div>
+                <div class="company-section fade-in">
+                    <h3 data-lang="technical-support">Technical Support</h3>
+                    <div class="contact-info">
+                        <p><strong data-lang="contact-person">Contact Person:</strong> Wang Meng</p>
+                        <p><strong data-lang="phone">Phone:</strong> 15872692595</p>
+                        <p><strong data-lang="email">Email:</strong> noname@joyelleasia.com</p>
+                    </div>
+                </div>
+                <div class="company-section fade-in">
+                    <h3 data-lang="company-address">Company Address</h3>
+                    <div class="contact-info">
+                        <p>Hong Kong</p>
+                        <p>Kowloon City Rm D07 8/F KAI TAK FTY BLDG</p>
+                        <p>99 KING FUK ST</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Joyelle Asia Limited. <span data-lang="all-rights-reserved">All rights reserved.</span></p>
+            <p>JoyeSIM - <span data-lang="footer-tagline">Making global connections simpler</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // 多语言支持
+        const translations = {
+            en: {
+                'subtitle': 'Travel mobile data, including call and SMS functions',
+                'description': 'Find and purchase eSIMs applicable to over 200 countries/regions worldwide. Using JoyeSIM (data SIM), you can install eSIM and get online in just a few minutes, staying connected anytime, anywhere in over 200 countries and regions globally, with no roaming fees, achieving economical global connectivity.',
+                'product-intro': 'Product Introduction',
+                'what-is-esim': 'What is eSIM?',
+                'esim-desc': 'eSIM is an electronic SIM card, a data file that can be downloaded to mobile terminals, enabling electronic devices to connect to the internet, make calls and send SMS, functionally similar to ordinary SIM cards. Any device that can connect to a mobile network can use eSIM, provided the hardware supports it.',
+                'tech-advantage': 'Technical Advantages',
+                'tech-desc': 'The eSIM solution integrated into hardware only occupies 1/3 of the space of a Nano SIM card and will develop towards smaller sizes. This innovative technology provides more flexible and convenient connection methods for mobile devices.',
+                'joyesim-packages': 'JoyeSIM Packages',
+                'packages-desc': 'JoyeSIM packages provide mobile data, call and SMS services. You can purchase local, regional or global eSIM packages, download and install eSIM according to the instructions, and connect to the mobile network when you reach the package coverage area.',
+                'screenshots': 'App Screenshots',
+                'screenshots-desc': 'Accurate screenshots on the latest devices help showcase the app\'s user experience',
+                'main-interface': 'Main Interface',
+                'package-selection': 'Package Selection',
+                'region-selection': 'Region Selection',
+                'purchase-process': 'Purchase Process',
+                'installation-guide': 'Installation Guide',
+                'core-features': 'Core Features',
+                'global-coverage': 'Global Coverage',
+                'global-coverage-desc': 'Support mobile network connections in over 200 countries and regions, keeping you connected worldwide',
+                'quick-install': 'Quick Installation',
+                'quick-install-desc': 'Complete eSIM download and installation in minutes, no need to wait for physical SIM card delivery',
+                'cost-effective': 'Cost Effective',
+                'cost-effective-desc': 'No roaming fees, local pricing, enjoy the most affordable mobile data services',
+                'secure-reliable': 'Secure & Reliable',
+                'secure-reliable-desc': 'Advanced encryption technology ensures your data security and privacy protection',
+                'company-info': 'Company Information',
+                'about-us': 'About Us',
+                'company-name': 'Company Name:',
+                'company-phone': 'Company Phone:',
+                'company-email': 'Company Email:',
+                'technical-support': 'Technical Support',
+                'contact-person': 'Contact Person:',
+                'phone': 'Phone:',
+                'email': 'Email:',
+                'company-address': 'Company Address',
+                'all-rights-reserved': 'All rights reserved.',
+                'footer-tagline': 'Making global connections simpler'
+            },
+            zh: {
+                'subtitle': '出行移动数据，包含通话、短信功能',
+                'description': '查找并购买适用于全世界200多个国家/地区的eSIM。使用JoyeSIM(数据SIM)，您只需几分钟即可安装好eSIM并上网，在全球200多个国家和地区随时随地保持畅联，无漫游费用，实现经济实惠的全球连接。',
+                'product-intro': '产品介绍',
+                'what-is-esim': '什么是eSIM？',
+                'esim-desc': 'eSIM是一种电子SIM卡，是一种可下载到移动终端的数据文件，使电子设备能够连接互联网、拨打电话和发送短信，功能类似于普通SIM卡。任何能够连接到移动网络的设备都可以使用eSIM，前提是硬件支持。',
+                'tech-advantage': '技术优势',
+                'tech-desc': '集成到硬件中的eSIM解决方案仅占用Nano SIM卡1/3的空间，并将向更小的尺寸发展。这种创新技术为移动设备提供了更灵活、更便捷的连接方式。',
+                'joyesim-packages': 'JoyeSIM套餐',
+                'packages-desc': 'JoyeSIM套餐提供移动数据、通话和短信服务。您可以购买本地、区域或全球eSIM套餐，根据说明下载并安装eSIM，在到达套餐覆盖区域时连接到移动网络。',
+                'screenshots': '应用截图',
+                'screenshots-desc': '准确的最新设备截图有助于展示应用的用户体验',
+                'main-interface': '主界面',
+                'package-selection': '套餐选择',
+                'region-selection': '地区选择',
+                'purchase-process': '购买流程',
+                'installation-guide': '安装指导',
+                'core-features': '核心功能',
+                'global-coverage': '全球覆盖',
+                'global-coverage-desc': '支持200多个国家和地区的移动网络连接，让您在世界各地都能保持畅通',
+                'quick-install': '快速安装',
+                'quick-install-desc': '几分钟内完成eSIM下载和安装，无需等待实体SIM卡邮寄',
+                'cost-effective': '经济实惠',
+                'cost-effective-desc': '无漫游费用，提供本地化价格，让您享受最优惠的移动数据服务',
+                'secure-reliable': '安全可靠',
+                'secure-reliable-desc': '采用先进的加密技术，确保您的数据安全和隐私保护',
+                'company-info': '公司信息',
+                'about-us': '关于我们',
+                'company-name': '公司名称：',
+                'company-phone': '公司电话：',
+                'company-email': '公司邮箱：',
+                'technical-support': '技术支持',
+                'contact-person': '联系人：',
+                'phone': '电话：',
+                'email': '邮箱：',
+                'company-address': '公司地址',
+                'all-rights-reserved': '保留所有权利。',
+                'footer-tagline': '让全球连接更简单'
+            },
+            'zh-tw': {
+                'subtitle': '出行移動數據，包含通話、簡訊功能',
+                'description': '查找並購買適用於全世界200多個國家/地區的eSIM。使用JoyeSIM(數據SIM)，您只需幾分鐘即可安裝好eSIM並上網，在全球200多個國家和地區隨時隨地保持暢聯，無漫遊費用，實現經濟實惠的全球連接。',
+                'product-intro': '產品介紹',
+                'what-is-esim': '什麼是eSIM？',
+                'esim-desc': 'eSIM是一種電子SIM卡，是一種可下載到移動終端的數據文件，使電子設備能夠連接互聯網、撥打電話和發送簡訊，功能類似於普通SIM卡。任何能夠連接到移動網絡的設備都可以使用eSIM，前提是硬件支持。',
+                'tech-advantage': '技術優勢',
+                'tech-desc': '集成到硬件中的eSIM解決方案僅佔用Nano SIM卡1/3的空間，並將向更小的尺寸發展。這種創新技術為移動設備提供了更靈活、更便捷的連接方式。',
+                'joyesim-packages': 'JoyeSIM套餐',
+                'packages-desc': 'JoyeSIM套餐提供移動數據、通話和簡訊服務。您可以購買本地、區域或全球eSIM套餐，根據說明下載並安裝eSIM，在到達套餐覆蓋區域時連接到移動網絡。',
+                'screenshots': '應用截圖',
+                'screenshots-desc': '準確的最新設備截圖有助於展示應用的用戶體驗',
+                'main-interface': '主界面',
+                'package-selection': '套餐選擇',
+                'region-selection': '地區選擇',
+                'purchase-process': '購買流程',
+                'installation-guide': '安裝指導',
+                'core-features': '核心功能',
+                'global-coverage': '全球覆蓋',
+                'global-coverage-desc': '支持200多個國家和地區的移動網絡連接，讓您在世界各地都能保持暢通',
+                'quick-install': '快速安裝',
+                'quick-install-desc': '幾分鐘內完成eSIM下載和安裝，無需等待實體SIM卡郵寄',
+                'cost-effective': '經濟實惠',
+                'cost-effective-desc': '無漫遊費用，提供本地化價格，讓您享受最優惠的移動數據服務',
+                'secure-reliable': '安全可靠',
+                'secure-reliable-desc': '採用先進的加密技術，確保您的數據安全和隱私保護',
+                'company-info': '公司信息',
+                'about-us': '關於我們',
+                'company-name': '公司名稱：',
+                'company-phone': '公司電話：',
+                'company-email': '公司郵箱：',
+                'technical-support': '技術支持',
+                'contact-person': '聯繫人：',
+                'phone': '電話：',
+                'email': '郵箱：',
+                'company-address': '公司地址',
+                'all-rights-reserved': '保留所有權利。',
+                'footer-tagline': '讓全球連接更簡單'
+            }
+        };
+
+        function changeLanguage() {
+            const select = document.getElementById('languageSelect');
+            const lang = select.value;
+            
+            // 更新所有带有data-lang属性的元素
+            document.querySelectorAll('[data-lang]').forEach(element => {
+                const key = element.getAttribute('data-lang');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        // 页面加载时设置默认语言
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('languageSelect').value = 'en';
+            changeLanguage();
+        });
+
+        // 添加滚动动画效果
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 为所有需要动画的元素添加观察
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+{
+  "id": "",
+  "name": "",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "98045",
+      "name": "loading",
+      "font_class": "loading",
+      "unicode": "34c5",
+      "unicode_decimal": 13509
+    },
+    {
+      "icon_id": "323989",
+      "name": "网络信号",
+      "font_class": "signal",
+      "unicode": "e67a",
+      "unicode_decimal": 59002
+    },
+    {
+      "icon_id": "427206",
+      "name": "复制",
+      "font_class": "fuzhi",
+      "unicode": "e64b",
+      "unicode_decimal": 58955
+    },
+    {
+      "icon_id": "908811",
+      "name": "选择-b",
+      "font_class": "xuanzeb",
+      "unicode": "e6e1",
+      "unicode_decimal": 59105
+    },
+    {
+      "icon_id": "924677",
+      "name": "告警",
+      "font_class": "gaojing",
+      "unicode": "e60d",
+      "unicode_decimal": 58893
+    },
+    {
+      "icon_id": "1204526",
+      "name": "cc-paypal",
+      "font_class": "cc-paypal",
+      "unicode": "eea5",
+      "unicode_decimal": 61093
+    },
+    {
+      "icon_id": "1703518",
+      "name": "说明",
+      "font_class": "shuoming",
+      "unicode": "e63d",
+      "unicode_decimal": 58941
+    },
+    {
+      "icon_id": "3203259",
+      "name": "有效性审核",
+      "font_class": "youxiaoxingshenhe",
+      "unicode": "e60c",
+      "unicode_decimal": 58892
+    },
+    {
+      "icon_id": "3538385",
+      "name": "更多",
+      "font_class": "gengduo",
+      "unicode": "e719",
+      "unicode_decimal": 59161
+    },
+    {
+      "icon_id": "4454822",
+      "name": "使用情况",
+      "font_class": "shiyongqingkuang",
+      "unicode": "e608",
+      "unicode_decimal": 58888
+    },
+    {
+      "icon_id": "4811178",
+      "name": "套餐",
+      "font_class": "taocan",
+      "unicode": "e61f",
+      "unicode_decimal": 58911
+    },
+    {
+      "icon_id": "5809108",
+      "name": "归档",
+      "font_class": "guidang",
+      "unicode": "e666",
+      "unicode_decimal": 58982
+    },
+    {
+      "icon_id": "6579082",
+      "name": "身份验证",
+      "font_class": "shenfenyanzheng",
+      "unicode": "e66c",
+      "unicode_decimal": 58988
+    },
+    {
+      "icon_id": "7837133",
+      "name": "添加",
+      "font_class": "tianjia",
+      "unicode": "e618",
+      "unicode_decimal": 58904
+    },
+    {
+      "icon_id": "8121041",
+      "name": "通知",
+      "font_class": "tongzhi",
+      "unicode": "e64a",
+      "unicode_decimal": 58954
+    },
+    {
+      "icon_id": "9358585",
+      "name": "arrow-up",
+      "font_class": "arrow-up",
+      "unicode": "e545",
+      "unicode_decimal": 58693
+    },
+    {
+      "icon_id": "20184342",
+      "name": "5G",
+      "font_class": "5G",
+      "unicode": "e701",
+      "unicode_decimal": 59137
+    },
+    {
+      "icon_id": "24550548",
+      "name": "恢复",
+      "font_class": "line-071",
+      "unicode": "e749",
+      "unicode_decimal": 59209
+    },
+    {
+      "icon_id": "28410779",
+      "name": "重要提示",
+      "font_class": "zhongyaotishi",
+      "unicode": "e68e",
+      "unicode_decimal": 59022
+    },
+    {
+      "icon_id": "31987454",
+      "name": "网络专线",
+      "font_class": "a-huaban1fuben16",
+      "unicode": "e603",
+      "unicode_decimal": 58883
+    },
+    {
+      "icon_id": "39663402",
+      "name": "截图",
+      "font_class": "jietu",
+      "unicode": "e614",
+      "unicode_decimal": 58900
+    },
+    {
+      "icon_id": "44754895",
+      "name": "下载",
+      "font_class": "xiazai",
+      "unicode": "e648",
+      "unicode_decimal": 58952
+    }
+  ]
+}

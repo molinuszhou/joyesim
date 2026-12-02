@@ -1,0 +1,259 @@
+import {
+	GetTTMetaSDK, TTMetaSDK, TTMetaLoginOptions, TTMetaLoginSuccess, TTMetaLoginFail,
+	TTMetaLogoutOptions, TTMetaLogoutSuccess, TTMetaLogoutFail
+} from "../interface.uts";
+import { TTMetaLoginFailImpl, TTMetaLogoutFailImpl, TTMetaSourceError } from "../unierror.uts";
+
+// Facebook Android SDK 相关导入
+import LoginManager from "com.facebook.login.LoginManager";
+import LoginResult from "com.facebook.login.LoginResult";
+import Profile from "com.facebook.Profile";
+import AccessToken from "com.facebook.AccessToken";
+import FacebookCallback from "com.facebook.FacebookCallback";
+import FacebookException from "com.facebook.FacebookException";
+import FacebookSdk from "com.facebook.FacebookSdk";
+import CallbackManager from "com.facebook.CallbackManager";
+import CallbackManagerFactory from "com.facebook.CallbackManager.Factory";
+import GraphRequest from "com.facebook.GraphRequest";
+import GraphResponse from "com.facebook.GraphResponse";
+import JSONObject from "org.json.JSONObject";
+import Bundle from "android.os.Bundle";
+import Handler from "android.os.Handler";
+import Looper from "android.os.Looper";
+import Intent from "android.content.Intent";
+
+export const getTTMetaSDK: GetTTMetaSDK = function(): TTMetaSDK {
+	return TTMetaSDKImpl.shared;
+}
+
+var TTMetaOnActivityResultFunction: ((requestCode: Int, resultCode: Int, data?: Intent | null) => void) | null = null
+
+class TTMetaSDKImpl implements TTMetaSDK {
+	static shared = new TTMetaSDKImpl()
+	private loginOptions?: TTMetaLoginOptions | null = null
+	private logoutOptions?: TTMetaLogoutOptions | null = null
+	private loginManager?: LoginManager | null = null
+	private callbackManager?: CallbackManager | null = null
+
+	login(options: TTMetaLoginOptions) {
+		this.loginOptions = options
+		FacebookSdk.sdkInitialize(UTSAndroid.getAppContext()!);
+		
+		// 初始化 LoginManager 和 CallbackManager（如果尚未初始化）
+		if (this.loginManager == null) {
+			this.loginManager = LoginManager.getInstance()
+		}
+		if (this.callbackManager == null) {
+			this.callbackManager = CallbackManagerFactory.create()
+		}
+		
+		// 注册 Activity Result 回调（如果尚未注册）
+		if (TTMetaOnActivityResultFunction == null) {
+			TTMetaOnActivityResultFunction = (requestCode: Int, resultCode: Int, data?: Intent | null) => {
+				const manager = TTMetaSDKImpl.shared.callbackManager
+				if (manager != null) {
+					manager.onActivityResult(requestCode, resultCode, data)
+				}
+			}
+			UTSAndroid.onAppActivityResult(TTMetaOnActivityResultFunction!)
+		}
+		
+		// 设置登录回调
+		const loginCallback = new FacebookLoginCallback()
+		const manager = this.callbackManager!
+		this.loginManager!.registerCallback(manager, loginCallback)
+		
+		const permissions = options.permissions ?? ["public_profile", "email"]
+		
+		// 执行登录
+		this.loginManager!.logIn(UTSAndroid.getUniActivity()!, permissions)
+	}
+
+	logout(options: TTMetaLogoutOptions) {
+		this.logoutOptions = options
+		
+		// 检查是否已登录
+		const currentAccessToken = AccessToken.getCurrentAccessToken()
+		if (currentAccessToken == null) {
+			const fail: TTMetaLogoutFail = new TTMetaLogoutFailImpl(103)
+			this.logoutOptions?.fail?.(fail)
+			this.logoutOptions?.complete?.(fail)
+			return
+		}
+		
+		if (this.loginManager == null) {
+			this.loginManager = LoginManager.getInstance()
+		}
+		
+		// 执行退出登录
+		this.loginManager!.logOut()
+		
+		const success: TTMetaLogoutSuccess = {}
+		
+		this.logoutOptions?.success?.(success)
+		this.logoutOptions?.complete?.(success)
+	}
+
+	/**
+	 * 处理登录结果
+	 */
+	handleLoginResult(result: LoginResult | null, error: FacebookException | null) {
+		if (error != null) {
+			// 登录出错
+			const errorMessage = error.message ?? error.toString()
+			const fail: TTMetaLoginFail = new TTMetaLoginFailImpl(999, errorMessage)
+			this.loginOptions?.fail?.(fail)
+			this.loginOptions?.complete?.(fail)
+			return
+		}
+
+		if (result == null) {
+			// 结果为空
+			const fail: TTMetaLoginFail = new TTMetaLoginFailImpl(102)
+			this.loginOptions?.fail?.(fail)
+			this.loginOptions?.complete?.(fail)
+			return
+		}
+
+		// 获取访问令牌
+		const accessToken = result.accessToken
+		if (accessToken == null) {
+			// 没有获取到token
+			const fail: TTMetaLoginFail = new TTMetaLoginFailImpl(105)
+			this.loginOptions?.fail?.(fail)
+			this.loginOptions?.complete?.(fail)
+			return
+		}
+
+		// 登录成功，获取访问令牌字符串
+		const tokenString = accessToken.token
+
+		// 尝试获取已缓存的用户信息
+		const currentProfile = Profile.getCurrentProfile()
+		if (currentProfile != null) {
+			this.handleProfileResult(tokenString, currentProfile)
+		} else {
+			// 如果缓存中没有，使用 GraphRequest 获取用户信息
+			const profileCallback = new ProfileFetchCallback()
+			profileCallback.tokenString = tokenString
+			profileCallback.loginOptions = this.loginOptions
+			
+			// 使用 GraphRequest 获取用户信息
+			const parameters = new Bundle()
+			parameters.putString("fields", "id,name,picture.type(large),email")
+			const request = GraphRequest.newMeRequest(accessToken, profileCallback)
+			request.parameters = parameters
+			request.executeAsync()
+		}
+	}
+
+	/**
+	 * 处理用户信息结果
+	 */
+	private handleProfileResult(tokenString: string, profile: Profile) {
+		// 在主线程回调结果
+		const handler = new Handler(Looper.getMainLooper()!)
+		handler.post(() => {
+			// 构建登录成功结果，包含用户信息
+			const success: TTMetaLoginSuccess = {
+				code: tokenString,
+				userID: profile.id ?? null,
+				name: profile.name ?? null,
+				pictureURL: profile.getProfilePictureUri(200, 200)?.toString() ?? null,
+				email: null // Android Profile 不包含 email，需要通过 Graph API 获取
+			}
+
+			this.loginOptions?.success?.(success)
+			this.loginOptions?.complete?.(success)
+		})
+	}
+}
+
+/**
+ * Facebook 登录回调类
+ */
+class FacebookLoginCallback implements FacebookCallback<LoginResult> {
+	override onSuccess(result: LoginResult) {
+		const handler = new Handler(Looper.getMainLooper()!)
+		handler.post(() => {
+			TTMetaSDKImpl.shared.handleLoginResult(result, null)
+		})
+	}
+
+	override onCancel() {
+		const handler = new Handler(Looper.getMainLooper()!)
+		handler.post(() => {
+			TTMetaSDKImpl.shared.handleLoginResult(null, null)
+		})
+	}
+
+	override onError(error: FacebookException) {
+		const handler = new Handler(Looper.getMainLooper()!)
+		handler.post(() => {
+			TTMetaSDKImpl.shared.handleLoginResult(null, error)
+		})
+	}
+}
+
+/**
+ * Profile 获取回调类
+ */
+class ProfileFetchCallback implements GraphRequest.GraphJSONObjectCallback {
+	tokenString: string = ""
+	loginOptions?: TTMetaLoginOptions | null = null
+
+	override onCompleted(obj: JSONObject | null, response: GraphResponse | null) {
+		if (response == null || response.error != null || obj == null) {
+			// 获取用户信息失败，返回错误
+			const handler = new Handler(Looper.getMainLooper()!)
+			handler.post(() => {
+				const fail: TTMetaLoginFail = new TTMetaLoginFailImpl(106)
+				this.loginOptions?.fail?.(fail)
+				this.loginOptions?.complete?.(fail)
+			})
+			return
+		}
+
+		// 解析用户信息
+		const handler = new Handler(Looper.getMainLooper()!)
+		handler.post(() => {
+			try {
+				const userID = obj.optString("id", null)
+				const name = obj.optString("name", null)
+				let pictureURL: string | null = null
+				let email: string | null = obj.optString("email", null)
+
+				// 获取头像URL
+				const picture = obj.optJSONObject("picture")
+				if (picture != null) {
+					const data = picture.optJSONObject("data")
+					if (data != null) {
+						pictureURL = data.optString("url", null)
+					}
+				}
+
+				const success: TTMetaLoginSuccess = {
+					code: this.tokenString,
+					userID: userID,
+					name: name,
+					pictureURL: pictureURL,
+					email: email
+				}
+
+				this.loginOptions?.success?.(success)
+				this.loginOptions?.complete?.(success)
+			} catch (e) {
+				// 解析失败，返回基本结果
+				const success: TTMetaLoginSuccess = {
+					code: this.tokenString,
+					userID: null,
+					name: null,
+					pictureURL: null,
+					email: null
+				}
+				this.loginOptions?.success?.(success)
+				this.loginOptions?.complete?.(success)
+			}
+		})
+	}
+}

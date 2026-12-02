@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
+	package="uts.sdk.modules.ttMetaSDK">
+	<uses-permission android:name="android.permission.INTERNET" />
+	<queries>
+	    <provider android:authorities="com.facebook.katana.provider.PlatformProvider" />
+	</queries>
+	<application>
+	   <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="此处填写您的AppId"/>
+	   <meta-data android:name="com.facebook.sdk.ClientToken" android:value="此处填写您的ClientToken"/>
+
+		<activity android:name="com.facebook.FacebookActivity"
+			android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation" />
+		<activity android:name="com.facebook.CustomTabActivity" android:exported="true">
+			<intent-filter>
+				<action android:name="android.intent.action.VIEW" />
+				<category android:name="android.intent.category.DEFAULT" />
+				<category android:name="android.intent.category.BROWSABLE" />
+				<data android:scheme="fb此处填写您的AppId" />
+			</intent-filter>
+		</activity>
+	</application>
+</manifest>

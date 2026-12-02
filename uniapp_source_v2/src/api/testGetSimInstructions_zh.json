@@ -1,0 +1,228 @@
+{
+  "testName": "testGetSimInstructions_zh",
+  "success": true,
+  "timestamp": "2025-01-27T10:00:00.000Z",
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "data": {
+          "instructions": {
+            "language": "ZH",
+            "ios": [
+              {
+                "model": null,
+                "version": "15.0,14.0,13.0,12.0",
+                "direct_apple_installation_url": "https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=LPA:1$lpa.airalo.com$TEST",
+                "installation_via_qr_code": {
+                  "steps": {
+                    "1": "在您的设备上，前往\"设置\"，点击\"蜂窝网络/移动数据\"，然后点击\"添加蜂窝网络/数据套餐\"。",
+                    "2": "扫描应用程序中提供的二维码，然后点击\"添加蜂窝网络/数据套餐\"。",
+                    "3": "为您的新的eSIM套餐选择一个标签。",
+                    "4": "选择\"主要\"作为您的默认线路，然后点击\"继续\"。",
+                    "5": "选择您想要用于iMessage和FaceTime的\"主要\"线路，然后点击\"继续\"。",
+                    "6": "选择您的新eSIM套餐用于蜂窝网络/移动数据，然后点击\"继续\"。"
+                  },
+                  "qr_code_data": "LPA:1$lpa.airalo.com$TEST",
+                  "qr_code_url": "https://sandbox.airalo.com/qr?expires=1839412701&id=318784&signature=39c18b341235ce5888dde6a7534beaba2a9b15ccf7ec521b85bb31321a9eb013"
+                },
+                "installation_manual": {
+                  "steps": {
+                    "1": "在您的设备上，前往\"设置\"，点击\"蜂窝网络/移动数据\"，然后点击\"添加蜂窝网络/数据套餐\"。",
+                    "2": "点击\"手动输入详情\"，通过复制输入应用程序中提供的SM-DP+地址和激活码，点击\"下一步\"，然后点击\"添加蜂窝网络/数据套餐\"。",
+                    "3": "为您的新的eSIM套餐选择一个标签。",
+                    "4": "选择\"主要\"作为您的默认线路，然后点击\"继续\"。",
+                    "5": "选择您想要用于iMessage和FaceTime的\"主要\"线路，然后点击\"继续\"。",
+                    "6": "选择您的新eSIM套餐用于蜂窝网络/移动数据，然后点击\"继续\"。"
+                  },
+                  "smdp_address_and_activation_code": "LPA:1$lpa.airalo.com$TEST",
+                  "smdp_address": "lpa.airalo.com",
+                  "activation_code": "TEST"
+                },
+                "network_setup": {
+                  "steps": {
+                    "1": "前往\"蜂窝网络/移动数据\"，然后在您的设备上选择最近下载的eSIM。启用\"开启此线路\"开关，然后选择您的新eSIM套餐用于蜂窝网络/移动数据。",
+                    "2": "点击\"网络选择\"，禁用\"自动\"开关，如果您的eSIM连接到了错误的网络，请手动选择应用程序中提供的支持网络。",
+                    "3": "点击\"蜂窝网络/移动数据网络\"，然后通过复制在应用程序中提供的APN到所有APN字段中。",
+                    "4": "为您的新eSIM套餐启用\"数据漫游\"开关。"
+                  },
+                  "apn_type": "automatic",
+                  "apn_value": "globaldata",
+                  "is_roaming": true
+                }
+              },
+              {
+                "model": null,
+                "version": "16.0",
+                "direct_apple_installation_url": "https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=LPA:1$lpa.airalo.com$TEST",
+                "installation_via_qr_code": {
+                  "steps": {
+                    "1": "在您的设备上，前往设置 > 蜂窝网络/移动数据 > 添加eSIM或设置蜂窝网络/移动服务 > 使用二维码。",
+                    "2": "扫描应用程序中提供的二维码，然后点击\"继续\"两次并等待一段时间。您的eSIM将连接到网络，这可能需要几分钟，然后点击\"完成\"。",
+                    "3": "为您的新的eSIM套餐选择一个标签。",
+                    "4": "选择\"主要\"作为您的默认线路，然后点击\"继续\"。",
+                    "5": "选择您想要用于iMessage和FaceTime的\"主要\"线路，然后点击\"继续\"。",
+                    "6": "选择您的新eSIM套餐用于蜂窝网络/移动数据，然后点击\"继续\"。"
+                  },
+                  "qr_code_data": "LPA:1$lpa.airalo.com$TEST",
+                  "qr_code_url": "https://sandbox.airalo.com/qr?expires=1839412701&id=318784&signature=39c18b341235ce5888dde6a7534beaba2a9b15ccf7ec521b85bb31321a9eb013"
+                },
+                "installation_manual": {
+                  "steps": {
+                    "1": "在您的设备上，前往设置 > 蜂窝网络/移动数据 > 添加eSIM或设置蜂窝网络/移动服务 > 使用二维码。",
+                    "2": "点击\"手动输入详情\"，通过复制输入应用程序中提供的SM-DP+地址和激活码，点击\"下一步\"，然后点击\"继续\"两次并等待一段时间。您的eSIM将连接到网络，这可能需要几分钟，然后点击\"完成\"。",
+                    "3": "为您的新的eSIM套餐选择一个标签。",
+                    "4": "选择\"主要\"作为您的默认线路，然后点击\"继续\"。",
+                    "5": "选择您想要用于iMessage和FaceTime的\"主要\"线路，然后点击\"继续\"。",
+                    "6": "选择您的新eSIM套餐用于蜂窝网络/移动数据，然后点击\"继续\"。"
+                  },
+                  "smdp_address_and_activation_code": "LPA:1$lpa.airalo.com$TEST",
+                  "smdp_address": "lpa.airalo.com",
+                  "activation_code": "TEST"
+                },
+                "network_setup": {
+                  "steps": {
+                    "1": "前往\"蜂窝网络/移动数据\"，然后在您的设备上选择最近下载的eSIM。启用\"开启此线路\"开关，然后选择您的新eSIM套餐用于蜂窝网络/移动数据。",
+                    "2": "点击\"网络选择\"，禁用\"自动\"开关，如果您的eSIM连接到了错误的网络，请手动选择应用程序中提供的支持网络。",
+                    "3": "点击\"蜂窝网络/移动数据网络\"，然后通过复制在应用程序中提供的APN到所有APN字段中。",
+                    "4": "为您的新eSIM套餐启用\"数据漫游\"开关。"
+                  },
+                  "apn_type": "automatic",
+                  "apn_value": "globaldata",
+                  "is_roaming": true
+                }
+              },
+              {
+                "model": null,
+                "version": null,
+                "direct_apple_installation_url": "https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=LPA:1$lpa.airalo.com$TEST",
+                "installation_via_qr_code": {
+                  "steps": {
+                    "1": "在您的设备上，前往设置 > 蜂窝网络/移动数据 > 添加eSIM或设置蜂窝网络/移动服务 > 使用二维码。",
+                    "2": "扫描二维码或截图，点击\"打开照片\"，从您的相机胶卷中选择它，点击\"下一步\"，然后点击\"继续\"两次并等待一段时间。您的eSIM将连接到网络，这可能需要几分钟，然后点击\"完成\"。",
+                    "3": "为您的新的eSIM套餐选择一个标签。",
+                    "4": "选择\"主要\"作为您的默认线路，然后点击\"继续\"。",
+                    "5": "选择您想要用于iMessage和FaceTime的\"主要\"线路，然后点击\"继续\"。",
+                    "6": "选择您的新eSIM套餐用于蜂窝网络/移动数据，然后点击\"继续\"。"
+                  },
+                  "qr_code_data": "LPA:1$lpa.airalo.com$TEST",
+                  "qr_code_url": "https://sandbox.airalo.com/qr?expires=1839412701&id=318784&signature=39c18b341235ce5888dde6a7534beaba2a9b15ccf7ec521b85bb31321a9eb013"
+                },
+                "installation_manual": {
+                  "steps": {
+                    "1": "在您的设备上，前往设置 > 蜂窝网络/移动数据 > 添加eSIM或设置蜂窝网络/移动服务 > 使用二维码。",
+                    "2": "点击\"手动输入详情\"，通过复制输入应用程序中提供的SM-DP+地址和激活码，点击\"下一步\"，然后点击\"继续\"两次并等待一段时间。您的eSIM将连接到网络，这可能需要几分钟，然后点击\"完成\"。",
+                    "3": "为您的新的eSIM套餐选择一个标签。",
+                    "4": "选择\"主要\"作为您的默认线路，然后点击\"继续\"。",
+                    "5": "选择您想要用于iMessage和FaceTime的\"主要\"线路，然后点击\"继续\"。",
+                    "6": "选择您的新eSIM套餐用于蜂窝网络/移动数据，然后点击\"继续\"。"
+                  },
+                  "smdp_address_and_activation_code": "LPA:1$lpa.airalo.com$TEST",
+                  "smdp_address": "lpa.airalo.com",
+                  "activation_code": "TEST"
+                },
+                "network_setup": {
+                  "steps": {
+                    "1": "前往\"蜂窝网络/移动数据\"，然后在您的设备上选择最近下载的eSIM。启用\"开启此线路\"开关，然后选择您的新eSIM套餐用于蜂窝网络/移动数据。",
+                    "2": "点击\"网络选择\"，禁用\"自动\"开关，如果您的eSIM连接到了错误的网络，请手动选择应用程序中提供的支持网络。",
+                    "3": "点击\"蜂窝网络/移动数据网络\"，然后通过复制在应用程序中提供的APN到所有APN字段中。",
+                    "4": "为您的新eSIM套餐启用\"数据漫游\"开关。"
+                  },
+                  "apn_type": "automatic",
+                  "apn_value": "globaldata",
+                  "is_roaming": true
+                }
+              }
+            ],
+            "android": [
+              {
+                "model": null,
+                "version": null,
+                "installation_via_qr_code": {
+                  "steps": {
+                    "1": "在您的设备上，前往\"设置\"，点击\"连接\"，然后点击\"SIM卡管理器\"。",
+                    "2": "点击\"添加移动套餐\"，然后点击\"扫描运营商二维码\"。",
+                    "3": "扫描应用程序中提供的二维码，然后点击\"确认\"。"
+                  },
+                  "qr_code_data": "LPA:1$lpa.airalo.com$TEST",
+                  "qr_code_url": "https://sandbox.airalo.com/qr?expires=1839412701&id=318784&signature=39c18b341235ce5888dde6a7534beaba2a9b15ccf7ec521b85bb31321a9eb013"
+                },
+                "installation_manual": {
+                  "steps": {
+                    "1": "在您的设备上，前往\"设置\"，点击\"连接\"，然后点击\"SIM卡管理器\"。",
+                    "2": "点击\"添加移动套餐\"，然后点击\"扫描运营商二维码\"。",
+                    "3": "点击\"输入激活码\"。",
+                    "4": "通过复制输入应用程序中提供的SM-DP+地址和激活码，点击\"连接\"，然后点击\"确认\"。"
+                  },
+                  "smdp_address_and_activation_code": "LPA:1$lpa.airalo.com$TEST"
+                },
+                "network_setup": {
+                  "steps": {
+                    "1": "前往\"SIM卡管理器\"，然后通过启用开关打开您的eSIM，然后在您的设备上点击\"确定\"。",
+                    "2": "选择您的eSIM用于移动数据。",
+                    "3": "前往\"连接\"，然后点击\"移动网络\"。",
+                    "4": "启用\"数据漫游\"开关。",
+                    "5": "点击\"接入点名称\"，然后点击屏幕右上角的\"添加\"。",
+                    "6": "通过复制将应用程序中提供的APN输入到名称和APN字段中。",
+                    "7": "点击屏幕右上角的三点，点击\"保存\"，然后通过点击单选按钮选择您已保存的APN。",
+                    "8": "点击\"网络运营商\"，点击\"自动选择\"开关，如果您的eSIM连接到了错误的网络，请手动选择应用程序中提供的支持网络。"
+                  },
+                  "apn_type": "manual",
+                  "apn_value": "globaldata",
+                  "is_roaming": true
+                }
+              },
+              {
+                "model": null,
+                "version": null,
+                "installation_via_qr_code": {
+                  "steps": {
+                    "1": "在您的设备上，前往\"设置\"，点击\"网络和互联网\"，然后点击SIM部分旁边的\"(+)\"，如果不可用，点击\"SIM/移动网络\"。",
+                    "2": "点击\"下载SIM卡？\"，然后点击\"下一步\"。",
+                    "3": "如果需要确认您的网络，点击\"使用不同的网络\"。",
+                    "4": "扫描应用程序中提供的二维码，然后点击\"下载/激活\"。",
+                    "5": "当您看到下载完成屏幕时，点击\"设置/完成\"。"
+                  },
+                  "qr_code_data": "LPA:1$lpa.airalo.com$TEST",
+                  "qr_code_url": "https://sandbox.airalo.com/qr?expires=1839412701&id=318784&signature=39c18b341235ce5888dde6a7534beaba2a9b15ccf7ec521b85bb31321a9eb013"
+                },
+                "installation_manual": {
+                  "steps": {
+                    "1": "在您的设备上，前往\"设置\"，点击\"网络和互联网\"，然后点击SIM部分旁边的\"(+)\"，如果不可用，点击\"SIM/移动网络\"。",
+                    "2": "点击\"下载SIM卡？\"，然后点击\"下一步\"。",
+                    "3": "如果需要确认您的网络，点击\"使用不同的网络\"。",
+                    "4": "点击\"需要帮助？\"，然后点击\"手动输入\"。",
+                    "5": "通过复制输入应用程序中提供的SM-DP+地址和激活码，点击\"继续\"，然后点击\"下载/激活\"。",
+                    "6": "当您看到下载完成屏幕时，点击\"设置/完成\"。"
+                  },
+                  "smdp_address_and_activation_code": "LPA:1$lpa.airalo.com$TEST"
+                },
+                "network_setup": {
+                  "steps": {
+                    "1": "前往\"SIM\"，然后在您的设备上选择最近下载的eSIM。",
+                    "2": "启用\"使用SIM\"开关，然后点击\"是\"。",
+                    "3": "启用\"移动数据\"开关。",
+                    "4": "启用\"漫游\"开关，然后点击\"确定\"。",
+                    "5": "点击\"自动选择网络\"开关，如果您的eSIM连接到了错误的网络，请手动选择应用程序中提供的支持网络。",
+                    "6": "点击\"接入点名称\"，然后点击\"(+)\"。",
+                    "7": "通过复制将应用程序中提供的APN输入到名称和APN字段中。",
+                    "8": "点击屏幕右上角的三点，点击\"保存\"，然后通过点击单选按钮选择您已保存的APN。"
+                  },
+                  "apn_type": "manual",
+                  "apn_value": "globaldata",
+                  "is_roaming": true
+                }
+              }
+            ]
+          }
+        },
+        "meta": {
+          "message": "success"
+        }
+      },
+      "message": "获取安装说明成功"
+    }
+  },
+  "error": null
+} 

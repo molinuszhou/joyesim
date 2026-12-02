@@ -1,0 +1,101 @@
+@font-face {
+  font-family: "iconfont"; /* Project id  */
+  src: url('iconfont.ttf?t=1754051965744') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-loading:before {
+  content: "\34c5";
+}
+
+.icon-signal:before {
+  content: "\e67a";
+}
+
+.icon-fuzhi:before {
+  content: "\e64b";
+}
+
+.icon-xuanzeb:before {
+  content: "\e6e1";
+}
+
+.icon-gaojing:before {
+  content: "\e60d";
+}
+
+.icon-cc-paypal:before {
+  content: "\eea5";
+}
+
+.icon-shuoming:before {
+  content: "\e63d";
+}
+
+.icon-youxiaoxingshenhe:before {
+  content: "\e60c";
+}
+
+.icon-gengduo:before {
+  content: "\e719";
+}
+
+.icon-shiyongqingkuang:before {
+  content: "\e608";
+}
+
+.icon-taocan:before {
+  content: "\e61f";
+}
+
+.icon-guidang:before {
+  content: "\e666";
+}
+
+.icon-shenfenyanzheng:before {
+  content: "\e66c";
+}
+
+.icon-tianjia:before {
+  content: "\e618";
+}
+
+.icon-tongzhi:before {
+  content: "\e64a";
+}
+
+.icon-arrow-up:before {
+  content: "\e545";
+}
+
+.icon-5G:before {
+  content: "\e701";
+}
+
+.icon-line-071:before {
+  content: "\e749";
+}
+
+.icon-zhongyaotishi:before {
+  content: "\e68e";
+}
+
+.icon-a-huaban1fuben16:before {
+  content: "\e603";
+}
+
+.icon-jietu:before {
+  content: "\e614";
+}
+
+.icon-xiazai:before {
+  content: "\e648";
+}
+

@@ -1,0 +1,15 @@
+{
+  "privacy.camera": "此應用需要訪問相機以掃描二維碼",
+  "privacy.photoLibrary": "此應用需要訪問相冊以保存截圖",
+  "privacy.photoLibraryAdd": "此應用需要訪問相冊以保存截圖",
+  "privacy.localNetwork": "此應用需要訪問本地網絡",
+  "privacy.bluetooth": "訪問藍牙權限以用於設備數據傳輸",
+  "privacy.userTracking": "請放心，開啟權限不會獲取您在其他站點的隱私信息，該權限僅用於標識設備並保障服務安全與提示瀏覽體驗",
+  "privacy.location": "始終允許獲取你的位置信息",
+  "privacy.contacts": "通訊錄",
+  "privacy.contactsAlways": "總是獲取",
+  "privacy.locationWhenInUse": "用戶使用時期定位",
+  "privacy.microphone": "訪問麥克風",
+  "profile.appleEmailEditBlocked": "使用 Apple 登入的用戶暫不支援修改電子郵件",
+  "profile.applePasswordEditBlocked": "使用 Apple 登入的用戶暫不支援修改密碼"
+}

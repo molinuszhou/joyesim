@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The production API currently chains to Sectigo Public Server Authentication Root R46.
+  Some Android system trust stores do not yet include that new root. Keep the system
+  store and add only the verified R46 root for the production API domain.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">joyelleasia.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/sectigo_r46_root" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

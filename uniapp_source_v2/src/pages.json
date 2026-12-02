@@ -1,0 +1,137 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "商店",
+				"navigationStyle": "custom",
+				"backgroundColor": "#f5f7fa",
+				"backgroundTextStyle": "dark"
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/login/register",
+			"style": {
+				"navigationBarTitleText": "注册",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/myesim/myesim",
+			"style": {
+				"navigationBarTitleText": "我的eSIM",
+				"navigationStyle": "custom",
+				"backgroundColor": "#f5f7fa",
+				"backgroundTextStyle": "dark"
+			}
+		},
+		{
+			"path": "pages/profile/profile",
+			"style": {
+				"navigationBarTitleText": "个人资料",
+				"navigationStyle": "custom",
+				"backgroundColor": "#f5f7fa",
+				"backgroundTextStyle": "dark"
+			}
+		},
+		{
+			"path": "pages/profile/account-info",
+			"style": {
+				"navigationBarTitleText": "帐户信息",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/profile/verification",
+			"style": {
+				"navigationBarTitleText": "验证码",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/profile/saved-cards",
+			"style": {
+				"navigationBarTitleText": "已保存的信用卡",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/index/components/PackageDetail",
+			"style": {
+				"navigationBarTitleText": "套餐详情",
+				"navigationStyle": "custom"
+			}
+		}
+	],
+	"tabBar": {
+		"color": "#434343",
+		"selectedColor": "#764ba2",
+		"backgroundColor": "#ffffff",
+		"borderStyle": "black",
+		"fontSize": "14px",
+		"iconWidth": "24px",
+		"iconHeight": "24px",
+		"height": "60px",
+		"iconfontSrc":"static/fonts/iconfont.ttf",
+		"list": [
+			{
+				"pagePath": "pages/index/index",
+				"iconPath": "static/img/shopping.svg",
+				"selectedIconPath": "static/img/shopping-select.svg",
+				"text": "Shop",
+				"iconfont": {
+					"text": "\ue6b0",
+					"selectedText": "\ue6b0",
+					"fontSize": "24px",
+					"color": "#434343",
+					"selectedColor": "#764ba2"
+				}
+			},
+			{
+				"pagePath": "pages/myesim/myesim",
+				"iconPath": "static/img/esim.png",
+				"selectedIconPath": "static/img/esim-select.svg",
+				"text": "My eSIM",
+				"iconfont": {
+					"text": "\ue648",
+					"selectedText": "\ue648",
+					"fontSize": "24px",
+					"color": "#434343",
+					"selectedColor": "#764ba2"
+				}
+			},
+			{
+				"pagePath": "pages/profile/profile",
+				"iconPath": "static/img/profile.svg",
+				"selectedIconPath": "static/img/profile-select.svg",
+				"text": "Profile",
+				"iconfont": {
+					"text": "\ue916",
+					"selectedText": "\ue916",
+					"fontSize": "24px",
+					"color": "#434343",
+					"selectedColor": "#764ba2"
+				}
+			}
+		]
+	},
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"easycom": {
+		"autoscan": true,
+		"custom": {
+			"^c-lottie": "@/uni_modules/c-lottie/components/c-lottie/c-lottie.vue"
+		}
+	}
+}

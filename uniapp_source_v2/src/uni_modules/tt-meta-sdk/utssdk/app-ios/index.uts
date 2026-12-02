@@ -1,0 +1,138 @@
+import {
+	GetTTMetaSDK, TTMetaSDK, TTMetaLoginOptions, TTMetaLoginSuccess, TTMetaLoginFail,
+	TTMetaLogoutOptions, TTMetaLogoutSuccess, TTMetaLogoutFail
+} from "../interface.uts";
+import { TTMetaLoginFailImpl, TTMetaLogoutFailImpl, TTMetaSourceError } from "../unierror.uts";
+import { LoginManager,LoginManagerLoginResult } from "FBSDKLoginKit";
+import { ApplicationDelegate,Profile,AccessToken } from "FBSDKCoreKit";
+export const getTTMetaSDK : GetTTMetaSDK = function () : TTMetaSDK {
+	return TTMetaSDKImpl.shared;
+}
+
+class TTMetaSDKImpl implements TTMetaSDK {
+	static shared = new TTMetaSDKImpl()
+	private loginOptions ?: TTMetaLoginOptions;
+	private logoutOptions ?: TTMetaLogoutOptions;
+	private loginManager ?: LoginManager;
+
+	login(options : TTMetaLoginOptions) {
+		this.loginOptions = options;
+		
+		Profile.isUpdatedWithAccessTokenChange = true
+		this.loginManager = new LoginManager();
+		const permissions = options.permissions ?? ["public_profile", "email"];
+		this.loginManager!.logIn(permissions = permissions, from = UTSiOS.getCurrentViewController(), handler = (result :LoginManagerLoginResult | null, error : NSError | null) => {
+			DispatchQueue.main.async(execute = () : void => {
+				this.handleLoginResult(result, error);
+			})
+		});
+	}
+
+	logout(options : TTMetaLogoutOptions) {
+		this.logoutOptions = options;
+		
+		// 检查是否已登录
+		if (AccessToken.current == null) {
+			const fail: TTMetaLogoutFail = new TTMetaLogoutFailImpl(103);
+			this.logoutOptions?.fail?.(fail);
+			this.logoutOptions?.complete?.(fail);
+			return;
+		}
+		
+		if (this.loginManager == null) {
+			this.loginManager = new LoginManager();
+		}
+		
+		// 执行退出登录
+		this.loginManager!.logOut();
+		
+		const success : TTMetaLogoutSuccess = {};
+		
+		this.logoutOptions?.success?.(success);
+		this.logoutOptions?.complete?.(success);
+	}
+
+
+	/**
+	 * 处理登录结果
+	 */
+	private handleLoginResult(result: LoginManagerLoginResult | null, error: NSError | null) {
+		if (error != null) {
+			// 登录出错
+			const fail : TTMetaLoginFail = new TTMetaLoginFailImpl(999, error!.localizedDescription);
+			this.loginOptions?.fail?.(fail);
+			this.loginOptions?.complete?.(fail);
+			return;
+		}
+
+		if (result == null) {
+			// 结果为空
+			const fail : TTMetaLoginFail = new TTMetaLoginFailImpl(102);
+			this.loginOptions?.fail?.(fail);
+			this.loginOptions?.complete?.(fail);
+			return;
+		}
+
+		if (result!.isCancelled == true) {
+			// 用户取消登录
+			const fail : TTMetaLoginFail = new TTMetaLoginFailImpl(101);
+			this.loginOptions?.fail?.(fail);
+			this.loginOptions?.complete?.(fail);
+			return;
+		}
+
+		if (result!.token == null) {
+			// 没有获取到token
+			const fail : TTMetaLoginFail = new TTMetaLoginFailImpl(102);
+			this.loginOptions?.fail?.(fail);
+			this.loginOptions?.complete?.(fail);
+			return;
+		}
+
+		// 登录成功，获取访问令牌
+		const accessToken = result!.token!.tokenString;
+
+		// 获取用户信息
+		Profile.loadCurrentProfile(completion = (profile : Profile | null, error : NSError | null) => {
+			DispatchQueue.main.async(execute = () : void => {
+				// 如果获取用户信息失败，只返回 accessToken
+				if (error != null || profile == null) {
+					const success : TTMetaLoginSuccess = {
+						code: accessToken,
+						userID: null,
+						name: null,
+						pictureURL: null,
+						email: null
+					};
+					this.loginOptions?.success?.(success);
+					this.loginOptions?.complete?.(success);
+					return;
+				}
+
+				// 获取用户信息成功，构建完整的登录成功结果
+				const success : TTMetaLoginSuccess = {
+					code: accessToken,
+					userID: profile!.userID ?? null,
+					name: profile!.name ?? null,
+					pictureURL: profile!.imageURL?.absoluteString ?? null,
+					email: profile!.email ?? null
+				};
+
+				this.loginOptions?.success?.(success);
+				this.loginOptions?.complete?.(success);
+			});
+		});
+	}
+}
+
+/**
+ * Hook代理类，处理应用生命周期事件
+ */
+export class TTMetaSDKHookProxy implements UTSiOSHookProxy {
+
+	// 应用启动时初始化Facebook SDK
+	applicationDidFinishLaunchingWithOptions(application : UIApplication | null, launchOptions : Map<UIApplication.LaunchOptionsKey, any> | null = null) : boolean {
+		ApplicationDelegate.shared.application(application!,didFinishLaunchingWithOptions = launchOptions);
+		return true;
+	}
+}

@@ -1,0 +1,78 @@
+export interface TTMetaLoginFail extends IUniError {
+
+}
+
+export type TTMetaLoginSuccess = {
+	/**
+	 * 用于换取 access_token 的 code
+	 */
+	code: string,
+	/**
+	 * 用户ID
+	 */
+	userID: string | null,
+	/**
+	 * 用户名称
+	 */
+	name: string | null,
+	/**
+	 * 用户头像URL
+	 */
+	pictureURL: string | null,
+	/**
+	 * 用户邮箱
+	 */
+	email: string | null
+};
+
+export type TTMetaLoginSuccessCallback = (result: TTMetaLoginSuccess) => void;
+export type TTMetaLoginFailCallback = (result: TTMetaLoginFail) => void;
+export type TTMetaLoginCompleteCallback = (result: any) => void;
+
+export type TTMetaLoginOptions = {
+
+	/**
+	 * Facebook 登录权限列表，如 ["public_profile", "email"]
+	 */
+	permissions: Array<string> | null,
+
+	success : TTMetaLoginSuccessCallback | null,
+
+	fail : TTMetaLoginFailCallback | null,
+
+	complete : TTMetaLoginCompleteCallback | null
+}
+
+export interface TTMetaLogoutFail extends IUniError {
+
+}
+
+export type TTMetaLogoutSuccess = {
+
+};
+
+export type TTMetaLogoutSuccessCallback = (result: TTMetaLogoutSuccess) => void;
+export type TTMetaLogoutFailCallback = (result: TTMetaLogoutFail) => void;
+export type TTMetaLogoutCompleteCallback = (result: any) => void;
+
+export type TTMetaLogoutOptions = {
+	success : TTMetaLogoutSuccessCallback | null,
+
+	fail : TTMetaLogoutFailCallback | null,
+
+	complete : TTMetaLogoutCompleteCallback | null
+}
+
+export interface TTMetaSDK{
+
+	/* meta登录 */
+	login(options : TTMetaLoginOptions) : void
+	
+	/* meta退出登录 */
+	logout(options : TTMetaLogoutOptions) : void
+	
+	/* meta分享 */
+	// share(options: TTWeChatShareOptions) : void
+}
+
+export type GetTTMetaSDK = () => TTMetaSDK;

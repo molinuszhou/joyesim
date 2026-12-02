@@ -1,0 +1,48 @@
+{
+  "name": "AppsFlyer插件",
+  "id": "sn-appsflyer",
+  "version": "1.0.16",
+  "description": "提供AppsFlyer功能",
+  "_dp_type": "nativeplugin",
+  "_dp_nativeplugin": {
+    "android": {
+      "useAndroidX": true,
+      "minSdkVersion": 21,
+      "integrateType": "aar",
+      "dependencies": [
+        "org.jetbrains.kotlin:kotlin-stdlib:1.6.20",
+        "com.appsflyer:af-android-sdk:6.15.2@aar",
+        "com.android.installreferrer:installreferrer:2.2",
+        "com.google.android.gms:play-services-ads-identifier:18.0.1"
+      ],
+      "hooksClass": "com.appsflyer.uniplugin.AppsFlyerProxy",
+      "plugins": [
+        {
+          "type": "module",
+          "name": "sn-appsflyer",
+          "class": "com.appsflyer.uniplugin.AppsFlyerModule"
+        }
+      ]
+    },
+    "ios": {
+      "integrateType": "framework",
+      "hooksClass": "SnUniAppsFlyerProxy",
+      "plugins": [
+        {
+          "type": "module",
+          "name": "sn-appsflyer",
+          "class": "SnUniAppsFlyerModule"
+        }
+      ],
+      "frameworks": [
+        "Security.framework",
+        "SystemConfiguration.framework",
+        "CoreTelephony.framework"
+      ],
+      "validArchitectures": [
+        "arm64"
+      ],
+      "deploymentTarget": "12.0"
+    }
+  }
+}

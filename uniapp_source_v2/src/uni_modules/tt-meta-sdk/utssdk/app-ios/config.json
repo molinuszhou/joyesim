@@ -1,0 +1,17 @@
+{
+	"deploymentTarget": "13",
+	"frameworks": [
+		"Accelerate.framework",
+		"Accounts.framework",
+		"AdSupport.framework",
+		"AudioToolbox.framework",
+		"CoreGraphics.framework",
+		"Foundation.framework",
+		"QuartzCore.framework",
+		"Security.framework",
+		"Social.framework",
+		"StoreKit.framework",
+		"UIKit.framework",
+		"libc++.tbd"
+	]
+}

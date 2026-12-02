@@ -1,0 +1,6 @@
+{
+	"minSdkVersion": "21",
+	"dependencies": [
+		"com.facebook.android:facebook-login:18.0.3"
+	]
+}

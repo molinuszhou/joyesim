@@ -1,0 +1,59 @@
+import { TTMetaLoginFail, TTMetaLogoutFail } from './interface.uts';
+
+export const UniErrorSubject = 'TTMetaSDK';
+
+export const TTMetaSDKErrors: Map<number, string> = new Map([
+  /**
+   * 错误码及对应的错误信息
+   */
+  [101, '取消授权'],
+  [102, '登录返回异常'],
+  [103, '用户未登录'],
+  [104, 'Activity 上下文获取失败'],
+  [105, '访问令牌获取失败'],
+  [106, '用户信息获取失败'],
+  [999, '其他错误'], // 这种情况请查看原始错误码
+  [1000, '暂不支持'] // 不支持该功能
+]);
+
+export class TTMetaLoginFailImpl extends UniError implements TTMetaLoginFail {
+
+	constructor(errCode: number, errMsg: string | null = null, cause: SourceError | null = null) {
+		super();
+		const msg = TTMetaSDKErrors.get(errCode) ?? errMsg
+		this.errSubject = UniErrorSubject;
+		this.errCode = errCode;
+		this.errMsg = msg ?? "";
+		if (cause != null) {
+			this.cause = cause as Error;
+		}
+	}
+}
+
+export class TTMetaLogoutFailImpl extends UniError implements TTMetaLogoutFail {
+
+	constructor(errCode: number, errMsg: string | null = null, cause: SourceError | null = null) {
+		super();
+		const msg = TTMetaSDKErrors.get(errCode) ?? errMsg
+		this.errSubject = UniErrorSubject;
+		this.errCode = errCode;
+		this.errMsg = msg ?? "";
+		if (cause != null) {
+			this.cause = cause as Error;
+		}
+	}
+}
+
+export class TTMetaSourceError extends SourceError {
+	constructor(code: number, message: string) {
+		// #ifdef APP-ANDROID || APP-HARMONY
+		super(message)
+		// #endif
+	
+		// #ifdef APP-IOS
+		super()
+		this.message = message;
+		// #endif
+		this.code = code;
+	}
+}
