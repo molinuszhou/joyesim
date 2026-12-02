@@ -1,0 +1,97 @@
+@font-face {
+  font-family: "iconfont"; /* Project id  */
+  src: url('iconfont.ttf?t=1753686030813') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-jiagebaohu:before {
+  content: "\e603";
+}
+
+.icon-bianji:before {
+  content: "\f0213";
+}
+
+.icon-duanxin:before {
+  content: "\e647";
+}
+
+.icon-close:before {
+  content: "\e6ac";
+}
+
+.icon-arrowright:before {
+  content: "\e656";
+}
+
+.icon-arrowleft:before {
+  content: "\e657";
+}
+
+.icon-hide:before {
+  content: "\e76b";
+}
+
+.icon-exit:before {
+  content: "\e7cb";
+}
+
+.icon-tonghua:before {
+  content: "\e6d4";
+}
+
+.icon-card:before {
+  content: "\e61b";
+}
+
+.icon-star:before {
+  content: "\e606";
+}
+
+.icon-youxiaoqi:before {
+  content: "\e62d";
+}
+
+.icon-shanchu:before {
+  content: "\e8b6";
+}
+
+.icon-arrow-down:before {
+  content: "\e665";
+}
+
+.icon-ICCID:before {
+  content: "\e648";
+}
+
+.icon-view:before {
+  content: "\e6aa";
+}
+
+.icon-user:before {
+  content: "\e916";
+}
+
+.icon-banbengengxin:before {
+  content: "\e634";
+}
+
+.icon-a-shangchuanxiazai:before {
+  content: "\e7cc";
+}
+
+.icon-shopping-bag:before {
+  content: "\e6b0";
+}
+
+.icon-search:before {
+  content: "\e615";
+}
+
