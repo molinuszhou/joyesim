@@ -141,14 +141,17 @@
       <view v-if="selectedPackage" class="modal-footer-fixed">
         <view class="footer-price-container">
           <view class="price-info">
+            <text class="footer-price-label">{{ t('order.price') }}</text>
             <view class="price-row">
               <template v-if="!isFirstOrder || !globalDiscount">
-                <text v-if="selectedPackage.discount_rate > 0" class="footer-price">{{ formatPrice(selectedPackage.discounted_price) }}</text>
-                <text v-else class="footer-price">{{ formatPrice(selectedPackage.price) }}</text>
+                <text class="footer-price has-discount">{{ formatPrice(getPackageFinalPrice(selectedPackage)) }}</text>
+                <text v-if="selectedPackage.discount_rate > 0" class="original-price-footer">{{ formatPriceWithoutUnit(selectedPackage.price) }}</text>
+                <text v-if="selectedPackage.discount_rate > 0" class="discount-text-footer">{{ formatDiscount(selectedPackage.discount_rate) }}</text>
               </template>
               <template v-else>
                 <view class="price-with-discount-footer">
                   <text class="footer-price has-discount">{{ formatPrice(finalPrice) }}</text>
+                  <text class="original-price-footer">{{ formatPriceWithoutUnit(selectedPackage.price) }}</text>
                   <text class="first-order-discount-text">{{ t('packageDetail.firstOrderDiscount', { discount: formatGlobalDiscount(globalDiscount) }) }}</text>
                 </view>
               </template>
@@ -375,7 +378,10 @@ const packageGroups = computed(() => {
     
     const price = parseFloat(pkg.price || pkg.net_price || 0)
     const discountRate = parseFloat(pkg.discount_rate || 0)
-    const discountedPrice = discountRate > 0 ? pkg.discounted_price : price
+    const normalizedRate = discountRate > 1 ? discountRate / 100 : discountRate
+    const discountedPrice = discountRate > 0
+      ? parseFloat(pkg.discounted_price ?? (price * (1 - normalizedRate)))
+      : price
     
     grouped[days].push({
       id: pkg.id || pkg.package_id,
@@ -547,23 +553,36 @@ const formatPriceWithoutUnit = (price) => {
   return `$${parseFloat(price).toFixed(2)}`
 }
 
+const getPackageFinalPrice = (pkg) => {
+  if (!pkg) return 0
+  if (pkg.discounted_price !== undefined && pkg.discounted_price !== null) {
+    return pkg.discounted_price
+  }
+  const price = Number(pkg.price || 0)
+  const rawRate = Number(pkg.discount_rate || 0)
+  const rate = rawRate > 1 ? rawRate / 100 : rawRate
+  return rate > 0 ? price * (1 - rate) : price
+}
+
 // 格式化套餐折扣（折扣值如 0.1 表示 10%折扣，显示为 9折）
 const formatDiscount = (discountValue) => {
-  if (!discountValue || discountValue <= 0 || discountValue >= 1) return ''
+  const rawValue = Number(discountValue || 0)
+  const normalizedValue = rawValue > 1 ? rawValue / 100 : rawValue
+  if (!normalizedValue || normalizedValue <= 0 || normalizedValue >= 1) return ''
   const locale = getLocale()
   
   if (locale === 'zh-CN' || locale === 'zh-TW') {
     // 中文显示：xx折（例如：9折）
     // discountValue 是折扣值（如 0.1 表示 10%折扣），需要转换为折数（如 9折）
     // 折数 = (1 - discountValue) * 10
-    const discount = (1 - discountValue) * 10
+    const discount = (1 - normalizedValue) * 10
     const formatted = discount % 1 === 0 
       ? discount.toFixed(0) 
       : discount.toFixed(2).replace(/\.?0+$/, '')
     return `${formatted}折`
   } else {
     // 英文显示：xx% off（例如：10% off）
-    const percentage = discountValue * 100
+    const percentage = normalizedValue * 100
     const formattedPercentage = percentage % 1 === 0 
       ? percentage.toFixed(0) 
       : percentage.toFixed(2).replace(/\.?0+$/, '')
@@ -1534,16 +1553,21 @@ onUnmounted(() => {
 }
 
 .modal-footer-fixed {
-  background: #fff;
+  background: #f3f3f3;
   border-top: 1px solid #ddd;
-  padding: 0.5rem 1.5rem;
-  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 88rpx;
+  padding: 12rpx 24rpx calc(12rpx + env(safe-area-inset-bottom, 0px));
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: relative;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
   flex-shrink: 0;
-  z-index: 100;
+  z-index: 10010;
   box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.1);
 }
 
@@ -1562,14 +1586,20 @@ onUnmounted(() => {
   width: 100%;
 }
 
+.footer-price-label {
+  color: #666;
+  font-size: 22rpx;
+}
+
 .price-row {
   display: flex;
   align-items: center;
   gap: max(0.5rem, 10rpx);
+  flex-wrap: wrap;
 }
 
 .footer-price {
-  font-size: max(1.1rem, 22rpx);
+  font-size: max(1.1rem, 28rpx);
   font-weight: 600;
   color: #333;
   white-space: nowrap;
@@ -1613,7 +1643,8 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: max(0.5rem, 10rpx);
-  min-width: max(6rem, 120rpx);
+  min-width: max(6rem, 150rpx);
+  min-height: 72rpx;
   justify-content: center;
   flex-shrink: 0;
   margin-right: 0;

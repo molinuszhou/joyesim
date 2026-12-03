@@ -39,8 +39,9 @@
           <view class="animation-container">
             <c-lottie
               v-if="currentAnimationPath && isAnimationReady"
-              :src="currentAnimationPath"
+              :width="'100%'"
               :height="'30vh'"
+              :data="currentAnimationData"
               :autoPlay="true"
               :loop="false"
               :renderer="rendererType"
@@ -218,6 +219,8 @@ import SearchPanel from './components/SearchPanel.vue'
 // import BuyNowModal from './components/BuyNowModal.vue'
 import PackageDetail from './components/PackageDetail.vue'
 import "@/static/fonts/iconfont.css"
+import home1Animation from '@/static/home/home1.json'
+import home2Animation from '@/static/home/home2.json'
 import {getOperatorPackages} from "@/api/package.js"
 import { searchCities } from '@/api/cities.js'
 import { trackPageView, trackPageHide } from '@/utils/analytics.js'
@@ -227,6 +230,9 @@ const lottieRef = ref(null)
 const isAnimationReady = ref(false)
 const currentAnimationIndex = ref(0)
 const currentAnimationPath = ref('')
+const currentAnimationData = computed(() => (
+  currentAnimationIndex.value === 0 ? home1Animation : home2Animation
+))
 
 const animationFiles = [
   '/static/home/home1.json',
