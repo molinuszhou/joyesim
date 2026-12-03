@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "JoyeSIM"
-include(":app", ":libs:lpac-jni")
+include(":app")

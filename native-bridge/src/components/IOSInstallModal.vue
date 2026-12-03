@@ -6,7 +6,7 @@
         <view class="header-left" @click="handleClose">
           <text class="back-icon iconfont icon-arrowleft"></text>
         </view>
-        <text class="header-title">{{ nativeAndroidHost ? t('esim.installEsim') : t('iosInstall.title') }}</text>
+        <text class="header-title">{{ t('iosInstall.title') }}</text>
         <view class="header-right">
           <text class="more-icon" @click="toggleMoreMenu">⋯</text>
         </view>
@@ -36,7 +36,7 @@
       </view>
 
       <!-- 步骤1：选择iOS版本 -->
-      <view v-if="!nativeAndroidHost" class="step-section">
+      <view class="step-section">
         <text class="step-title">{{ t('iosInstall.step1Title') }}</text>
         <view class="dropdown-container">
           <view class="ios-version-dropdown" @click="toggleVersionDropdown">
@@ -65,7 +65,7 @@
         <text class="step-description">{{ t('iosInstall.selectIosVersionDesc') }}</text>
       </view>
 
-      <!-- 步骤2：安装 eSIM（Android 内置 eSIM 使用二维码；可拆卸 eSIM 可通过受支持读卡器写入） -->
+      <!-- 步骤2：安装套餐 -->
       <view class="step-section">
         <text class="step-title">{{ t('iosInstall.step2Title') }}</text>
         
@@ -83,8 +83,7 @@
               ></image>
             </view>
             <text class="qr-description">{{ t('iosInstall.scanQrCode') }}</text>
-            <text v-if="nativeAndroidHost" class="android-embedded-esim-hint">内置 eSIM：请在系统设置中选择“添加 eSIM”，再扫描此二维码。本应用不会直接写入手机内置 eSIM。</text>
-            <view class="qr-actions">
+                        <view class="qr-actions">
               <view class="action-btn share-btn" @click="handleScreenshot">
                 <text class="btn-text">{{ t('iosInstall.shareQrCode') }}</text>
               </view>
@@ -119,17 +118,6 @@
                 <text class="copy-icon iconfont icon-fuzhi" @click="copyToClipboard(currentInstallationData?.activation_code)"></text>
               </view>
               <text class="info-value">{{ currentInstallationData?.activation_code || '' }}</text>
-            </view>
-            <view v-if="nativeProvisioningAvailable" class="native-provisioning-card">
-              <text class="native-provisioning-title">写入可拆卸 eSIM 卡</text>
-              <text class="native-provisioning-description">仅可用于已获 JoyeSIM ARA-M 授权的可拆卸 eSIM 卡，或兼容的 USB CCID 读卡器。</text>
-              <view class="native-provisioning-button" :class="{ disabled: nativeProvisioningBusy }" @click="startNativeProvisioning">
-                <text class="btn-text">{{ nativeProvisioningBusy ? nativeProvisioningText : '写入 SIM 卡 eUICC' }}</text>
-              </view>
-              <view v-if="usbCcidAvailable" class="native-provisioning-button usb-ccid-button" :class="{ disabled: nativeProvisioningBusy }" @click="startUsbCcidProvisioning">
-                <text class="btn-text">{{ nativeProvisioningBusy ? nativeProvisioningText : '通过 USB CCID 读卡器写入 eSIM' }}</text>
-              </view>
-              <text v-if="nativeProvisioningText" class="native-provisioning-status">{{ nativeProvisioningText }}</text>
             </view>
             <text class="manual-description">{{ t('iosInstall.manualInstallDesc') }}</text>
           </view>
@@ -238,13 +226,6 @@ import html2canvas from 'html2canvas'
 import "@/static/fonts/iconfont.css"
 import "@/static/fonts2/iconfont.css"
 import { getSimInstructionsByIccid } from '@/api/esim.js'
-import {
-  getNativeEsimCapabilities,
-  isNativeProvisioningAvailable,
-  onNativeEsimEvent,
-  startNativeRemovableProvisioning,
-  startNativeUsbCcidProvisioning
-} from '@/utils/native-esim.js'
 
 // Props
 const props = defineProps({
@@ -271,12 +252,6 @@ const showMoreMenu = ref(false)
 const qrCodeLoaded = ref(false) // 二维码加载状态
 const instructionsData = ref(null)
 const lastLoadedIccid = ref(null)
-const nativeAndroidHost = ref(false)
-const nativeProvisioningAvailable = ref(false)
-const usbCcidAvailable = ref(false)
-const nativeProvisioningBusy = ref(false)
-const nativeProvisioningText = ref('')
-let removeNativeEsimListener = null
 
 // 从接口数据中获取iOS版本列表
 const iosVersions = computed(() => {
@@ -309,13 +284,6 @@ const currentInstallationData = computed(() => {
   } else {
     return selectedVersion.value.installation_manual
   }
-})
-
-const nativeActivationCode = computed(() => {
-  const data = currentInstallationData.value
-  if (!data) return ''
-  return data.smdp_address_and_activation_code ||
-    (data.smdp_address && data.activation_code ? `LPA:1$${data.smdp_address}$${data.activation_code}` : '')
 })
 
 // 解析后端返回结构中的 instructions
@@ -378,68 +346,6 @@ const fetchSimInstructions = async () => {
     }
   } finally {
     uni.hideLoading()
-  }
-}
-
-const startNativeProvisioning = () => {
-  if (nativeProvisioningBusy.value) return
-  if (!nativeActivationCode.value) {
-    uni.showToast({ title: 'Activation code is unavailable', icon: 'none' })
-    return
-  }
-
-  try {
-    nativeProvisioningBusy.value = true
-    nativeProvisioningText.value = 'Checking removable eSIM card…'
-    startNativeRemovableProvisioning({
-      activationCode: nativeActivationCode.value,
-      confirmationCode: '',
-      imei: ''
-    })
-  } catch (_) {
-    nativeProvisioningBusy.value = false
-    nativeProvisioningText.value = 'Unable to start native eSIM provisioning.'
-  }
-}
-
-const startUsbCcidProvisioning = () => {
-  if (nativeProvisioningBusy.value) return
-  if (!nativeActivationCode.value) {
-    uni.showToast({ title: 'Activation code is unavailable', icon: 'none' })
-    return
-  }
-
-  try {
-    nativeProvisioningBusy.value = true
-    nativeProvisioningText.value = 'Requesting USB reader permission…'
-    startNativeUsbCcidProvisioning({
-      activationCode: nativeActivationCode.value,
-      confirmationCode: '',
-      imei: ''
-    })
-  } catch (_) {
-    nativeProvisioningBusy.value = false
-    nativeProvisioningText.value = 'Unable to start USB CCID provisioning.'
-  }
-}
-
-const handleNativeEsimEvent = (event) => {
-  if (event?.type !== 'provisioning') return
-
-  if (event.state === 'checking_card') {
-    nativeProvisioningBusy.value = true
-    nativeProvisioningText.value = 'Checking removable eSIM card…'
-  } else if (event.state === 'downloading') {
-    nativeProvisioningBusy.value = true
-    nativeProvisioningText.value = `Writing eSIM profile: ${event.progress || 0}%`
-  } else if (event.state === 'completed') {
-    nativeProvisioningBusy.value = false
-    nativeProvisioningText.value = 'eSIM profile was written successfully.'
-    uni.showToast({ title: 'eSIM installed', icon: 'success' })
-  } else if (event.state === 'failed') {
-    nativeProvisioningBusy.value = false
-    nativeProvisioningText.value = event.message || 'eSIM provisioning failed.'
-    uni.showToast({ title: nativeProvisioningText.value, icon: 'none' })
   }
 }
 
@@ -828,12 +734,6 @@ watch(() => iosVersions.value, (newVersions) => {
 
 // 组件挂载时初始化默认版本并拉取数据（若已可见）
 onMounted(() => {
-  const capabilities = getNativeEsimCapabilities()
-  nativeAndroidHost.value = capabilities.platform === 'android'
-  nativeProvisioningAvailable.value = nativeAndroidHost.value && isNativeProvisioningAvailable()
-  usbCcidAvailable.value = nativeAndroidHost.value && capabilities.usbCcid === true
-  removeNativeEsimListener = onNativeEsimEvent(handleNativeEsimEvent)
-
   initializeDefaultVersion()
   if (props.visible) {
     fetchSimInstructions()
@@ -841,7 +741,6 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  if (removeNativeEsimListener) removeNativeEsimListener()
 })
 </script>
 <style lang="scss" scoped>
@@ -1377,66 +1276,5 @@ onUnmounted(() => {
     max-height: max(60vh, 20rem);
     overflow-y: auto;
   }
-}
-</style> 
-
-
-<style lang="scss" scoped>
-.native-provisioning-card {
-  margin-top: 24rpx;
-  padding: 24rpx;
-  border: 1rpx solid #e4dcf1;
-  border-radius: 16rpx;
-  background: #faf8ff;
-}
-
-.native-provisioning-title {
-  display: block;
-  color: #2c1b47;
-  font-size: 28rpx;
-  font-weight: 600;
-}
-
-.native-provisioning-description,
-.native-provisioning-status {
-  display: block;
-  margin-top: 10rpx;
-  color: #696273;
-  font-size: 23rpx;
-  line-height: 1.5;
-}
-
-.native-provisioning-button {
-  margin-top: 18rpx;
-  padding: 18rpx 22rpx;
-  border-radius: 12rpx;
-  background: linear-gradient(90deg, #764ba2, #9b6ec6);
-  text-align: center;
-}
-
-.native-provisioning-button.disabled {
-  opacity: 0.65;
-}
-</style>
-
-
-<style lang="scss" scoped>
-.android-embedded-esim-hint {
-  display: block;
-  margin: 18rpx 0;
-  padding: 18rpx;
-  border-radius: 12rpx;
-  background: #f4f8ff;
-  color: #44546a;
-  font-size: 23rpx;
-  line-height: 1.55;
-}
-</style>
-
-
-<style lang="scss" scoped>
-.usb-ccid-button {
-  margin-top: 12rpx;
-  background: linear-gradient(90deg, #445b7c, #5f7fa8);
 }
 </style>

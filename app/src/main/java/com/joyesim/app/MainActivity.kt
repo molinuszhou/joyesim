@@ -1,10 +1,7 @@
 package com.joyesim.app
 
 import android.annotation.SuppressLint
-import android.content.BroadcastReceiver
-import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
 import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
@@ -23,10 +20,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
-import androidx.core.content.ContextCompat
 import androidx.webkit.WebViewAssetLoader
-import com.joyesim.app.euicc.provisioning.JoyeProvisioningService
-import com.joyesim.app.euicc.usb.UsbCcidPermissionRequester
 import com.stripe.android.PaymentConfiguration
 import com.stripe.android.paymentsheet.PaymentSheet
 import com.stripe.android.paymentsheet.PaymentSheetResult
@@ -35,8 +29,6 @@ import org.json.JSONObject
 class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
     private lateinit var assetLoader: WebViewAssetLoader
-    private lateinit var usbPermissionRequester: UsbCcidPermissionRequester
-    private lateinit var webBridge: JoyeWebBridge
     private lateinit var paymentSheet: PaymentSheet
     private var pendingPaymentRequestId: String? = null
     private lateinit var startupOverlay: LinearLayout
@@ -52,13 +44,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private val provisioningEventReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            if (intent.action != JoyeProvisioningService.ACTION_STATUS_EVENT) return
-            intent.getStringExtra(JoyeProvisioningService.EXTRA_EVENT_JSON)?.let(::dispatchNativeEvent)
-        }
-    }
-
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -70,14 +55,6 @@ class MainActivity : ComponentActivity() {
             .addPathHandler("/static/", WebViewAssetLoader.AssetsPathHandler(this))
             .build()
 
-        ContextCompat.registerReceiver(
-            this,
-            provisioningEventReceiver,
-            IntentFilter(JoyeProvisioningService.ACTION_STATUS_EVENT),
-            ContextCompat.RECEIVER_NOT_EXPORTED
-        )
-        usbPermissionRequester = UsbCcidPermissionRequester(this)
-        webBridge = JoyeWebBridge(this, usbPermissionRequester, ::dispatchNativeEvent)
         paymentSheet = PaymentSheet(this, ::onStripePaymentSheetResult)
 
         webView = WebView(this).apply {
@@ -88,7 +65,6 @@ class MainActivity : ComponentActivity() {
             settings.mediaPlaybackRequiresUserGesture = true
             settings.userAgentString = "${settings.userAgentString} JoyeSIM-Android/1.1.9"
 
-            addJavascriptInterface(webBridge, JoyeWebBridge.INTERFACE_NAME)
             addJavascriptInterface(
                 JoyeApiBridge(this@MainActivity.applicationContext),
                 JoyeApiBridge.INTERFACE_NAME
@@ -125,10 +101,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         mainHandler.removeCallbacks(startupTimeout)
-        webBridge.dispose()
-        usbPermissionRequester.close()
-        runCatching { unregisterReceiver(provisioningEventReceiver) }
-        webView.removeJavascriptInterface(JoyeWebBridge.INTERFACE_NAME)
         webView.removeJavascriptInterface(JoyeApiBridge.INTERFACE_NAME)
         webView.removeJavascriptInterface(JoyeRuntimeBridge.INTERFACE_NAME)
         webView.removeJavascriptInterface(JoyePaymentBridge.INTERFACE_NAME)

@@ -1,4 +1,4 @@
-import { onNativeEsimEvent } from './native-esim.js'
+import { onNativeEvent } from './native-events.js'
 
 const nativePaymentBridge = () => {
   if (typeof window === 'undefined') return null
@@ -31,7 +31,7 @@ export const presentNativeStripePayment = ({
     reject(new Error('Secure payment session timed out'))
   }, 10 * 60 * 1000)
 
-  const unsubscribe = onNativeEsimEvent((event) => {
+  const unsubscribe = onNativeEvent((event) => {
     if (event?.type !== 'stripe_payment' || event?.requestId !== requestId) return
     clearTimeout(timer)
     unsubscribe()
