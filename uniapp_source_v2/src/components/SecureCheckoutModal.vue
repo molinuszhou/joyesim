@@ -357,18 +357,25 @@ async function completeOrder() {
 
   try {
     // 获取套餐ID
-    let operator = props.productData.operator
-    let packageInfo = operator.packages.find(p => p.id === props.productData.id)
-    let packageId = ""
-    if (packageInfo) {
-      packageId = packageInfo.package_id
+    const operator = props.productData.operator || {}
+    const packages = Array.isArray(operator.packages) ? operator.packages : []
+    const selectedId = String(props.productData.id || '')
+    const packageInfo = packages.find(p =>
+      String(p.id || '') === selectedId || String(p.package_id || '') === selectedId
+    )
+    if (!packageInfo) {
+      errorMessage.value = t('checkout.orderCreateFailed') || '无法找到所选套餐，请返回后重新选择'
+      showError.value = true
+      return
     }
+    const packageId = packageInfo.package_id || packageInfo.id || props.productData.id
+    const packageType = packageInfo.type || props.productData.type || 'sim'
 
     // 构建订单数据
     // 从localstorage中获取用户信息
     let userInfo = getUserInfo()
 
-    if(packageInfo.type === 'sim'){
+    if(packageType === 'sim'){
       const requestData = {
         userId: userInfo.id, // 这里应该从用户状态中获取实际的用户ID
         packageId: packageId,
@@ -385,8 +392,8 @@ async function completeOrder() {
         console.log('订单创建成功:', response)
         const { id, price} = response.data;
         
-        // 注释支付代码，直接跳转到订单完成页面
-        await handlePayment(id, userInfo, packageInfo.type, packageId, packageInfo.title, price)
+        // 创建订单后进入 Stripe 或已保存银行卡支付流程
+        await handlePayment(id, userInfo, packageType, packageId, packageInfo.title, price)
 
         // 直接设置订单数据并跳转到订单完成页面
         // orderData.value = {
@@ -416,7 +423,7 @@ async function completeOrder() {
         errorMessage.value = response?.message || t('checkout.orderCreateFailed')
         showError.value = true
       }
-    }else if(packageInfo.type === 'topup'){
+    }else if(packageType === 'topup'){
       let { iccid, esimPackage } = props.productData
       if(!iccid && esimPackage){
         iccid = esimPackage.sims[0].iccid
@@ -436,7 +443,7 @@ async function completeOrder() {
         const { id ,price} = response.data;
         
         // 调用支付流程
-        await handlePayment(id, userInfo, packageInfo.type, packageId, packageInfo.title, price)
+        await handlePayment(id, userInfo, packageType, packageId, packageInfo.title, price)
       } else {
         errorMessage.value = response?.message || t('checkout.orderCreateFailed')
         showError.value = true
@@ -1039,7 +1046,8 @@ function handleOrderCompletedClose() {
 .checkout-content {
   flex: 1;
   overflow-y: auto;
-  padding: max(2vh, 1rem);
+  box-sizing: border-box;
+  padding: max(2vh, 1rem) max(2vh, 1rem) calc(7rem + env(safe-area-inset-bottom, 0px));
 }
 
 .checkout-header {
@@ -1456,8 +1464,12 @@ function handleOrderCompletedClose() {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: sticky;
+  position: absolute;
+  left: 0;
+  right: 0;
   bottom: 0;
+  z-index: 20;
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
   gap: 2rem;
 }
 
@@ -1572,4 +1584,4 @@ function handleOrderCompletedClose() {
     padding-top: max(env(safe-area-inset-top, max(4vh, 2rem)), max(4vh, 2rem));
   }
 }
-</style> 
+</style>
