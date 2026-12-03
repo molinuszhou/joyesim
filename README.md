@@ -25,11 +25,13 @@ Use JDK 17, Android SDK Platform 36, and Android SDK Build-Tools installed throu
 
 If PowerShell displays the wrapper command incorrectly after copying, use the literal command `.\gradlew.bat :app:assembleDebug` with the two characters `.` and `\` before `gradlew.bat` (the line above is intended to render as `.\gradlew.bat` in plain text).
 
-For a release build, configure the signing values in local Gradle properties or CI secrets and run:
+For a signed release AAB and a signed local-test APK, run the project-local release script (JDK 17/21; no change to system Java):
 
 ```powershell
-.\gradlew.bat :app:assembleRelease
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Release.ps1
 ```
+
+The Play application ID is `com.joyelleasia.esim`, version `1.2.0`, versionCode `105`; the internal Kotlin namespace remains `com.joyesim.app`. Credentials are generated and kept in the ignored, locally protected `.signing/` directory. The script reuses existing keys, signs both formats, verifies signatures/application metadata, and writes verified files to ignored `release-output/`. Back up the private signing directory securely; it is not present on GitHub. See [the Chinese release guide](docs/RELEASE_GUIDE.zh-CN.md) for key backup, Java selection, verification and Play App Signing instructions.
 
 Do not commit keystores, passwords, backend secrets, Stripe secret keys, or local SDK paths. The app uses the production API configured by the storefront; network access and valid Stripe publishable-key configuration are required at runtime. The H5 bundle is packaged under `app/src/main/assets/`, so rebuild the UniApp H5 source and synchronize those assets before an Android build whenever storefront source changes.
 

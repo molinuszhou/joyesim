@@ -11,3 +11,12 @@ node_modules/
 dist/.vite/
 backend/logs/
 backend/.cache/
+
+# Local release credentials, tooling and artifacts (never commit private keys).
+.signing/
+.tools/
+release-output/
+signing.properties
+*.p12
+*.pfx
+tests/__pycache__/

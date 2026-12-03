@@ -1,0 +1,4750 @@
+{
+  "updatedDate": "2026-12-03",
+  "providerListDate": "2026-11",
+  "verification": "Public-source review only; not a device-by-device test or worldwide compatibility guarantee.",
+  "sources": [
+    {
+      "id": "airalo",
+      "title": "Airalo — supported devices",
+      "url": "https://www.airalo.com/help/about-airalo/NFHQSUXFCZOM/what-devices-support-esim/D2N6OZSVVM9W",
+      "accessedDate": "2026-12-03"
+    },
+    {
+      "id": "airalo-check",
+      "title": "Airalo — compatibility check",
+      "url": "https://www.airalo.com/how-airalo-works/device-compatibility",
+      "accessedDate": "2026-12-03"
+    },
+    {
+      "id": "airalo-turkey",
+      "title": "Airalo — Turkey eSIM activation",
+      "url": "https://www.airalo.com/help/getting-started-with-airalo/E8DFWD88SHUX/how-do-i-activate-the-esim-on-an-iphone-or-ipad-in-turkey/7PCBECKNAPOB",
+      "accessedDate": "2026-12-03"
+    },
+    {
+      "id": "apple-setup",
+      "title": "Apple — set up eSIM",
+      "url": "https://support.apple.com/en-us/118669",
+      "accessedDate": "2026-12-03"
+    },
+    {
+      "id": "apple-china",
+      "title": "Apple — eSIM in mainland China",
+      "url": "https://support.apple.com/en-us/123879",
+      "accessedDate": "2026-12-03"
+    },
+    {
+      "id": "apple-hk",
+      "title": "Apple — Hong Kong / Macao variants",
+      "url": "https://support.apple.com/en-us/108898",
+      "accessedDate": "2026-12-03"
+    },
+    {
+      "id": "samsung-uk",
+      "title": "Samsung — UK device and region list",
+      "url": "https://www.samsung.com/uk/support/mobile-devices/galaxy-esim-and-supported-network-carriers/",
+      "accessedDate": "2026-12-03"
+    },
+    {
+      "id": "samsung-au",
+      "title": "Samsung — Australia device list",
+      "url": "https://www.samsung.com/au/support/mobile-devices/esim-compatibility/",
+      "accessedDate": "2026-12-03"
+    },
+    {
+      "id": "google-sim",
+      "title": "Google — Pixel eSIM and exceptions",
+      "url": "https://support.google.com/pixelphone/answer/7086887?hl=en",
+      "accessedDate": "2026-12-03"
+    },
+    {
+      "id": "google-dual",
+      "title": "Google — Pixel dual SIM",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en",
+      "accessedDate": "2026-12-03"
+    },
+    {
+      "id": "google-esim",
+      "title": "Google — eSIM and Pixel 10",
+      "url": "https://support.google.com/pixelphone/answer/16115741?hl=en",
+      "accessedDate": "2026-12-03"
+    }
+  ],
+  "devices": [
+    {
+      "brand": "Apple",
+      "name": "iPhone Duo",
+      "notes": {
+        "zh-CN": "中国大陆销售版支持 eSIM，但境内不能安装境外运营商 eSIM；须在中国大陆以外并开启定位服务安装。香港/澳门版支持。",
+        "zh-TW": "中國大陸銷售版支援 eSIM，但境內不能安裝境外電信業者 eSIM；須在中國大陸以外並開啟定位服務安裝。香港/澳門版支援。",
+        "en": "Mainland China variants support eSIM, but non-mainland carrier eSIMs must be installed outside mainland China with Location Services on. Hong Kong/Macao variants support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-setup",
+        "apple-china",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 18 Pro",
+      "notes": {
+        "zh-CN": "中国大陆销售版支持 eSIM，但境内不能安装境外运营商 eSIM；须在中国大陆以外并开启定位服务安装。香港/澳门版支持。",
+        "zh-TW": "中國大陸銷售版支援 eSIM，但境內不能安裝境外電信業者 eSIM；須在中國大陸以外並開啟定位服務安裝。香港/澳門版支援。",
+        "en": "Mainland China variants support eSIM, but non-mainland carrier eSIMs must be installed outside mainland China with Location Services on. Hong Kong/Macao variants support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-setup",
+        "apple-china",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 18 Pro Max",
+      "notes": {
+        "zh-CN": "中国大陆销售版支持 eSIM，但境内不能安装境外运营商 eSIM；须在中国大陆以外并开启定位服务安装。香港/澳门版支持。",
+        "zh-TW": "中國大陸銷售版支援 eSIM，但境內不能安裝境外電信業者 eSIM；須在中國大陸以外並開啟定位服務安裝。香港/澳門版支援。",
+        "en": "Mainland China variants support eSIM, but non-mainland carrier eSIMs must be installed outside mainland China with Location Services on. Hong Kong/Macao variants support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-setup",
+        "apple-china",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 17e",
+      "notes": {
+        "zh-CN": "中国大陆销售版支持 eSIM，但境内不能安装境外运营商 eSIM；须在中国大陆以外并开启定位服务安装。香港/澳门版支持。",
+        "zh-TW": "中國大陸銷售版支援 eSIM，但境內不能安裝境外電信業者 eSIM；須在中國大陸以外並開啟定位服務安裝。香港/澳門版支援。",
+        "en": "Mainland China variants support eSIM, but non-mainland carrier eSIMs must be installed outside mainland China with Location Services on. Hong Kong/Macao variants support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-setup",
+        "apple-china",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone Air",
+      "notes": {
+        "zh-CN": "中国大陆销售版支持 eSIM，但境内不能安装境外运营商 eSIM；须在中国大陆以外并开启定位服务安装。香港/澳门版支持。",
+        "zh-TW": "中國大陸銷售版支援 eSIM，但境內不能安裝境外電信業者 eSIM；須在中國大陸以外並開啟定位服務安裝。香港/澳門版支援。",
+        "en": "Mainland China variants support eSIM, but non-mainland carrier eSIMs must be installed outside mainland China with Location Services on. Hong Kong/Macao variants support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-setup",
+        "apple-china",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 17",
+      "notes": {
+        "zh-CN": "中国大陆销售版不支持 eSIM；香港/澳门销售版支持。",
+        "zh-TW": "中國大陸銷售版不支援 eSIM；香港/澳門銷售版支援。",
+        "en": "Mainland China variants do not support eSIM; Hong Kong/Macao variants support it."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-setup",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 17 Pro",
+      "notes": {
+        "zh-CN": "中国大陆销售版不支持 eSIM；香港/澳门销售版支持。",
+        "zh-TW": "中國大陸銷售版不支援 eSIM；香港/澳門銷售版支援。",
+        "en": "Mainland China variants do not support eSIM; Hong Kong/Macao variants support it."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-setup",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 17 Pro Max",
+      "notes": {
+        "zh-CN": "中国大陆销售版不支持 eSIM；香港/澳门销售版支持。",
+        "zh-TW": "中國大陸銷售版不支援 eSIM；香港/澳門銷售版支援。",
+        "en": "Mainland China variants do not support eSIM; Hong Kong/Macao variants support it."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-setup",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 16e",
+      "notes": {
+        "zh-CN": "中国大陆销售版不支持 eSIM；香港/澳门销售版支持。",
+        "zh-TW": "中國大陸銷售版不支援 eSIM；香港/澳門銷售版支援。",
+        "en": "Mainland China variants do not support eSIM; Hong Kong/Macao variants support it."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-setup",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 13 Mini",
+      "notes": {
+        "zh-CN": "中国大陆销售版不支持 eSIM；香港/澳门销售版支持。",
+        "zh-TW": "中國大陸銷售版不支援 eSIM；香港/澳門銷售版支援。",
+        "en": "Mainland China variants do not support eSIM; Hong Kong/Macao variants support it."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-setup",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 12 Mini",
+      "notes": {
+        "zh-CN": "中国大陆销售版不支持 eSIM；香港/澳门销售版支持。",
+        "zh-TW": "中國大陸銷售版不支援 eSIM；香港/澳門銷售版支援。",
+        "en": "Mainland China variants do not support eSIM; Hong Kong/Macao variants support it."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-setup",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone XS",
+      "notes": {
+        "zh-CN": "中国大陆销售版不支持 eSIM；香港/澳门销售版支持。",
+        "zh-TW": "中國大陸銷售版不支援 eSIM；香港/澳門銷售版支援。",
+        "en": "Mainland China variants do not support eSIM; Hong Kong/Macao variants support it."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-setup",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone SE (2020)",
+      "notes": {
+        "zh-CN": "中国大陆销售版不支持 eSIM；香港/澳门销售版支持。",
+        "zh-TW": "中國大陸銷售版不支援 eSIM；香港/澳門銷售版支援。",
+        "en": "Mainland China variants do not support eSIM; Hong Kong/Macao variants support it."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-setup",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone SE (2022)",
+      "notes": {
+        "zh-CN": "中国大陆销售版不支持 eSIM；香港/澳门销售版支持。",
+        "zh-TW": "中國大陸銷售版不支援 eSIM；香港/澳門銷售版支援。",
+        "en": "Mainland China variants do not support eSIM; Hong Kong/Macao variants support it."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-setup",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 16",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 16 Plus",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 16 Pro",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 16 Pro Max",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 15",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 15 Plus",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 15 Pro",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 15 Pro Max",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 14",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 14 Plus",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 14 Pro",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 14 Pro Max",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 13",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 13 Pro",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 13 Pro Max",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 12",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 12 Pro",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 12 Pro Max",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 11",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 11 Pro",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone 11 Pro Max",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone XS Max",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPhone XR",
+      "notes": {
+        "zh-CN": "中国大陆、香港及澳门销售版不支持 eSIM。",
+        "zh-TW": "中國大陸、香港及澳門銷售版不支援 eSIM。",
+        "en": "Mainland China, Hong Kong and Macao variants do not support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "apple-hk"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPad (7th generation and later)",
+      "notes": {
+        "zh-CN": "仅 Wi-Fi + Cellular 版本；须核对具体销售地区。土耳其购入的部分旧设备可能需先启用 eSIM。",
+        "zh-TW": "僅 Wi-Fi + Cellular 版本；須核對具體銷售地區。土耳其購入的部分舊裝置可能需先啟用 eSIM。",
+        "en": "Wi-Fi + Cellular variants only; check the sales region. Some older devices purchased in Turkey may need eSIM enabled first."
+      },
+      "sourceIds": [
+        "airalo",
+        "airalo-turkey"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPad Air (3rd generation and later)",
+      "notes": {
+        "zh-CN": "仅 Wi-Fi + Cellular 版本；须核对具体销售地区。土耳其购入的部分旧设备可能需先启用 eSIM。",
+        "zh-TW": "僅 Wi-Fi + Cellular 版本；須核對具體銷售地區。土耳其購入的部分舊裝置可能需先啟用 eSIM。",
+        "en": "Wi-Fi + Cellular variants only; check the sales region. Some older devices purchased in Turkey may need eSIM enabled first."
+      },
+      "sourceIds": [
+        "airalo",
+        "airalo-turkey"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPad Pro 11-inch (1st generation and later)",
+      "notes": {
+        "zh-CN": "仅 Wi-Fi + Cellular 版本；须核对具体销售地区。土耳其购入的部分旧设备可能需先启用 eSIM。",
+        "zh-TW": "僅 Wi-Fi + Cellular 版本；須核對具體銷售地區。土耳其購入的部分舊裝置可能需先啟用 eSIM。",
+        "en": "Wi-Fi + Cellular variants only; check the sales region. Some older devices purchased in Turkey may need eSIM enabled first."
+      },
+      "sourceIds": [
+        "airalo",
+        "airalo-turkey"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPad Pro 12.9-inch (3rd generation and later)",
+      "notes": {
+        "zh-CN": "仅 Wi-Fi + Cellular 版本；须核对具体销售地区。土耳其购入的部分旧设备可能需先启用 eSIM。",
+        "zh-TW": "僅 Wi-Fi + Cellular 版本；須核對具體銷售地區。土耳其購入的部分舊裝置可能需先啟用 eSIM。",
+        "en": "Wi-Fi + Cellular variants only; check the sales region. Some older devices purchased in Turkey may need eSIM enabled first."
+      },
+      "sourceIds": [
+        "airalo",
+        "airalo-turkey"
+      ]
+    },
+    {
+      "brand": "Apple",
+      "name": "iPad Mini (5th generation and later)",
+      "notes": {
+        "zh-CN": "仅 Wi-Fi + Cellular 版本；须核对具体销售地区。土耳其购入的部分旧设备可能需先启用 eSIM。",
+        "zh-TW": "僅 Wi-Fi + Cellular 版本；須核對具體銷售地區。土耳其購入的部分舊裝置可能需先啟用 eSIM。",
+        "en": "Wi-Fi + Cellular variants only; check the sales region. Some older devices purchased in Turkey may need eSIM enabled first."
+      },
+      "sourceIds": [
+        "airalo",
+        "airalo-turkey"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy A57",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy A56",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy A55 5G",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy A54 5G",
+      "notes": {
+        "zh-CN": "Samsung 标注欧洲、北美、韩国及日本版本；其他地区须核查。",
+        "zh-TW": "Samsung 標註歐洲、北美、韓國及日本版本；其他地區須核查。",
+        "en": "Samsung specifies Europe, North America, Korea and Japan; check other variants."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy A37",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy A36",
+      "notes": {
+        "zh-CN": "英国官方页列欧洲、北美、韩国；澳大利亚页另列 A36 5G，请核对具体 SKU。",
+        "zh-TW": "英國官方頁列歐洲、北美、韓國；澳洲頁另列 A36 5G，請核對具體 SKU。",
+        "en": "UK support lists Europe/North America/Korea; Australian support also lists A36 5G. Check the exact SKU."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy A35 5G",
+      "notes": {
+        "zh-CN": "Samsung 标注欧洲、北美及韩国版本；其他地区须核查。",
+        "zh-TW": "Samsung 標註歐洲、北美及韓國版本；其他地區須核查。",
+        "en": "Samsung specifies Europe, North America and Korea; check other variants."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy A23 5G",
+      "notes": {
+        "zh-CN": "仅日本版本。",
+        "zh-TW": "僅日本版本。",
+        "en": "Japan variants only."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy A17 5G (North America)",
+      "notes": {
+        "zh-CN": "Samsung 明确仅 A17 5G 北美版本；不是所有 A17 型号。",
+        "zh-TW": "Samsung 明確僅 A17 5G 北美版本；不是所有 A17 型號。",
+        "en": "Samsung specifies A17 5G in North America, not every A17 variant."
+      },
+      "sourceIds": [
+        "samsung-uk"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy XCover7 Pro",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z TriFold",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Flip",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Flip 5G",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Flip 3 5G",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Flip 4",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Flip 5",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Flip6",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Flip7",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Flip7 FE",
+      "notes": {
+        "zh-CN": "Samsung 官方明确列出；Airalo 旧 FE 概括性排除不适用于所有新款，请核查具体地区版本。",
+        "zh-TW": "Samsung 官方明確列出；Airalo 舊 FE 概括性排除不適用於所有新款，請核查具體地區版本。",
+        "en": "Explicitly listed by Samsung. Airalo's older blanket FE exclusion does not apply to every newer model; check your regional variant."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Flip8",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Fold",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Fold 2 5G",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Fold 3",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Fold 4",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Fold 5",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Fold 6",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Fold7",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Fold8",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Z Fold8 Ultra",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Note 20",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Note 20 5G",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Note 20 Ultra",
+      "notes": {
+        "zh-CN": "Airalo 对美国版有排除说明；其他地区也须核查运营商及固件，不能保证任意版本支持。",
+        "zh-TW": "Airalo 對美國版有排除說明；其他地區也須核查電信業者及韌體，不能保證任意版本支援。",
+        "en": "Airalo excludes US variants; verify carrier and firmware for other regions too. Support is not guaranteed for every variant."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Note 20 Ultra 5G",
+      "notes": {
+        "zh-CN": "Airalo 对美国版有排除说明；其他地区也须核查运营商及固件，不能保证任意版本支持。",
+        "zh-TW": "Airalo 對美國版有排除說明；其他地區也須核查電信業者及韌體，不能保證任意版本支援。",
+        "en": "Airalo excludes US variants; verify carrier and firmware for other regions too. Support is not guaranteed for every variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S20",
+      "notes": {
+        "zh-CN": "Airalo 对美国版有排除说明；其他地区也须核查运营商及固件，不能保证任意版本支持。",
+        "zh-TW": "Airalo 對美國版有排除說明；其他地區也須核查電信業者及韌體，不能保證任意版本支援。",
+        "en": "Airalo excludes US variants; verify carrier and firmware for other regions too. Support is not guaranteed for every variant."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S20 5G",
+      "notes": {
+        "zh-CN": "Airalo 对美国版有排除说明；其他地区也须核查运营商及固件，不能保证任意版本支持。",
+        "zh-TW": "Airalo 對美國版有排除說明；其他地區也須核查電信業者及韌體，不能保證任意版本支援。",
+        "en": "Airalo excludes US variants; verify carrier and firmware for other regions too. Support is not guaranteed for every variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S20+",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S20+ 5G",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S20 Ultra",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S20 Ultra 5G",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S21 5G",
+      "notes": {
+        "zh-CN": "Airalo 对美国版有排除说明；其他地区也须核查运营商及固件，不能保证任意版本支持。",
+        "zh-TW": "Airalo 對美國版有排除說明；其他地區也須核查電信業者及韌體，不能保證任意版本支援。",
+        "en": "Airalo excludes US variants; verify carrier and firmware for other regions too. Support is not guaranteed for every variant."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S21+ 5G",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S21 Ultra 5G",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S22 5G",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S22+ 5G",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S22 Ultra 5G",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S23",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S23 FE",
+      "notes": {
+        "zh-CN": "Samsung 官方明确列出；Airalo 旧 FE 概括性排除不适用于所有新款，请核查具体地区版本。",
+        "zh-TW": "Samsung 官方明確列出；Airalo 舊 FE 概括性排除不適用於所有新款，請核查具體地區版本。",
+        "en": "Explicitly listed by Samsung. Airalo's older blanket FE exclusion does not apply to every newer model; check your regional variant."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S23+",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S23 Ultra",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S24",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S24+",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S24 Ultra",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S24 FE",
+      "notes": {
+        "zh-CN": "Samsung 官方明确列出；Airalo 旧 FE 概括性排除不适用于所有新款，请核查具体地区版本。",
+        "zh-TW": "Samsung 官方明確列出；Airalo 舊 FE 概括性排除不適用於所有新款，請核查具體地區版本。",
+        "en": "Explicitly listed by Samsung. Airalo's older blanket FE exclusion does not apply to every newer model; check your regional variant."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S25",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S25 Edge",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S25+",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S25 Ultra",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S25 FE",
+      "notes": {
+        "zh-CN": "Samsung 官方明确列出；Airalo 旧 FE 概括性排除不适用于所有新款，请核查具体地区版本。",
+        "zh-TW": "Samsung 官方明確列出；Airalo 舊 FE 概括性排除不適用於所有新款，請核查具體地區版本。",
+        "en": "Explicitly listed by Samsung. Airalo's older blanket FE exclusion does not apply to every newer model; check your regional variant."
+      },
+      "sourceIds": [
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S26",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S26+",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S26 Ultra",
+      "notes": {
+        "zh-CN": "不同地区、运营商及固件可能禁用 eSIM；尤其注意中国大陆/香港/台湾及早期美国版限制，不能按系列名称直接判断。",
+        "zh-TW": "不同地區、電信業者及韌體可能停用 eSIM；尤其注意中國大陸/香港/台灣及早期美國版限制，不能按系列名稱直接判斷。",
+        "en": "eSIM can differ by region, carrier and firmware. Check mainland China/Hong Kong/Taiwan variants and early US models; a series name is not a guarantee."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy S26 FE",
+      "notes": {
+        "zh-CN": "Samsung 官方明确列出；Airalo 旧 FE 概括性排除不适用于所有新款，请核查具体地区版本。",
+        "zh-TW": "Samsung 官方明確列出；Airalo 舊 FE 概括性排除不適用於所有新款，請核查具體地區版本。",
+        "en": "Explicitly listed by Samsung. Airalo's older blanket FE exclusion does not apply to every newer model; check your regional variant."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Tab A11+ (5G, North America)",
+      "notes": {
+        "zh-CN": "仅蜂窝网络版本；Wi-Fi-only 不支持，须核查具体地区及运营商。",
+        "zh-TW": "僅行動網路版本；Wi-Fi-only 不支援，須核查具體地區及電信業者。",
+        "en": "Cellular variants only, not Wi-Fi-only. Check the sales region and carrier."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Tab S10 FE 5G",
+      "notes": {
+        "zh-CN": "仅蜂窝网络版本；Wi-Fi-only 不支持，须核查具体地区及运营商。",
+        "zh-TW": "僅行動網路版本；Wi-Fi-only 不支援，須核查具體地區及電信業者。",
+        "en": "Cellular variants only, not Wi-Fi-only. Check the sales region and carrier."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Tab S10 FE+",
+      "notes": {
+        "zh-CN": "仅蜂窝网络版本；Wi-Fi-only 不支持，须核查具体地区及运营商。",
+        "zh-TW": "僅行動網路版本；Wi-Fi-only 不支援，須核查具體地區及電信業者。",
+        "en": "Cellular variants only, not Wi-Fi-only. Check the sales region and carrier."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Tab S11 5G",
+      "notes": {
+        "zh-CN": "仅蜂窝网络版本；Wi-Fi-only 不支持，须核查具体地区及运营商。",
+        "zh-TW": "僅行動網路版本；Wi-Fi-only 不支援，須核查具體地區及電信業者。",
+        "en": "Cellular variants only, not Wi-Fi-only. Check the sales region and carrier."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "name": "Galaxy Tab S11 Ultra 5G",
+      "notes": {
+        "zh-CN": "仅蜂窝网络版本；Wi-Fi-only 不支持，须核查具体地区及运营商。",
+        "zh-TW": "僅行動網路版本；Wi-Fi-only 不支援，須核查具體地區及電信業者。",
+        "en": "Cellular variants only, not Wi-Fi-only. Check the sales region and carrier."
+      },
+      "sourceIds": [
+        "airalo",
+        "samsung-uk",
+        "samsung-au"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 11",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 11 Pro",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 11 Pro XL",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 11 Pro Fold",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 10",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 10a",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 10 Pro",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 10 Pro XL",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "google-sim",
+        "google-dual",
+        "google-esim"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 10 Pro Fold",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 9",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 9a",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 9 Pro",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 9 Pro XL",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 9 Pro Fold",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 8",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 8a",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 8 Pro",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 7",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 7a",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 7 Pro",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 6",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 6a",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 6 Pro",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 5",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 5a 5G",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 4",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 4a",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 4a 5G",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 4 XL",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel Fold",
+      "notes": {
+        "zh-CN": "请确认运营商解锁及具体地区版本；双 eSIM 等功能还需运营商支持。",
+        "zh-TW": "請確認電信業者解鎖及具體地區版本；雙 eSIM 等功能還需電信業者支援。",
+        "en": "Confirm carrier-unlock and the regional variant; dual-eSIM features also require carrier support."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim",
+        "google-dual"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 2",
+      "notes": {
+        "zh-CN": "仅通过 Google Fi 服务购入的版本支持。",
+        "zh-TW": "僅透過 Google Fi 服務購入的版本支援。",
+        "en": "Only devices purchased with Google Fi service support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 2 XL",
+      "notes": {
+        "zh-CN": "仅通过 Google Fi 服务购入的版本支持。",
+        "zh-TW": "僅透過 Google Fi 服務購入的版本支援。",
+        "en": "Only devices purchased with Google Fi service support eSIM."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 3",
+      "notes": {
+        "zh-CN": "澳大利亚/台湾/日本购入版不支持；美国/加拿大运营商版仅 Sprint 或 Google Fi 有支持例外。",
+        "zh-TW": "澳洲/台灣/日本購入版不支援；美國/加拿大電信業者版僅 Sprint 或 Google Fi 有支援例外。",
+        "en": "Not supported on devices purchased in Australia/Taiwan/Japan; US/Canadian carrier variants have Sprint/Google Fi exceptions."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 3 XL",
+      "notes": {
+        "zh-CN": "澳大利亚/台湾/日本购入版不支持；美国/加拿大运营商版仅 Sprint 或 Google Fi 有支持例外。",
+        "zh-TW": "澳洲/台灣/日本購入版不支援；美國/加拿大電信業者版僅 Sprint 或 Google Fi 有支援例外。",
+        "en": "Not supported on devices purchased in Australia/Taiwan/Japan; US/Canadian carrier variants have Sprint/Google Fi exceptions."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 3a",
+      "notes": {
+        "zh-CN": "Google 排除日本及 Verizon 版；Airalo 另排除东南亚购入版，请核对具体版本。",
+        "zh-TW": "Google 排除日本及 Verizon 版；Airalo 另排除東南亞購入版，請核對具體版本。",
+        "en": "Google excludes Japan/Verizon variants; Airalo also excludes Southeast Asian purchases. Check the exact variant."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim"
+      ]
+    },
+    {
+      "brand": "Google",
+      "name": "Pixel 3a XL",
+      "notes": {
+        "zh-CN": "Google 排除日本及 Verizon 版；Airalo 另排除东南亚购入版，请核对具体版本。",
+        "zh-TW": "Google 排除日本及 Verizon 版；Airalo 另排除東南亞購入版，請核對具體版本。",
+        "en": "Google excludes Japan/Verizon variants; Airalo also excludes Southeast Asian purchases. Check the exact variant."
+      },
+      "sourceIds": [
+        "airalo",
+        "google-sim"
+      ]
+    },
+    {
+      "brand": "HAMMER",
+      "name": "Explorer PRO",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HAMMER",
+      "name": "Blade 3",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HAMMER",
+      "name": "Blade 5G",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HAMMER",
+      "name": "Hammer Construction",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HAMMER",
+      "name": "Ranger",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "myPhone",
+      "name": "NOW eSIM",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "HONOR 90",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "HONOR Magic V5",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "HONOR Magic V6",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "HONOR 200",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "HONOR 200 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "HONOR 400 Lite",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "HONOR 400",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "HONOR 400 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "Magic8 Pro Air",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "Magic8 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "Magic8 Lite",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "Magic7 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "Magic7 Lite",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "Magic6 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "Magic6 Pro RSR",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "Magic Vs3",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "Magic V2",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "Magic V3",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "Magic5 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HONOR",
+      "name": "Magic4 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HUAWEI",
+      "name": "P40",
+      "notes": {
+        "zh-CN": "Airalo 排除中国购入版；仅参考非中国销售版本，P40 Pro+ 不在支持名单内。",
+        "zh-TW": "Airalo 排除中國購入版；僅參考非中國銷售版本，P40 Pro+ 不在支援名單內。",
+        "en": "Airalo excludes devices purchased in China. Check non-China sales variants; P40 Pro+ is not supported."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HUAWEI",
+      "name": "P40 Pro",
+      "notes": {
+        "zh-CN": "Airalo 排除中国购入版；仅参考非中国销售版本，P40 Pro+ 不在支持名单内。",
+        "zh-TW": "Airalo 排除中國購入版；僅參考非中國銷售版本，P40 Pro+ 不在支援名單內。",
+        "en": "Airalo excludes devices purchased in China. Check non-China sales variants; P40 Pro+ is not supported."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HUAWEI",
+      "name": "Mate 40 Pro",
+      "notes": {
+        "zh-CN": "Airalo 排除中国购入版；仅参考非中国销售版本，P40 Pro+ 不在支持名单内。",
+        "zh-TW": "Airalo 排除中國購入版；僅參考非中國銷售版本，P40 Pro+ 不在支援名單內。",
+        "en": "Airalo excludes devices purchased in China. Check non-China sales variants; P40 Pro+ is not supported."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HUAWEI",
+      "name": "Mate 80",
+      "notes": {
+        "zh-CN": "Airalo 排除中国购入版；仅参考非中国销售版本，P40 Pro+ 不在支持名单内。",
+        "zh-TW": "Airalo 排除中國購入版；僅參考非中國銷售版本，P40 Pro+ 不在支援名單內。",
+        "en": "Airalo excludes devices purchased in China. Check non-China sales variants; P40 Pro+ is not supported."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HUAWEI",
+      "name": "Pura 80 Pro",
+      "notes": {
+        "zh-CN": "Airalo 排除中国购入版；仅参考非中国销售版本，P40 Pro+ 不在支持名单内。",
+        "zh-TW": "Airalo 排除中國購入版；僅參考非中國銷售版本，P40 Pro+ 不在支援名單內。",
+        "en": "Airalo excludes devices purchased in China. Check non-China sales variants; P40 Pro+ is not supported."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HUAWEI",
+      "name": "Pura 80 Ultra",
+      "notes": {
+        "zh-CN": "Airalo 排除中国购入版；仅参考非中国销售版本，P40 Pro+ 不在支持名单内。",
+        "zh-TW": "Airalo 排除中國購入版；僅參考非中國銷售版本，P40 Pro+ 不在支援名單內。",
+        "en": "Airalo excludes devices purchased in China. Check non-China sales variants; P40 Pro+ is not supported."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HUAWEI",
+      "name": "Pura 90s Pro Max",
+      "notes": {
+        "zh-CN": "Airalo 排除中国购入版；仅参考非中国销售版本，P40 Pro+ 不在支持名单内。",
+        "zh-TW": "Airalo 排除中國購入版；僅參考非中國銷售版本，P40 Pro+ 不在支援名單內。",
+        "en": "Airalo excludes devices purchased in China. Check non-China sales variants; P40 Pro+ is not supported."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "HUAWEI",
+      "name": "Mate X7",
+      "notes": {
+        "zh-CN": "Airalo 排除中国购入版；仅参考非中国销售版本，P40 Pro+ 不在支持名单内。",
+        "zh-TW": "Airalo 排除中國購入版；僅參考非中國銷售版本，P40 Pro+ 不在支援名單內。",
+        "en": "Airalo excludes devices purchased in China. Check non-China sales variants; P40 Pro+ is not supported."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G34",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G35",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G53",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G54",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G54 Power",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G55",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G67",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G75",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G77",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G85",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G86",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G (2025)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G (2024)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G Power (2024)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G Stylus 5G (2024)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G Stylus 5G (2025)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Moto G Stylus 5G (2026)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 70",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 70 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 70 Ultra",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 70 Fusion",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 60",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 60 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 60 Fusion",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 60 Stylus",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 50",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 50 Fusion",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 50 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 50 Neo",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 50 Ultra",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 40 Neo",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge 40 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge+",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge+ (2023)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge (2024)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge (2023)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Edge (2022)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr (2025)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr+ (2025)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr Ultra (2025)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr 70 (US: Razr 2026)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr 70 Ultra",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr 40",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr 40 Ultra",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr 50",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr 50 Ultra",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr 60",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr 2024",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr+ 2024",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr 2022",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr 2019",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr 5G",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Razr Fold",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "ThinkPhone 25",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Motorola",
+      "name": "Signature",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Nokia",
+      "name": "G60",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Nokia",
+      "name": "XR21",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Nokia",
+      "name": "X30",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OnePlus",
+      "name": "OnePlus 15",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OnePlus",
+      "name": "OnePlus 15R",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OnePlus",
+      "name": "OnePlus 13",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OnePlus",
+      "name": "OnePlus 13R",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OnePlus",
+      "name": "OnePlus 12",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OnePlus",
+      "name": "OnePlus 11",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OnePlus",
+      "name": "OnePlus Open",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Find N2 Flip",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Find N5",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Find N6",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Find X5",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Find X5 Pro",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Find X9 Ultra",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Find X9 Pro",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Find X9",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Find X8 Pro",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Find X8",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Find X3 Pro",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Find X3",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Reno 15",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Reno 15 Pro",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Reno 15 Pro Max",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Reno 15 FS",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Reno14",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "OPPO",
+      "name": "Reno14 Pro",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Rakuten",
+      "name": "Rakuten Big",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Rakuten",
+      "name": "Rakuten Big S",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Rakuten",
+      "name": "Rakuten Mini",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Rakuten",
+      "name": "Rakuten Hand",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Rakuten",
+      "name": "Rakuten Hand 5G",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "name": "AQUOS sense9",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "name": "AQUOS sense8",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "name": "AQUOS sense7",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "name": "AQUOS sense7 plus",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "name": "AQUOS R11",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "name": "AQUOS R10",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "name": "AQUOS R9 Pro",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "name": "AQUOS R9",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "name": "AQUOS R8 pro",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "name": "AQUOS R8",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "name": "AQUOS R8s pro",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "name": "AQUOS wish",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "name": "AQUOS zero6",
+      "notes": {
+        "zh-CN": "仅日本及部分其他销售地区支持；请核查具体版本。",
+        "zh-TW": "僅日本及部分其他銷售地區支援；請核查具體版本。",
+        "en": "Supported in Japan and selected other sales regions; check the exact variant."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sony",
+      "name": "Xperia 1 IV",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sony",
+      "name": "Xperia 1 V",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sony",
+      "name": "Xperia 1 VI",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sony",
+      "name": "Xperia 1 VII",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sony",
+      "name": "Xperia 1 VIII",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sony",
+      "name": "Xperia 5 IV",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sony",
+      "name": "Xperia 5 V",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sony",
+      "name": "Xperia 10 III Lite",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sony",
+      "name": "Xperia 10 IV",
+      "notes": {
+        "zh-CN": "仅欧洲销售版本。",
+        "zh-TW": "僅歐洲銷售版本。",
+        "en": "European sales variants only."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sony",
+      "name": "Xperia 10 V",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sony",
+      "name": "Xperia 10 VI",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sony",
+      "name": "Xperia 10 VII",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Sony",
+      "name": "Xperia 10 VIII",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "TCL",
+      "name": "NxtPaper 70 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "TCL",
+      "name": "60",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "TCL",
+      "name": "60 XE NxtPaper",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "TCL",
+      "name": "50 5G",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "TCL",
+      "name": "50 NxtPaper",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "TCL",
+      "name": "50 Pro NxtPaper",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "TCL",
+      "name": "40 XL",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "TCL",
+      "name": "Tab 8 NXTPAPER 5G",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "T-Mobile",
+      "name": "Revvl 7",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "T-Mobile",
+      "name": "Revvl 7 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "iQOO 15",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "X300 Ultra",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "X300 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "X300",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "X300 FE",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "X200 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "X200",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "X200 FE",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "X200s",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "X200T",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "X100 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "X90 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "V29",
+      "notes": {
+        "zh-CN": "仅欧洲及拉丁美洲销售版本。",
+        "zh-TW": "僅歐洲及拉丁美洲銷售版本。",
+        "en": "European and Latin American sales variants only."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "V29 Lite 5G",
+      "notes": {
+        "zh-CN": "仅欧洲销售版本。",
+        "zh-TW": "僅歐洲銷售版本。",
+        "en": "European sales variants only."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "V40",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "V40 Lite",
+      "notes": {
+        "zh-CN": "仅欧洲销售版本。",
+        "zh-TW": "僅歐洲銷售版本。",
+        "en": "European sales variants only."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "vivo",
+      "name": "V50",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 17 Ultra",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 17",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 15",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 15 Ultra",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 15T Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 15T",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 14",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 14 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 14T",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 14T Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 13",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 13 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 13T",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 13T Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 13 Lite",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Xiaomi",
+      "name": "Xiaomi 12T Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "POCO",
+      "name": "Poco X7",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "POCO",
+      "name": "Poco F8 Ultra",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "POCO",
+      "name": "Poco F8 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Redmi",
+      "name": "Redmi Note 14 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Redmi",
+      "name": "Redmi Note 14 Pro 5G",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Redmi",
+      "name": "Redmi Note 14 Pro+",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Redmi",
+      "name": "Redmi Note 14 Pro+ 5G",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Redmi",
+      "name": "Redmi Note 13 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Redmi",
+      "name": "Redmi Note 13 Pro+",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Redmi",
+      "name": "Redmi Note 11 Pro 5G",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Fairphone",
+      "name": "Fairphone 4",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Fairphone",
+      "name": "Fairphone 5",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Fairphone",
+      "name": "Fairphone (Gen. 6)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Planet Computers",
+      "name": "Gemini PDA 4G+Wi-Fi",
+      "notes": {
+        "zh-CN": "仅蜂窝网络版本；Wi-Fi-only 不支持，须核查具体地区及运营商。",
+        "zh-TW": "僅行動網路版本；Wi-Fi-only 不支援，須核查具體地區及電信業者。",
+        "en": "Cellular variants only, not Wi-Fi-only. Check the sales region and carrier."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "name": "Note 60",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Nothing",
+      "name": "Phone (3)",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Nothing",
+      "name": "Phone (3a) Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Nothing",
+      "name": "Phone (4a) Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "CMF",
+      "name": "Phone 2 Pro",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Nuu Mobile",
+      "name": "X5",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "realme",
+      "name": "14 Pro+",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "ASUS",
+      "name": "Zenfone 12 Ultra",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "ZTE",
+      "name": "nubia Flip2",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "alcatel",
+      "name": "V3 Ultra",
+      "notes": {
+        "zh-CN": "仅部分销售地区及运营商版本支持；购买前核对 EID、添加 eSIM 入口及解锁状态。",
+        "zh-TW": "僅部分銷售地區及電信業者版本支援；購買前核對 EID、新增 eSIM 入口及解鎖狀態。",
+        "en": "Only selected regional/carrier variants support eSIM. Check EID, Add eSIM and carrier-unlock status before purchase."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Microsoft",
+      "name": "Surface Pro 9",
+      "notes": {
+        "zh-CN": "仅具备蜂窝网络及 eSIM 的配置；AT&T 锁定版本不支持，其他运营商也可能禁用 eSIM。",
+        "zh-TW": "僅具備行動網路及 eSIM 的配置；AT&T 鎖定版本不支援，其他電信業者也可能停用 eSIM。",
+        "en": "Only cellular/eSIM configurations. AT&T-locked devices are excluded; other carriers may also disable eSIM."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Microsoft",
+      "name": "Surface Pro 10 with 5G for Business",
+      "notes": {
+        "zh-CN": "仅具备蜂窝网络及 eSIM 的配置；AT&T 锁定版本不支持，其他运营商也可能禁用 eSIM。",
+        "zh-TW": "僅具備行動網路及 eSIM 的配置；AT&T 鎖定版本不支援，其他電信業者也可能停用 eSIM。",
+        "en": "Only cellular/eSIM configurations. AT&T-locked devices are excluded; other carriers may also disable eSIM."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Microsoft",
+      "name": "Surface Pro (11th Edition) with 5G",
+      "notes": {
+        "zh-CN": "仅具备蜂窝网络及 eSIM 的配置；AT&T 锁定版本不支持，其他运营商也可能禁用 eSIM。",
+        "zh-TW": "僅具備行動網路及 eSIM 的配置；AT&T 鎖定版本不支援，其他電信業者也可能停用 eSIM。",
+        "en": "Only cellular/eSIM configurations. AT&T-locked devices are excluded; other carriers may also disable eSIM."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Microsoft",
+      "name": "Surface Pro 5G for Business (12th Edition)",
+      "notes": {
+        "zh-CN": "仅具备蜂窝网络及 eSIM 的配置；AT&T 锁定版本不支持，其他运营商也可能禁用 eSIM。",
+        "zh-TW": "僅具備行動網路及 eSIM 的配置；AT&T 鎖定版本不支援，其他電信業者也可能停用 eSIM。",
+        "en": "Only cellular/eSIM configurations. AT&T-locked devices are excluded; other carriers may also disable eSIM."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Microsoft",
+      "name": "Surface Go 3",
+      "notes": {
+        "zh-CN": "仅具备蜂窝网络及 eSIM 的配置；AT&T 锁定版本不支持，其他运营商也可能禁用 eSIM。",
+        "zh-TW": "僅具備行動網路及 eSIM 的配置；AT&T 鎖定版本不支援，其他電信業者也可能停用 eSIM。",
+        "en": "Only cellular/eSIM configurations. AT&T-locked devices are excluded; other carriers may also disable eSIM."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Microsoft",
+      "name": "Surface Pro X",
+      "notes": {
+        "zh-CN": "仅具备蜂窝网络及 eSIM 的配置；AT&T 锁定版本不支持，其他运营商也可能禁用 eSIM。",
+        "zh-TW": "僅具備行動網路及 eSIM 的配置；AT&T 鎖定版本不支援，其他電信業者也可能停用 eSIM。",
+        "en": "Only cellular/eSIM configurations. AT&T-locked devices are excluded; other carriers may also disable eSIM."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Microsoft",
+      "name": "Surface Duo 2",
+      "notes": {
+        "zh-CN": "仅具备蜂窝网络及 eSIM 的配置；AT&T 锁定版本不支持，其他运营商也可能禁用 eSIM。",
+        "zh-TW": "僅具備行動網路及 eSIM 的配置；AT&T 鎖定版本不支援，其他電信業者也可能停用 eSIM。",
+        "en": "Only cellular/eSIM configurations. AT&T-locked devices are excluded; other carriers may also disable eSIM."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Microsoft",
+      "name": "Surface Duo",
+      "notes": {
+        "zh-CN": "仅具备蜂窝网络及 eSIM 的配置；AT&T 锁定版本不支持，其他运营商也可能禁用 eSIM。",
+        "zh-TW": "僅具備行動網路及 eSIM 的配置；AT&T 鎖定版本不支援，其他電信業者也可能停用 eSIM。",
+        "en": "Only cellular/eSIM configurations. AT&T-locked devices are excluded; other carriers may also disable eSIM."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    },
+    {
+      "brand": "Premier",
+      "name": "TAB-7304-16G3GS",
+      "notes": {
+        "zh-CN": "仅蜂窝网络版本；Wi-Fi-only 不支持，须核查具体地区及运营商。",
+        "zh-TW": "僅行動網路版本；Wi-Fi-only 不支援，須核查具體地區及電信業者。",
+        "en": "Cellular variants only, not Wi-Fi-only. Check the sales region and carrier."
+      },
+      "sourceIds": [
+        "airalo"
+      ]
+    }
+  ]
+}

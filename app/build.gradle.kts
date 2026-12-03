@@ -1,6 +1,15 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+}
+
+// Local upload credentials never belong in Git. Release tasks fail closed
+// through validateSigningRelease if the local keystore/passwords are absent.
+val releaseSigning = Properties().apply {
+    val credentials = rootProject.file(".signing/signing.properties")
+    if (credentials.isFile) credentials.inputStream().use { load(it) }
 }
 
 android {
@@ -8,17 +17,31 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.joyesim.app"
+        applicationId = "com.joyelleasia.esim"
         minSdk = 28
         targetSdk = 36
-        versionCode = 104
-        versionName = "1.2.0-complete"
+        versionCode = 105
+        versionName = "1.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("releaseUpload") {
+            storeFile = rootProject.file(releaseSigning.getProperty("storeFile", ".signing/joyesim-upload.p12"))
+            storeType = "PKCS12"
+            storePassword = releaseSigning.getProperty("storePassword")
+            keyAlias = releaseSigning.getProperty("keyAlias", "joyesim-upload")
+            keyPassword = releaseSigning.getProperty("keyPassword")
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("releaseUpload")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

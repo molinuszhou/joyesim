@@ -54,11 +54,11 @@ window.JoyePayment = {presentPaymentSheet(raw) {
 """
 
 
-def run(url, output):
+def run(url, output, chromium='/usr/bin/chromium'):
     output.mkdir(parents=True, exist_ok=True)
     results = []
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path='/usr/bin/chromium', headless=True, args=['--no-sandbox'])
+        browser = p.chromium.launch(executable_path=chromium, headless=True, args=['--no-sandbox'])
         def new_checkout(width=393, height=852):
             context = browser.new_context(viewport={'width':width,'height':height}, device_scale_factor=2)
             # Deny every external request, including analytics and production APIs.
@@ -117,6 +117,27 @@ def run(url, output):
             page.screenshot(path=str(output/f'layout-{width}x{height}.png'))
             results.append({'case':f'layout {width}x{height}','pass':True,'geometry':geometry})
             context.close()
+        context,page = new_checkout()
+        page.locator('.learn-more').click()
+        page.locator('.device-modal-mask').wait_for()
+        modal = page.locator('.device-modal-mask')
+        assert '2026-12-03' in modal.locator('.devices-title').first.inner_text()
+        text = modal.inner_text()
+        for expected in ['iPhone 18 Pro', 'Galaxy S26', 'Pixel 11', 'EID', '中国大陆', '仅欧洲']:
+            assert expected in text, expected
+        assert '2025 年 7 月' not in text
+        device_count = modal.locator('.device-item').count()
+        assert device_count > 300, device_count
+        assert modal.locator('.source-link').count() >= 4
+        assert not any('compatible-devices' in r['path'] for r in page.evaluate('window.__requests'))
+        page.screenshot(path=str(output/'compatibility-top.png'))
+        modal.locator('.modal-content').evaluate('(el)=>el.scrollTop=el.scrollHeight')
+        page.screenshot(path=str(output/'compatibility-bottom.png'))
+        assert modal.locator('.accept-btn').is_visible()
+        modal.locator('.accept-btn').click()
+        assert not page.locator('.device-modal-mask').count()
+        results.append({'case':'bundled compatibility snapshot with regional notes, sources and no API dependency','pass':True,'deviceCount':device_count})
+        context.close()
         for case,code in [
             ('no_selection','PAYMENT_NOT_SELECTED'),('no_confirm','DEVICE_NOT_CONFIRMED'),
             ('no_bridge','BRIDGE_UNAVAILABLE'),('api_error','HTTP_500'),
@@ -163,5 +184,6 @@ if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('--url',default='http://127.0.0.1:8765/')
     args.add_argument('--output',default='/tmp/joyesim-checkout-tests')
+    args.add_argument('--chromium',default='/usr/bin/chromium',help='Path to Chromium, Chrome or Edge executable')
     opts=args.parse_args()
-    run(opts.url,Path(opts.output))
+    run(opts.url,Path(opts.output),opts.chromium)

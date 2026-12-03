@@ -12,7 +12,7 @@
         android:theme="@style/Theme.JoyeSIM"
         android:supportsRtl="true">
         <activity
-            android:name=".MainActivity"
+            android:name="com.joyesim.app.MainActivity"
             android:exported="true"
             android:screenOrientation="portrait">
             <intent-filter>

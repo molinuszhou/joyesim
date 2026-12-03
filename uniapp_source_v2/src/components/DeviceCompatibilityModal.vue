@@ -1,5 +1,5 @@
 <template>
-  <view v-if="visible" class="device-modal-mask">
+  <view v-if="visible" class="device-modal-mask" :style="{ bottom: bottomInset }">
     <view class="device-modal-full">
       <!-- 头部 -->
       <view class="modal-header">
@@ -8,11 +8,11 @@
           <span class="close-icon">×</span>
         </view>
       </view>
-      
+
       <!-- 内容 -->
       <view class="modal-content">
         <text class="main-question">{{ t('device.whichDevicesSupport') }}</text>
-        
+
         <view class="compatibility-conditions">
           <text class="conditions-title">{{ t('device.airaloConditions') }}</text>
           <view class="conditions-list">
@@ -28,33 +28,36 @@
               <span class="bullet">•</span>
               <text>{{ t('device.cannotBeJailbroken') }}</text>
             </view>
+            <view class="condition-item">
+              <span class="bullet">•</span>
+              <text>{{ t('device.verifyOnDevice') }}</text>
+            </view>
           </view>
         </view>
-        
+
         <view class="compatibility-notes">
           <text>{{ t('device.compatibilityNotes') }}</text>
         </view>
-        
+
         <view class="supported-devices">
-          <text class="devices-title">{{ t('device.supportedDevicesAsOf') }}</text>
-          
-          <view v-if="isLoading" class="device-category">
-            <text class="category-subtitle">{{ t('common.loading') || '加载中…' }}</text>
-          </view>
-          <view v-else-if="errorMessage" class="device-category">
-            <text class="category-subtitle">{{ errorMessage }}</text>
-          </view>
-          <view v-else>
-            <view v-for="group in brandGroups" :key="group.brand" class="device-category">
-              <text class="category-title">{{ group.brand }}</text>
-              <view class="device-list">
-                <text v-for="item in group.items" :key="item.id" class="device-item">{{ item.name }}</text>
+          <text class="devices-title">{{ t('device.supportedDevicesAsOf', { date: snapshot.updatedDate }) }}</text>
+
+          <view v-for="group in brandGroups" :key="group.brand" class="device-category">
+            <text class="category-title">{{ group.brand }}</text>
+            <view class="device-list">
+              <view v-for="item in group.items" :key="item.name" class="device-item">
+                <text>{{ item.name }}</text>
+                <text v-if="item.notes" class="device-variant-note">{{ item.notes[currentLocale] || item.notes.en }}</text>
               </view>
             </view>
           </view>
         </view>
+        <view class="compatibility-sources">
+          <text class="devices-title">{{ t('device.officialSources') }}</text>
+          <a v-for="source in snapshot.sources" :key="source.id" :href="source.url" class="source-link" rel="noopener noreferrer">{{ source.title }}</a>
+        </view>
       </view>
-      
+
       <!-- 底部按钮 -->
       <view class="modal-footer">
         <button class="accept-btn" @click="$emit('accept')">{{ t('device.readAndAccept') }}</button>
@@ -65,9 +68,10 @@
 
 <script setup>
 
-import { t } from '@/utils/i18n.js'
-import { ref, watch, computed } from 'vue'
-import { getCompatibleDevicesLite } from '@/api/esim.js'
+import { t, currentLocale } from '@/utils/i18n.js'
+import { computed } from 'vue'
+import snapshot from '@/data/esim-compatible-devices.json'
+import { useCheckoutBottomInset } from '@/utils/checkout-diagnostics.js'
 
 const props = defineProps({
   visible: Boolean
@@ -75,14 +79,12 @@ const props = defineProps({
 
 const emit = defineEmits(['close', 'accept'])
 
-const isLoading = ref(false)
-const errorMessage = ref('')
-const rawDevices = ref([])
+const bottomInset = useCheckoutBottomInset()
 
 const brandGroups = computed(() => {
-  // 将接口返回的数据按 brand 分组
+  // Bundled, source-cited snapshot: stale backend data cannot overwrite its date.
   const groupsMap = {}
-  for (const item of rawDevices.value) {
+  for (const item of snapshot.devices) {
     const brand = item.brand || 'Other'
     if (!groupsMap[brand]) groupsMap[brand] = []
     groupsMap[brand].push(item)
@@ -90,30 +92,6 @@ const brandGroups = computed(() => {
   return Object.keys(groupsMap).sort().map(brand => ({ brand, items: groupsMap[brand] }))
 })
 
-const fetchDevices = async () => {
-  isLoading.value = true
-  errorMessage.value = ''
-  try {
-    const res = await getCompatibleDevicesLite()
-    if (res && res.success) {
-      // 接口返回类似图片所示的数组，直接保存
-      let result = res.data.data
-      rawDevices.value = Array.isArray(result) ? result : (result?.items || [])
-    } else {
-      errorMessage.value = res?.message || t('error.requestFailed')
-    }
-  } catch (e) {
-    errorMessage.value = t('error.networkError')
-  } finally {
-    isLoading.value = false
-  }
-}
-
-watch(() => props.visible, (val) => {
-  if (val) {
-    fetchDevices()
-  }
-}, { immediate: true })
 </script>
 
 <style scoped lang="scss">
@@ -124,7 +102,7 @@ watch(() => props.visible, (val) => {
   right: 0;
   bottom: 0;
   width: 100vw;
-  height: 100vh;
+  height: auto;
   background: rgba(0, 0, 0, 0.35);
   z-index: 999999;
   display: flex;
@@ -140,7 +118,7 @@ watch(() => props.visible, (val) => {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  max-height: 80vh;
+  max-height: calc(100% - 24px);
 }
 
 .modal-header {
@@ -180,6 +158,7 @@ watch(() => props.visible, (val) => {
 
 .modal-content {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 1.5rem;
 }
@@ -286,8 +265,25 @@ watch(() => props.visible, (val) => {
   padding: 0.3rem 0;
 }
 
+.device-variant-note {
+  display: block;
+  color: #666;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin-top: 0.2rem;
+}
+
+.source-link {
+  display: block;
+  color: #667eea;
+  font-size: 0.9rem;
+  margin: 0.6rem 0;
+  overflow-wrap: anywhere;
+}
+
 .modal-footer {
   padding: 0.7rem 1rem;
+  flex-shrink: 0;
   border-top: 1px solid #eee;
 }
 
@@ -307,7 +303,7 @@ watch(() => props.visible, (val) => {
 @media (max-width: 600px) {
   .device-modal-full {
     width: 95vw;
-    max-height: 90vh;
+    max-height: calc(100% - 24px);
   }
 }
-</style> 
+</style>

@@ -610,9 +610,11 @@ const messages = {
     'device.airaloConditions': 'JoyeSIM的条件：',
     'device.mustSupportEsim': '设备必须支持 eSIM。',
     'device.cannotBeLocked': '设备不能被运营商或网络锁定。',
-    'device.cannotBeJailbroken': '设备不能被越狱（iOS）或root（Android）。',
-    'device.compatibilityNotes': '您可以查看下面的兼容性列表。请注意，某些区域型号可能不支持 eSIM。此列表会定期更新，但并非详尽无遗。如果您的设备未列出，请咨询制造商。',
-    'device.supportedDevicesAsOf': '截至 2025 年 7 月, 以下设备支持 eSIM:',
+    "device.cannotBeJailbroken": "建议使用原厂系统，避免越狱（iOS）或 root（Android）。",
+    "device.compatibilityNotes": "此名单是截至核查日期可获得的官方资料参考，不是逐台实测保证，也不是完整目录。同名设备的地区、运营商及系统版本可能不同；未列出不代表不支持，请以具体设备和厂商确认结果为准。",
+    "device.supportedDevicesAsOf": "兼容设备参考（核查于 {date}）：",
+    "device.verifyOnDevice": "购买前，请确认系统有“添加 eSIM”入口；拨打 *#06# 或查看关于本机中的 EID 可作初步检查。EID 本身不保证已解锁或能安装任意旅行 eSIM。",
+    "device.officialSources": "官方资料来源（可点击核对）",
     'device.readAndAccept': '阅读并接受',
     
     // 测试页面
@@ -1326,9 +1328,11 @@ const messages = {
     'device.airaloConditions': 'JoyeSIM的條件：',
     'device.mustSupportEsim': '設備必須支援 eSIM。',
     'device.cannotBeLocked': '設備不能被運營商或網路鎖定。',
-    'device.cannotBeJailbroken': '設備不能被越獄（iOS）或root（Android）。',
-    'device.compatibilityNotes': '您可以查看下面的兼容性列表。請注意，某些區域型號可能不支援 eSIM。此列表會定期更新，但並非詳盡無遺。如果您的設備未列出，請諮詢製造商。',
-    'device.supportedDevicesAsOf': '截至 2025 年 7 月, 以下設備支援 eSIM:',
+    "device.cannotBeJailbroken": "建議使用原廠系統，避免越獄（iOS）或 root（Android）。",
+    "device.compatibilityNotes": "此名單是截至核查日期可取得的官方資料參考，不是逐台實測保證，也不是完整目錄。同名裝置的地區、電信業者及系統版本可能不同；未列出不代表不支援，請以具體裝置和廠商確認結果為準。",
+    "device.supportedDevicesAsOf": "相容裝置參考（核查於 {date}）：",
+    "device.verifyOnDevice": "購買前，請確認系統有「新增 eSIM」入口；撥打 *#06# 或查看關於本機中的 EID 可作初步檢查。EID 本身不保證已解鎖或能安裝任意旅行 eSIM。",
+    "device.officialSources": "官方資料來源（可點擊核對）",
     'device.readAndAccept': '閱讀並接受',
     
     // 測試頁面
@@ -2041,9 +2045,11 @@ const messages = {
     "device.airaloConditions": "JoyeSIM conditions:",
     "device.mustSupportEsim": "Device must support eSIM.",
     "device.cannotBeLocked": "Device cannot be carrier or network locked.",
-    "device.cannotBeJailbroken": "Device cannot be jailbroken (iOS) or rooted (Android).",
-    "device.compatibilityNotes": "You can view the compatibility list below. Please note that some regional models may not support eSIM. This list is updated regularly but is not exhaustive. If your device is not listed, please consult the manufacturer.",
-    "device.supportedDevicesAsOf": "As of July 2025, the following devices support eSIM:",
+    "device.cannotBeJailbroken": "Use the manufacturer software; avoid jailbroken (iOS) or rooted (Android) devices.",
+    "device.compatibilityNotes": "This is a public-source reference reviewed on the stated date, not a device-by-device test or an exhaustive list. Regional, carrier and software variants can differ. An unlisted device may still work; confirm your exact variant with its manufacturer.",
+    "device.supportedDevicesAsOf": "Compatible device reference (reviewed {date}):",
+    "device.verifyOnDevice": "Before buying, confirm an Add eSIM option. Dial *#06# or check About for EID as an initial check. EID alone does not prove carrier-unlock or support for every travel eSIM.",
+    "device.officialSources": "Official sources (open to confirm)",
     "device.readAndAccept": "Read and Accept",
 
     // Test page
