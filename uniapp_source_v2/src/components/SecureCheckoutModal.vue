@@ -201,6 +201,7 @@ import "@/static/fonts2/iconfont.css"
 import { getSimUsage } from '@/api/order.js'
 import ApplePayLogo from '@/static/img/Applepay.png'
 import { getDiscountFromCache } from '@/utils/discount.js'
+import { isNativeStripePaymentAvailable, presentNativeStripePayment } from '@/utils/native-payment.js'
 
 const props = defineProps({
   visible: Boolean,
@@ -613,14 +614,6 @@ async function handleSavedCardPayment(orderId, userInfo, type, packageId, descri
 // 处理Stripe银行卡支付
 async function handleStripePayment(orderId, userInfo, type, packageId, description, price) {
   try {
-    // 首先检查是否支持Stripe支付
-    const providerResult = await getStripeProvider()
-    if (!providerResult) {
-      errorMessage.value = t('checkout.stripeNotSupported') || '不支持Stripe支付'
-      showError.value = true
-      return
-    }
-    
     // 创建支付订单获取PaymentIntent
     const paymentData = {
       // amount: parseFloat(props.productData.price),
@@ -665,8 +658,22 @@ async function handleStripePayment(orderId, userInfo, type, packageId, descripti
       
       console.log('Stripe支付订单信息:', orderInfo)
       
-      // 发起Stripe支付
-      const paymentResult = await requestStripePayment(orderInfo)
+      // Android WebView 使用原生 Stripe PaymentSheet，卡号不会进入 WebView。
+      // 其他 UniApp 目标继续使用原有 provider 回退流程。
+      let paymentResult
+      if (isNativeStripePaymentAvailable()) {
+        const paymentIntentClientSecret = data.paymentIntent || data.paymentIntentClientSecret || ''
+        const paymentIntentId = data.paymentIntentId || String(paymentIntentClientSecret).split('_secret_')[0]
+        paymentResult = await presentNativeStripePayment({
+          requestId: `stripe-${orderId}-${Date.now()}`,
+          publishableKey: data.publishKey || data.publishableKey || '',
+          paymentIntentClientSecret,
+          merchantDisplayName: data.merchantName || 'JoyeSIM'
+        })
+        paymentResult.paymentIntentId = paymentIntentId
+      } else {
+        paymentResult = await requestStripePayment(orderInfo)
+      }
       console.log('Stripe支付结果:', paymentResult)
       
       if (paymentResult && paymentResult.success) {
@@ -915,7 +922,7 @@ function handleOrderCompletedClose() {
   right: 0;
   bottom: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   background: rgba(0, 0, 0, 0.35);
   z-index: 10001;
   display: flex;
@@ -925,7 +932,9 @@ function handleOrderCompletedClose() {
 
 .secure-checkout-full {
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  box-sizing: border-box;
   background: #f5f5f5;
   display: flex;
   flex-direction: column;
