@@ -71,6 +71,8 @@ def run(url, output):
             page.locator('.package-detail-mask .footer-btn').click()
             page.locator('.checkout-footer .complete-btn').wait_for(timeout=10000)
             assert page.locator('.package-detail-mask .modal-footer-fixed').count()==0, 'Old footer still covers checkout'
+            assert page.locator('.checkout-diagnostic-status').count()==0
+            assert 'CHECKOUT-20261203' not in page.locator('body').inner_text()
             return context,page
         def select_card(page):
             page.locator('.payment-method-card').click()
@@ -81,8 +83,17 @@ def run(url, output):
         def error_text(page, code):
             page.locator('.checkout-error-dialog').wait_for(timeout=10000)
             text=page.locator('.checkout-error-message').inner_text()
-            assert code in text, text
-            assert 'CHECKOUT-20261203-2' in text
+            expected = {
+                'PAYMENT_NOT_SELECTED':'付款方式', 'DEVICE_NOT_CONFIRMED':'设备兼容',
+                'BRIDGE_UNAVAILABLE':'暂时无法打开付款界面', 'HTTP_500':'服务器内部错误',
+                'NETWORK_ERROR':'网络错误', 'REQUEST_TIMEOUT':'超时',
+                'STRIPE_KEY_MISSING':'暂时无法打开付款界面',
+                'NATIVE_PRESENT_REJECTED':'支付失败', 'PAYMENT_SHEET_FAILED':'支付失败',
+                'PAYMENT_CANCELED':'取消'
+            }[code]
+            assert expected in text, text
+            for technical in ['CHECKOUT-20261203', '错误码', '原生 Stripe 桥接', '阶段：', '流程：', code]:
+                assert technical not in text, text
             return text
         # Layout and hit-testing across representative phone viewports.
         for width,height in [(360,640),(393,852),(430,932)]:

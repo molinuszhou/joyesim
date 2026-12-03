@@ -1,8 +1,5 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 
-// Visible in the checkout UI so device screenshots identify the bundled H5 revision.
-export const CHECKOUT_DIAGNOSTIC_BUILD = 'CHECKOUT-20261203-2'
-
 export const safeCheckoutMessage = (value) => String(value || '未知错误')
   .replace(/(?:pi|seti)_[\w]+_secret_[\w]+/g, '[已隐藏支付凭据]')
   .replace(/\b(?:pk|sk)_(?:test|live)_[\w]+/g, '[已隐藏密钥]')

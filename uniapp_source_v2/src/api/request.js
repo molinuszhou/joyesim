@@ -105,21 +105,6 @@ const nativeRequest = (method, path, body, headers) => {
 
 const isAndroidAssetHost = () => typeof window !== 'undefined' && window.location && window.location.hostname === 'appassets.androidplatform.net'
 
-const showApiDiagnostic = (title, detail) => {
-  if (!isAndroidAssetHost() || typeof document === 'undefined') return
-  // Checkout owns a visible modal; an old fixed API panel must not cover its button.
-  if (document.querySelector('.secure-checkout-mask')) return
-  const id = 'joyesim-api-diagnostic'
-  let panel = document.getElementById(id)
-  if (!panel) {
-    panel = document.createElement('pre')
-    panel.id = id
-    panel.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;max-height:42vh;overflow:auto;margin:0;padding:12px;border-radius:10px;background:#3b1f4f;color:#fff;font:12px/1.45 monospace;white-space:pre-wrap;box-shadow:0 4px 16px rgba(0,0,0,.3)'
-    document.body.appendChild(panel)
-  }
-  panel.textContent = safeCheckoutMessage(`${title}\n${detail}`)
-}
-
 const browserFetchRequest = async (url, method, data, headers) => {
   const options = { method, headers: { ...headers } }
   if (data !== undefined && method !== 'GET' && method !== 'HEAD') options.body = JSON.stringify(data)
@@ -181,11 +166,8 @@ const request = async (method, url, data = undefined, headers = {}, params = und
         timeout: TIMEOUT
       }))
     const result = handleResponse(response)
-    if (!result.success) showApiDiagnostic(`API HTTP ${result.statusCode}`, `${method} ${fullUrl}\n${result.message || 'No response message'}`)
     return result
   } catch (error) {
-    const errorText = error && (error.errMsg || error.message) ? (error.errMsg || error.message) : String(error)
-    showApiDiagnostic('API request exception', `${method} ${fullUrl}\n${errorText}`)
     return handleError(error)
   }
 }

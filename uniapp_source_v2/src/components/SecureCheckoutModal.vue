@@ -118,11 +118,6 @@
         </view>
       </view>
 
-      <view v-if="!showOrderCompleted" class="checkout-diagnostic-status" aria-live="polite">
-        <text>{{ diagnosticBuild }} · 原生支付：{{ nativePaymentAvailable ? '可用' : '不可用' }}</text>
-        <text>{{ paymentStageText }}</text>
-      </view>
-
       <!-- 底部操作栏 -->
       <view v-if="!loading && !showOrderCompleted" class="checkout-footer" :class="{ 'english-layout': isEnglish }">
         <view class="amount-section">
@@ -156,9 +151,9 @@
     <!-- Local highest-layer dialog; do not rely on a toast hidden below nested modals. -->
     <view v-if="showError" class="checkout-error-mask" @click.stop>
       <view class="checkout-error-dialog" role="alertdialog" aria-modal="true">
-        <text class="checkout-error-title">付款未能继续</text>
-        <view class="checkout-error-content"><text class="checkout-error-message">{{ diagnosticErrorMessage }}</text></view>
-        <button class="checkout-error-close" @click="showError = false">知道了</button>
+        <text class="checkout-error-title">{{ t('error.title') }}</text>
+        <view class="checkout-error-content"><text class="checkout-error-message">{{ errorMessage }}</text></view>
+        <button class="checkout-error-close" @click="showError = false">{{ t('common.confirm') }}</button>
       </view>
     </view>
     
@@ -183,7 +178,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, onErrorCaptured, computed } from 'vue'
+import { ref, onMounted, onErrorCaptured, computed } from 'vue'
 import { t, getLocale } from '@/utils/i18n.js'
 import PaymentMethodModal from './PaymentMethodModal.vue'
 import DeviceCompatibilityModal from './DeviceCompatibilityModal.vue'
@@ -198,7 +193,7 @@ import { getSimUsage } from '@/api/order.js'
 import ApplePayLogo from '@/static/img/Applepay.png'
 import { getDiscountFromCache } from '@/utils/discount.js'
 import { isNativeStripePaymentAvailable, presentNativeStripePayment } from '@/utils/native-payment.js'
-import { CHECKOUT_DIAGNOSTIC_BUILD, safeCheckoutMessage, checkoutFailure, unwrapCheckoutResponse, awaitCheckoutStep, useCheckoutBottomInset } from '@/utils/checkout-diagnostics.js'
+import { checkoutFailure, unwrapCheckoutResponse, awaitCheckoutStep, useCheckoutBottomInset } from '@/utils/checkout-diagnostics.js'
 
 const props = defineProps({
   visible: Boolean,
@@ -226,57 +221,44 @@ const isEnglish = computed(() => getLocale() === 'en')
 const submitting = ref(false)
 const uncertainOrderState = ref(false)
 const bottomInset = useCheckoutBottomInset()
-const diagnosticBuild = CHECKOUT_DIAGNOSTIC_BUILD
-const nativePaymentAvailable = computed(() => isNativeStripePaymentAvailable())
+// Internal phase tracking is retained only to prevent duplicate payments after
+// successful Stripe payment but unconfirmed fulfillment. No debug UI is rendered.
 const paymentStage = ref('READY')
-const paymentStageText = ref('等待选择付款方式并确认设备兼容性')
-const paymentTrace = ref([])
-const failureCode = ref('')
-const diagnosticErrorMessage = computed(() => [
-  diagnosticBuild,
-  `阶段：${paymentStage.value} / ${paymentStageText.value}`,
-  `错误码：${failureCode.value || 'CHECKOUT_ERROR'}`,
-  safeCheckoutMessage(errorMessage.value),
-  `付款方式：${selectedPayment.value?.method || '未选择'}；设备确认：${deviceCompatible.value ? '已勾选' : '未勾选'}`,
-  `原生 Stripe 桥接：${isNativeStripePaymentAvailable() ? '可用' : '不可用'}`,
-  `流程：${paymentTrace.value.join(' → ')}`
-].join('\n'))
-
-function setPaymentStage(code, text) {
+function setPaymentStage(code) {
   paymentStage.value = code
-  paymentStageText.value = text
-  paymentTrace.value = [...paymentTrace.value.slice(-7), code]
 }
 
 function capturePaymentError(error) {
-  failureCode.value = String(error?.code || 'CHECKOUT_ERROR')
-  errorMessage.value = safeCheckoutMessage(error?.message || error?.errMsg || error)
-  if (['REQUEST_TIMEOUT', 'PAYMENT_RESULT_TIMEOUT'].includes(failureCode.value) || ['VERIFY_PAYMENT', 'FULFILL_ORDER'].includes(paymentStage.value)) {
+  const code = String(error?.code || 'CHECKOUT_ERROR')
+  const paidButUnconfirmed = ['VERIFY_PAYMENT', 'FULFILL_ORDER'].includes(paymentStage.value)
+  if (['REQUEST_TIMEOUT', 'PAYMENT_RESULT_TIMEOUT'].includes(code) || paidButUnconfirmed) {
     uncertainOrderState.value = true
-    if (['VERIFY_PAYMENT', 'FULFILL_ORDER'].includes(paymentStage.value)) {
-      errorMessage.value = `Stripe 已返回付款完成，但订单状态未能确认。请先检查订单，不要再次付款。\n${errorMessage.value}`
-    }
+  }
+  if (paidButUnconfirmed) {
+    errorMessage.value = '付款已完成，但订单状态尚未确认。请先检查订单，不要再次付款。'
+  } else if (['REQUEST_TIMEOUT', 'PAYMENT_RESULT_TIMEOUT'].includes(code)) {
+    errorMessage.value = '请求超时，订单状态尚未确认。请先检查订单，不要重复购买。'
+  } else if (code === 'PAYMENT_NOT_SELECTED') {
+    errorMessage.value = t('checkout.pleaseSelectPayment')
+  } else if (code === 'DEVICE_NOT_CONFIRMED') {
+    errorMessage.value = t('checkout.pleaseConfirmDevice')
+  } else if (code === 'PAYMENT_CANCELED') {
+    errorMessage.value = t('payment.error.userCancelled')
+  } else if (code === 'LOGIN_REQUIRED' || code === 'HTTP_401') {
+    errorMessage.value = t('error.loginExpired')
+  } else if (code === 'NETWORK_ERROR') {
+    errorMessage.value = t('error.networkError')
+  } else if (/^HTTP_5/.test(code)) {
+    errorMessage.value = t('error.serverError')
+  } else if (['BRIDGE_UNAVAILABLE', 'STRIPE_KEY_MISSING', 'STRIPE_CLIENT_SECRET_MISSING'].includes(code)) {
+    errorMessage.value = '暂时无法打开付款界面，请稍后重试。'
+  } else {
+    errorMessage.value = t('checkout.paymentFailed')
   }
   showError.value = true
 }
 
-function captureRuntimeError(event) {
-  if (!props.visible || showOrderCompleted.value) return
-  capturePaymentError(event.reason || event.error || event.message || '运行时异常')
-}
-
 onErrorCaptured((error) => { capturePaymentError(error); return false })
-onMounted(() => {
-  if (typeof window === 'undefined') return
-  document.getElementById('joyesim-api-diagnostic')?.remove()
-  window.addEventListener('error', captureRuntimeError)
-  window.addEventListener('unhandledrejection', captureRuntimeError)
-})
-onUnmounted(() => {
-  if (typeof window === 'undefined') return
-  window.removeEventListener('error', captureRuntimeError)
-  window.removeEventListener('unhandledrejection', captureRuntimeError)
-})
 
 // 格式化价格
 const formatPrice = (price) => {
@@ -355,7 +337,7 @@ function showPaymentModal() {
 function selectPayment(payment) {
   selectedPayment.value = payment
   showPaymentSelector.value = false
-  setPaymentStage('PAYMENT_SELECTED', '已选择付款方式，请确认设备兼容性后点击完成订单')
+  setPaymentStage('PAYMENT_SELECTED')
 }
 
 // 显示设备兼容性信息
@@ -390,10 +372,8 @@ function getPaymentLogoSrc(type) {
 // Complete Order is the only button that creates an order and starts payment.
 async function completeOrder() {
   if (submitting.value || uncertainOrderState.value) return
-  paymentTrace.value = []
-  failureCode.value = ''
   showError.value = false
-  setPaymentStage('VALIDATE', '已收到购买点击，正在检查付款方式和设备确认')
+  setPaymentStage('VALIDATE')
   submitting.value = true
   try {
     if (!selectedPayment.value) throw checkoutFailure('PAYMENT_NOT_SELECTED', t('checkout.pleaseSelectPayment'))
@@ -415,7 +395,7 @@ async function completeOrder() {
     const packageId = packageInfo.package_id || packageInfo.id
     const packageType = packageInfo.type || props.productData.type || 'sim'
     if (!['sim', 'topup'].includes(packageType)) throw checkoutFailure('UNSUPPORTED_PACKAGE_TYPE', `不支持的套餐类型：${packageType}`)
-    setPaymentStage('CREATE_ORDER', '正在创建订单（不会自动重试）')
+    setPaymentStage('CREATE_ORDER')
     // Give the WebView a chance to render before the synchronous Android API bridge call.
     await new Promise(resolve => setTimeout(resolve, 50))
     let response
@@ -442,9 +422,6 @@ async function completeOrder() {
     capturePaymentError(error)
   } finally {
     submitting.value = false
-    if (!showError.value && !showOrderCompleted.value) {
-      paymentStageText.value = '付款未完成，请查看提示后再继续'
-    }
   }
 }
 
@@ -510,7 +487,7 @@ function startPay(productId, productIds = []) {
 
 async function handlePayment(orderId, userInfo, type, packageId, description, price) {
   if (selectedPayment.value.method === 'applepay') {
-    setPaymentStage('APPLE_PAYMENT', '正在打开 Apple 支付')
+    setPaymentStage('APPLE_PAYMENT')
     await handleApplePayment(orderId, userInfo, type, packageId, description, price)
   } else if (selectedPayment.value.method === 'saved-card') {
     await handleSavedCardPayment(orderId, userInfo, type, packageId, description)
@@ -571,17 +548,17 @@ async function handleApplePayment(orderId, userInfo, type, packageId, descriptio
 
 // Saved-card payments retain the existing backend flow, with explicit diagnostics.
 async function handleSavedCardPayment(orderId, userInfo, type) {
-  setPaymentStage('SAVED_CARD_PAYMENT', '正在处理已保存银行卡付款')
+  setPaymentStage('SAVED_CARD_PAYMENT')
   const response = await awaitCheckoutStep(payWithSavedCard(selectedPayment.value.id, orderId, type), '已保存银行卡付款')
   const result = unwrapCheckoutResponse(response, '已保存银行卡付款失败')
   if (!result.fulfillResult) throw checkoutFailure('FULFILL_RESULT_MISSING', '后台未返回履约结果，请先检查订单状态')
-  setPaymentStage('FULFILL_ORDER', '正在更新订单信息')
+  setPaymentStage('FULFILL_ORDER')
   await handlePaymentSuccess(result.fulfillResult, userInfo, type)
 }
 
 // Backend-generated keys/client secrets only; never expose them in diagnostics.
 async function handleStripePayment(orderId, userInfo, type, packageId, description, price) {
-  setPaymentStage('CREATE_PAYMENT_INTENT', '订单已创建，正在获取 Stripe 付款配置')
+  setPaymentStage('CREATE_PAYMENT_INTENT')
   await new Promise(resolve => setTimeout(resolve, 50))
   const response = await awaitCheckoutStep(createPaymentOrder({
     amount: Number(price), currency: 'USD', description, userId: userInfo.id,
@@ -596,14 +573,13 @@ async function handleStripePayment(orderId, userInfo, type, packageId, descripti
     throw checkoutFailure('STRIPE_CLIENT_SECRET_MISSING', '后台未返回有效的 PaymentIntent client secret（paymentIntent/paymentIntentClientSecret）')
   }
   const paymentIntentId = String(paymentIntentClientSecret).split('_secret_')[0]
-  setPaymentStage('OPEN_PAYMENT_SHEET', '正在打开 Stripe 付款界面；关闭或失败会显示具体信息')
+  setPaymentStage('OPEN_PAYMENT_SHEET')
   let paymentResult
   if (isNativeStripePaymentAvailable()) {
     paymentResult = await presentNativeStripePayment({
       requestId: `stripe-${orderId}-${Date.now()}`,
       publishableKey, paymentIntentClientSecret,
-      merchantDisplayName: data.merchantName || 'JoyeSIM',
-      onProgress: setPaymentStage
+      merchantDisplayName: data.merchantName || 'JoyeSIM'
     })
   } else if (typeof plus !== 'undefined') {
     paymentResult = await requestStripePayment({
@@ -615,11 +591,11 @@ async function handleStripePayment(orderId, userInfo, type, packageId, descripti
     throw checkoutFailure('BRIDGE_UNAVAILABLE', 'Android 原生 Stripe 接口不可用，无法打开付款界面')
   }
   if (!paymentResult?.success) throw checkoutFailure(paymentResult?.canceled ? 'PAYMENT_CANCELED' : 'PAYMENT_SHEET_FAILED', paymentResult?.message || 'Stripe 付款界面未能完成付款')
-  setPaymentStage('VERIFY_PAYMENT', 'Stripe 已完成付款，正在由后台验证并履约')
+  setPaymentStage('VERIFY_PAYMENT')
   await new Promise(resolve => setTimeout(resolve, 50))
   const verified = await awaitCheckoutStep(verifyMergedOrder(paymentIntentId, orderId, type), '验证付款并履约')
   const result = unwrapCheckoutResponse(verified, '付款验证失败，请先检查订单状态，不要重复付款')
-  setPaymentStage('FULFILL_ORDER', '正在更新订单信息')
+  setPaymentStage('FULFILL_ORDER')
   await handlePaymentSuccess(result, userInfo, type)
 }
 
@@ -777,7 +753,7 @@ async function handlePaymentSuccess(resultData, userInfo, type) {
       price: revenue
     }
     // 显示订单完成页面
-    setPaymentStage('COMPLETED', '付款与履约已完成')
+    setPaymentStage('COMPLETED')
     showOrderCompleted.value = true
 
     // 触发订单完成事件（可选，用于父组件监听）
@@ -1476,17 +1452,6 @@ function handleOrderCompletedClose() {
   }
 }
 
-.checkout-diagnostic-status {
-  flex-shrink: 0;
-  padding: 4px 12px;
-  background: #eee8f5;
-  color: #514063;
-  font-size: 11px;
-  line-height: 1.4;
-  word-break: break-word;
-  text { display: block; }
-}
-
 .checkout-error-mask {
   position: absolute;
   inset: 0;
@@ -1531,7 +1496,8 @@ function handleOrderCompletedClose() {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   color: #333;
-  font: 13px/1.65 monospace;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 .checkout-error-close {

@@ -13,21 +13,16 @@ export const presentNativeStripePayment = ({
   requestId,
   publishableKey,
   paymentIntentClientSecret,
-  merchantDisplayName = 'JoyeSIM',
-  onProgress = () => {}
+  merchantDisplayName = 'JoyeSIM'
 }) => new Promise((resolve, reject) => {
   const bridge = nativePaymentBridge()
   if (!bridge?.presentPaymentSheet) {
     reject(checkoutFailure('BRIDGE_UNAVAILABLE', 'Android 原生 Stripe 付款接口不可用'))
     return
   }
-  let settled = false
-  let waitTimer
   let sessionTimer
   let unsubscribe = () => {}
   const cleanup = () => {
-    settled = true
-    clearTimeout(waitTimer)
     clearTimeout(sessionTimer)
     unsubscribe()
   }
@@ -50,12 +45,6 @@ export const presentNativeStripePayment = ({
       cleanup()
       reject(checkoutFailure('NATIVE_PRESENT_REJECTED', accepted?.message || '原生接口拒绝打开付款界面'))
       return
-    }
-    if (!settled) {
-      onProgress('BRIDGE_ACCEPTED', '原生接口已接受打开请求，正在等待 Stripe 付款结果')
-      waitTimer = setTimeout(() => {
-        onProgress('WAIT_NATIVE_RESULT', '仍在等待原生付款结果；若未看到付款界面，请截图此状态。请勿重复购买。')
-      }, 30000)
     }
   } catch (error) {
     cleanup()
