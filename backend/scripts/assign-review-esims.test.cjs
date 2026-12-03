@@ -62,14 +62,27 @@ class MockConnection {
     this.snapshot = null; this.failureAtWrite = 0; this.extraRelated = []; this.triggers = [];
     this.locked = 1; this.engine = 'InnoDB'; this.uniqueIndex = true;
   }
-  async beginTransaction() { this.snapshot = clone({ sims: this.sims, orders: this.orders }); }
+  async beginTransaction() { await this.query('START TRANSACTION'); }
   async rollback() {
     this.rollbacks++;
     if (this.snapshot) { this.sims = this.snapshot.sims; this.orders = this.snapshot.orders; this.snapshot = null; }
   }
   async commit() { this.commits++; this.snapshot = null; }
+  async query(sql, params) {
+    assert.equal(params, undefined, '文本协议仅用于没有参数的固定事务控制语句');
+    this.calls.push({ sql, params: [], protocol: 'text' });
+    if (sql === 'SET TRANSACTION ISOLATION LEVEL SERIALIZABLE') return [[]];
+    if (sql === 'START TRANSACTION' || sql === 'START TRANSACTION READ ONLY') {
+      this.snapshot = clone({ sims: this.sims, orders: this.orders }); return [[]];
+    }
+    throw new Error('文本协议不允许业务查询或写入');
+  }
   async execute(sql, params = []) {
-    this.calls.push({ sql, params });
+    this.calls.push({ sql, params, protocol: 'prepared' });
+    // 强制事务控制与参数化业务SQL走不同协议，旧版脚本在此复现ER_UNSUPPORTED_PS。
+    if (/^(SET TRANSACTION|START TRANSACTION)/.test(sql)) {
+      throw Object.assign(new Error('模拟不支持事务控制语句的预处理协议'), { code: 'ER_UNSUPPORTED_PS' });
+    }
     if (sql.includes('GET_LOCK')) return [[{ acquired: this.locked }]];
     if (sql.includes('RELEASE_LOCK')) return [[{ released: 1 }]];
     if (sql.includes('information_schema.COLUMNS')) return [[...this.schema.tables.values()].flatMap(cols => [...cols.values()])];
@@ -78,8 +91,6 @@ class MockConnection {
     if (sql.includes('information_schema.KEY_COLUMN_USAGE')) return [this.schema.fks];
     if (sql.includes('information_schema.STATISTICS')) return [this.uniqueIndex
       ? [{ t: 'sims', n: 'uk_iccid', nonUnique: 0, c: 'iccid', prefixLen: null }] : []];
-    if (sql.startsWith('SET TRANSACTION')) return [[]];
-    if (sql.startsWith('START TRANSACTION')) { await this.beginTransaction(); return [[]]; }
     if (sql.includes('FROM users WHERE username')) return [clone(this.users)];
     if (sql.includes('FROM sims WHERE iccid')) return [clone(this.sims.filter(s => s.iccid === params[0]))];
     if (sql.includes('FROM sims WHERE airalo_id')) return [this.sims.filter(s => String(s.airalo_id) === String(params[0]) && s.iccid !== params[1]).map(s => ({ id: s.id }))];
@@ -166,6 +177,56 @@ test('dry-run零写入、回滚、报告不含真实安装信息或邮箱', asyn
   assert(db.calls.some(c => c.sql.includes('READ ONLY')));
   const text = JSON.stringify(reports);
   for (const forbidden of ['LPA:', 'FAKE-0', 'fake@example.invalid', ICCIDS[0]]) assert(!text.includes(forbidden));
+});
+test('dry-run事务控制用文本协议，业务查询仍参数化且没有FOR UPDATE', async () => {
+  const db = new MockConnection();
+  const result = await associate(db, input());
+  assert.equal(result.state, 'dry-run-no-writes');
+  assert.deepEqual(db.calls.filter(c => c.protocol === 'text').map(c => c.sql), [
+    'SET TRANSACTION ISOLATION LEVEL SERIALIZABLE', 'START TRANSACTION READ ONLY'
+  ]);
+  assert(!db.calls.some(c => c.protocol === 'prepared' && /^(SET TRANSACTION|START TRANSACTION)/.test(c.sql)));
+  assert(!db.calls.some(c => /FOR UPDATE/.test(c.sql)));
+  const lookups = db.calls.filter(c => c.sql.includes('FROM sims WHERE iccid'));
+  assert.equal(lookups.length, 11);
+  assert(lookups.every(c => c.protocol === 'prepared' && c.sql.includes('iccid = ?') && !c.sql.includes(c.params[0])));
+  assert.equal(db.writes, 0); assert.equal(db.commits, 0); assert.equal(db.rollbacks, 1);
+});
+test('apply事务辅助方法走文本协议，导入写入仍全部预处理并保留行锁', async () => {
+  const db = new MockConnection({ sims: [], orders: [] });
+  await associate(db, providerInput(), { apply: true });
+  assert.deepEqual(db.calls.filter(c => c.protocol === 'text').map(c => c.sql), [
+    'SET TRANSACTION ISOLATION LEVEL SERIALIZABLE', 'START TRANSACTION'
+  ]);
+  const writes = db.calls.filter(c => /^(INSERT|UPDATE)/.test(c.sql));
+  assert.equal(writes.length, 22);
+  assert(writes.every(c => c.protocol === 'prepared' && c.params.length > 0 && c.sql.includes('?')));
+  assert(db.calls.some(c => c.protocol === 'prepared' && /FOR UPDATE/.test(c.sql)));
+  assert.equal(db.commits, 1); assert.equal(db.rollbacks, 0);
+});
+test('设置隔离级别失败时不读写业务、不降级，保留去敏事务阶段并释放锁', async () => {
+  const db = new MockConnection(); const query = db.query.bind(db);
+  db.query = async sql => {
+    if (sql.startsWith('SET TRANSACTION')) throw Object.assign(new Error('PRIVATE_CONNECTION_SECRET'), { code: 'ER_TEST' });
+    return query(sql);
+  };
+  await assert.rejects(associate(db, input()), error => /TRANSACTION_BEGIN:ER_TEST/.test(error.message)
+    && !error.message.includes('PRIVATE_CONNECTION_SECRET'));
+  assert(!db.calls.some(c => c.sql.includes('FROM users WHERE username') || c.sql.startsWith('START TRANSACTION')));
+  assert(db.calls.some(c => c.sql.includes('RELEASE_LOCK')));
+  assert.equal(db.writes, 0); assert.equal(db.commits, 0); assert.equal(db.rollbacks, 0);
+});
+test('只读事务启动失败不得重试为读写事务或执行业务SQL', async () => {
+  const db = new MockConnection(); const query = db.query.bind(db);
+  db.query = async sql => {
+    if (sql === 'START TRANSACTION READ ONLY') throw Object.assign(new Error('PRIVATE_SQL_SECRET'), { code: 'ER_UNSUPPORTED_PS' });
+    return query(sql);
+  };
+  await assert.rejects(associate(db, input()), error => /TRANSACTION_BEGIN:ER_UNSUPPORTED_PS/.test(error.message)
+    && !error.message.includes('PRIVATE_SQL_SECRET'));
+  assert(!db.calls.some(c => c.sql.includes('FROM users WHERE username') || c.sql === 'START TRANSACTION'));
+  assert(db.calls.some(c => c.sql.includes('RELEASE_LOCK')));
+  assert.equal(db.writes, 0); assert.equal(db.commits, 0); assert.equal(db.rollbacks, 0);
 });
 test('目标账户缺失、停用、重名和大小写差异均无写入', async () => {
   for (const users of [[], [{ id: 7, username: 'molinus', email: 'f@example.invalid', status: 0 }],

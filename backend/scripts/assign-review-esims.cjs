@@ -358,6 +358,7 @@ async function associate(conn, rawInput, options = {}, saveReport = async () => 
   const input = normalizeInput(rawInput);
   assert(!options.fetch, '--fetch必须在连接数据库/开始事务之前完成，禁止在关联事务内发起供应商请求。');
   let locked = false, transaction = false, committed = false, commitAttempted = false;
+  let phase = 'LOCK';
   const report = { version: 1, timestamp: new Date().toISOString(), mode: options.apply ? 'apply' : 'dry-run',
     state: 'preflight', targetUsername: TARGET, expectedCount: COUNT, cards: [],
     warnings: ['Not active仅为截图快照，未查询实时状态。', '不激活、不下单、不充值、不迁移供应商账号、不创建支付。',
@@ -366,12 +367,17 @@ async function associate(conn, rawInput, options = {}, saveReport = async () => 
     const lock = await rows(conn, 'SELECT GET_LOCK(?, 0) AS acquired', ['joyesim-review-esims-v1']);
     assert(Number(lock[0].acquired) === 1, '另一审核关联任务正在运行，请稍后再试。');
     locked = true;
+    phase = 'SCHEMA_CHECK';
     const schema = await preflight(conn, Math.max(...input.iccids.map(value => value.length)));
-    await rows(conn, 'SET TRANSACTION ISOLATION LEVEL SERIALIZABLE');
+    phase = 'TRANSACTION_BEGIN';
+    // 固定事务控制语句走文本协议；START TRANSACTION不能通过预处理协议执行。
+    // 不做execute失败后的通用降级，卡号查询及DML仍统一使用参数化execute。
+    await conn.query('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE');
     if (options.apply) await conn.beginTransaction();
-    else await rows(conn, 'START TRANSACTION READ ONLY');
+    else await conn.query('START TRANSACTION READ ONLY');
     if (!options.apply) READ_ONLY_CONNECTIONS.add(conn);
     transaction = true;
+    phase = 'ASSOCIATION_VALIDATE';
     // 精确用户名及所有同名行（包括停用行）一起检查；不读取用户密码/token。
     const users = await rows(conn, 'SELECT id, username, email, status FROM users WHERE username = ? FOR UPDATE', [TARGET]);
     assert(users.length === 1 && users[0].username === TARGET && Number(users[0].status) === 1,
@@ -432,6 +438,7 @@ async function associate(conn, rawInput, options = {}, saveReport = async () => 
       await conn.rollback(); transaction = false; report.state = 'dry-run-no-writes';
       await saveReport(report); return report;
     }
+    phase = 'ASSOCIATION_WRITE';
     for (let index = 0; index < plans.length; index++) {
       const plan = plans[index];
       let orderId = plan.source ? plan.source.id : null;
@@ -448,6 +455,7 @@ async function associate(conn, rawInput, options = {}, saveReport = async () => 
       }
       report.cards[index].afterOrderId = String(orderId);
     }
+    phase = 'ASSOCIATION_VERIFY';
     for (const iccid of input.iccids) {
       const verified = await rows(conn, `SELECT s.id FROM sims s JOIN orders o ON o.id = s.order_id
         WHERE s.iccid = ? AND o.user_id = ? AND o.status = ? AND o.is_archived = ? FOR UPDATE`,
@@ -455,6 +463,7 @@ async function associate(conn, rawInput, options = {}, saveReport = async () => 
       assert(verified.length === 1, '写入后验证失败；全部11张卡事务回滚。');
     }
     report.state = 'validated-before-commit'; await saveReport(report);
+    phase = 'ASSOCIATION_COMMIT';
     commitAttempted = true;
     await conn.commit(); transaction = false; committed = true;
     report.state = 'committed';
@@ -469,7 +478,7 @@ async function associate(conn, rawInput, options = {}, saveReport = async () => 
     if (commitAttempted && !committed) fail('提交阶段异常，提交结果不确定；必须由DBA依据提交前报告核验，不能假定已回滚或盲目重试。');
     if (error instanceof ReviewError) throw error;
     const code = typeof error.code === 'string' && /^[A-Z0-9_]{1,64}$/.test(error.code) ? error.code : 'UNKNOWN';
-    fail('操作失败（' + code + '），未输出SQL/供应商响应/凭证；请DBA检查schema与连接。');
+    fail('[' + phase + ':' + code + '] 操作失败，未输出SQL/供应商响应/凭证；请检查该阶段的脚本兼容性、schema与连接。');
   } finally {
     READ_ONLY_CONNECTIONS.delete(conn);
     if (locked) { try { await rows(conn, 'SELECT RELEASE_LOCK(?)', ['joyesim-review-esims-v1']); } catch { /* 连接关闭后自动释放。 */ } }

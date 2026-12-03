@@ -24,12 +24,14 @@
 DB_HOST=数据库主机
 DB_PORT=3306
 DB_USER=数据库用户名
-DB_PASSWORD=数据库密码
+DB_PASSWORD="数据库密码"
 DB_NAME=数据库名
 # 如数据库支持且需要受信任TLS，可加 DB_SSL=true
 # 仅在使用 --fetch 时需要，从自己的Airalo API认证流程取得有效Token：
 AIRALO_ACCESS_TOKEN=有效访问令牌
 ```
+
+密码包含 `#` 时必须用引号保护完整值，否则未加引号的井号会作为注释起点。已有进程环境优先于文件；修改文件仍认证失败时，可用 `env -u DB_HOST -u DB_PORT -u DB_USER -u DB_PASSWORD -u DB_NAME node ...` 排除终端中的旧变量。不要打印密码或完整环境来验证。
 
 脚本仅读取明确指定的环境文件或当前进程环境，无默认主机/数据库/账号，不加载业务 `database.js`，以免触发该模块的启动查询。已有进程环境优先。通过不可信网络连接数据库时应配置受信任 TLS；脚本不提供关闭证书校验选项。输入、令牌和报告均须限制文件权限；Windows 需 NTFS ACL，Linux 可使用 `chmod 600`。
 
@@ -55,6 +57,8 @@ node After-end/scripts/assign-review-esims.cjs \
 `--deps-dir` 指向后端目录，不是 `node_modules` 子目录。它让脚本从该后端解析 `mysql2/promise` 和 `dotenv`，无须在空的 `backend` 副本目录重复安装。如果脚本仍放在 `backend/scripts/`，可保留该脚本路径并使用相同的 `--deps-dir "$PWD/After-end"`。预检会显示文件/模块路径以及必需环境变量“已设置”，不会显示变量值；预检通过只代表启动配置完整，不代表数据库连接或 schema 已验收。
 
 常见诊断：`INPUT:ENOENT` 表示清单不存在或路径错误；`ENV_FILE:ENOENT` 表示环境文件不存在；`DEPENDENCY:MODULE_NOT_FOUND` 表示所选后端没有对应依赖；`DB_CONFIG` 会说明缺哪个变量。数据库连接阶段会区分 `ER_ACCESS_DENIED_ERROR`（账号/密码/来源主机授权）、`ER_BAD_DB_ERROR`（数据库名不存在）、`ECONNREFUSED`（端口拒绝）、`ETIMEDOUT`（网络超时）等，不输出原始异常、密码或连接字符串。
+
+旧脚本在 schema 检查通过后出现 `ER_UNSUPPORTED_PS`，应更新 `assign-review-esims.cjs`，不是继续调整密码或索引。事务隔离设置和只读事务启动现已用固定 SQL 的 `query()` 文本协议；`START TRANSACTION` 不走预处理协议。[3] 应用模式沿用 mysql2 的 `beginTransaction()`，该方法本身也使用文本查询。[4] 业务查询及写入仍用参数化 `execute()`，无通用协议降级，不把只读预演改成可写事务。原始数据库错误会附上 `SCHEMA_CHECK`、`TRANSACTION_BEGIN`、`ASSOCIATION_VALIDATE` 等阶段；不输出 SQL 或凭据。
 
 预检通过后，在同一命令中去掉 `--check-env` 即做默认数据库只读检查。本地缺卡时增加 `--fetch`，并确保环境文件含有效 Airalo Token。全部验证通过后才增加 `--apply`。先把完整的去敏错误提示交给维护者排查，不要粘贴 `.env` 内容或生产密码。
 
@@ -115,7 +119,7 @@ node backend/scripts/assign-review-esims.cjs --input .tools/review-esims.json --
 
 ## 测试与审核检查
 
-运行 `node --test backend/scripts/assign-review-esims.test.cjs`，本次 **35 项离线测试通过**。测试只使用内存数据库、模拟 HTTP 和临时虚构环境文件，包括事务回滚、幂等、共享订单精确拆分、他人充值保护、真实导出映射、只读 API 导入、缺 Token/404/错误卡号/回收卡拒绝、敏感报告和提交结果不确定，以及清单缺失、环境文件缺失、After-end 依赖解析、不联网启动预检和数据库分阶段诊断。测试不会访问生产服务，也不等于部署数据库验收。
+运行 `node --test backend/scripts/assign-review-esims.test.cjs`，共 **39 项离线回归测试**。测试只使用内存数据库、模拟 HTTP 和临时虚构环境文件，包括事务回滚、幂等、共享订单精确拆分、他人充值保护、真实导出映射、只读 API 导入、缺 Token/404/错误卡号/回收卡拒绝、敏感报告和提交结果不确定，以及清单缺失、环境文件缺失、After-end 依赖解析、不联网启动预检和数据库分阶段诊断。新增严格区分文本/预处理协议的 dry-run/apply 测试，并验证隔离设置或只读事务启动失败时不执行业务 SQL、不降级、释放任务锁。测试不会访问生产服务，也不等于部署数据库验收。
 
 执行关联后，用审核账户登录客户端，检查 11 张卡是否全部出现在“我的 eSIM”，逐张打开安装说明，确认默认 Android 且能切换 iOS。仅查看不会由本脚本激活卡片；Google 审核员实际安装或使用后，卡片可能激活并消耗套餐，不要期望始终保持 `Not active`。
 
@@ -123,3 +127,5 @@ node backend/scripts/assign-review-esims.cjs --input .tools/review-esims.json --
 
 [1]: https://developers.partners.airalo.com/get-esim-11883028e0 "Airalo 官方 Get eSIM 详情接口与API购买限制"
 [2]: https://developers.partners.airalo.com/get-esims-list-11883027e0 "Airalo 官方 ICCID 与最终用户映射说明"
+[3]: https://dev.mysql.com/doc/refman/8.4/en/sql-prepared-statements.html "MySQL 允许预处理的 SQL 语句范围"
+[4]: https://raw.githubusercontent.com/sidorares/node-mysql2/master/lib/base/connection.js "mysql2 事务辅助方法使用 query 文本协议"
