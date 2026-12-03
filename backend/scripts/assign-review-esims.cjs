@@ -4,6 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { createRequire } = require('node:module');
 const ROOT = path.resolve(__dirname, '../..');
 const COUNT = 11;
 const TARGET = 'molinus';
@@ -476,8 +477,8 @@ async function associate(conn, rawInput, options = {}, saveReport = async () => 
 }
 function parseArgs(args) {
   const options = { input: path.join(ROOT, '.tools/review-esims.json'), apply: false, allowTransfer: false, fetch: false };
-  const valued = { '--input': 'input', '--report': 'report', '--env-file': 'envFile' };
-  const flags = { '--apply': 'apply', '--allow-transfer': 'allowTransfer', '--fetch': 'fetch', '--help': 'help' };
+  const valued = { '--input': 'input', '--report': 'report', '--env-file': 'envFile', '--deps-dir': 'depsDir' };
+  const flags = { '--apply': 'apply', '--allow-transfer': 'allowTransfer', '--fetch': 'fetch', '--help': 'help', '--check-env': 'checkEnv' };
   const seen = new Set();
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
@@ -486,12 +487,71 @@ function parseArgs(args) {
     else if (valued[arg]) { assert(args[i + 1] && !args[i + 1].startsWith('--'), arg + '缺少文件路径。'); options[valued[arg]] = path.resolve(args[++i]); }
     else fail('未知参数；请使用--help。');
   }
+  assert(!(options.checkEnv && options.apply), '--check-env不得与--apply同时使用；预检不执行数据库操作。');
   return options;
 }
+function readableFile(filename, role, maxBytes = MAX_INPUT_BYTES) {
+  const resolved = path.resolve(filename);
+  try {
+    const stat = fs.statSync(resolved);
+    assert(stat.isFile() && stat.size <= maxBytes, role + '必须是大小不超过' + maxBytes + '字节的普通文件：' + resolved);
+    fs.accessSync(resolved, fs.constants.R_OK);
+    return resolved;
+  } catch (error) {
+    if (error instanceof ReviewError) throw error;
+    if (error.code === 'ENOENT' || error.code === 'ENOTDIR') fail('[' + role + ':ENOENT] 找不到文件：' + resolved
+      + (role === 'INPUT' ? '。真实卡号清单未提交Git，必须从本机单独复制；更换脚本目录不会创建该清单。' : '。请单独创建/复制私有环境文件，不要输出其中密码。'));
+    if (['EACCES', 'EPERM'].includes(error.code)) fail('[' + role + ':EACCES] 当前用户无权读取文件：' + resolved + '；请检查文件与父目录权限。');
+    fail('[' + role + ':FILE_ERROR] 无法读取文件：' + resolved + '；未输出文件内容。');
+  }
+}
 function readInput(filename) {
-  assert(fs.statSync(filename).isFile() && fs.statSync(filename).size <= MAX_INPUT_BYTES, '输入必须为不超过4MiB的JSON普通文件。');
-  try { return JSON.parse(fs.readFileSync(filename, 'utf8').replace(/^\uFEFF/, '')); }
-  catch { fail('输入不是有效JSON。'); }
+  const resolved = readableFile(filename, 'INPUT');
+  let content;
+  try { content = fs.readFileSync(resolved, 'utf8'); }
+  catch (_) { fail('[INPUT:READ_FAILED] 清单读取失败：' + resolved + '；请检查权限，未输出文件内容。'); }
+  try { return JSON.parse(content.replace(/^\uFEFF/, '')); }
+  catch { fail('[INPUT:INVALID_JSON] 输入不是有效JSON：' + resolved + '；未输出卡号或安装码。'); }
+}
+function dependencyRequire(directory = path.resolve(__dirname, '..')) {
+  const resolved = path.resolve(directory);
+  try { assert(fs.statSync(resolved).isDirectory(), '依赖目录不是目录：' + resolved); }
+  catch (error) {
+    if (error instanceof ReviewError) throw error;
+    fail('[DEPENDENCY:DIR_MISSING] 找不到依赖目录：' + resolved + '；--deps-dir应指向实际后端目录，例如After-end。');
+  }
+  return { directory: resolved, loader: createRequire(path.join(resolved, 'package.json')) };
+}
+function dependencyPath(dependency, name) {
+  try { return dependency.loader.resolve(name); }
+  catch (_) { fail('[DEPENDENCY:MODULE_NOT_FOUND] 从 ' + dependency.directory + ' 无法解析 ' + name
+    + '。请确认该后端已有node_modules，或用--deps-dir指定真实后端（如After-end），不要只把脚本复制到空backend目录。'); }
+}
+function loadDependency(dependency, name) {
+  const resolved = dependencyPath(dependency, name);
+  try { return dependency.loader(resolved); }
+  catch (_) { fail('[DEPENDENCY:LOAD_FAILED] ' + name + '已找到但加载失败；请核对Node版本及该后端依赖是否完整。'); }
+}
+function diagnosticMessage(error, stage = 'STARTUP') {
+  if (error instanceof ReviewError) return error.message.startsWith('[') ? error.message : '[' + stage + '] ' + error.message;
+  const code = typeof error?.code === 'string' && /^[A-Z0-9_]{1,64}$/.test(error.code) ? error.code : 'UNKNOWN';
+  const hints = {
+    MODULE_NOT_FOUND: '缺少Node依赖；请用--deps-dir指向安装了mysql2/dotenv的真实后端目录。',
+    ER_ACCESS_DENIED_ERROR: '数据库拒绝认证；检查DB_USER、DB_PASSWORD和该账号允许连接的来源主机。',
+    ER_DBACCESS_DENIED_ERROR: '数据库账号无权访问指定数据库；请检查授权。',
+    ER_BAD_DB_ERROR: '指定数据库不存在；检查DB_NAME。',
+    ECONNREFUSED: '数据库端口拒绝连接；检查服务是否运行、DB_HOST/DB_PORT及安全组或防火墙。',
+    ETIMEDOUT: '连接数据库超时；检查路由、安全组、防火墙和数据库监听地址。',
+    ENOTFOUND: '数据库主机名无法解析；检查DB_HOST及DNS。',
+    EAI_AGAIN: '数据库主机名解析暂时失败；检查DNS后重试。',
+    ENOENT: '所需文件不存在；检查命令的工作目录及清单/环境文件绝对路径。',
+    EACCES: '当前用户权限不足；检查文件及父目录权限。',
+    CERT_HAS_EXPIRED: '数据库TLS证书过期；请更新证书，不要关闭校验。',
+    SELF_SIGNED_CERT_IN_CHAIN: '数据库TLS证书链未受信任；请配置正确的CA信任链。',
+    ERR_TLS_CERT_ALTNAME_INVALID: '数据库TLS证书与连接主机名不匹配。'
+  };
+  return '[' + stage + ':' + code + '] ' + (hints[code] || '该阶段失败，请核对文件、Node依赖或数据库配置。')
+    + ' 未输出密码、连接字符串、原始错误正文或SQL。';
 }
 function reportWriter(filename) {
   const privateDir = path.join(ROOT, '.tools');
@@ -572,32 +632,66 @@ async function fetchProviderInput(rawInput, env = process.env, fetchImpl = globa
   return input;
 }
 async function main(args = process.argv.slice(2)) {
+  let stage = 'ARGUMENTS';
+  try {
   const options = parseArgs(args);
   if (options.help) {
-    console.log('用法：node backend/scripts/assign-review-esims.cjs [--input 私有JSON] [--env-file 私有环境文件] [--report .tools/新报告.json] [--fetch] [--apply] [--allow-transfer]\n默认dry-run，仍须连接您明确指定的数据库；本脚本交付不代表生产已执行。\n--fetch使用AIRALO_ACCESS_TOKEN只读查询白名单11张卡，仅支持通过API购买的卡；门户卡无法读取时须提供真实订单+SIM导出。\n--allow-transfer还须输入中逐卡approvedTransfers；不会修改旧订单、支付或充值归属。');
+    console.log('用法：node backend/scripts/assign-review-esims.cjs [--input 私有JSON] [--env-file 私有环境文件] [--deps-dir 实际后端目录] [--report .tools/新报告.json] [--check-env] [--fetch] [--apply] [--allow-transfer]\n默认dry-run，仍须连接您明确指定的数据库；本脚本交付不代表生产已执行。\n--check-env只检查文件、环境变量是否设置及模块解析路径，不连接数据库、不请求Airalo、不生成报告。\n--deps-dir可指向After-end以复用该目录已有node_modules；不要混用两份后端副本。\n--fetch使用AIRALO_ACCESS_TOKEN只读查询白名单11张卡，仅支持通过API购买的卡；门户卡无法读取时须提供真实订单+SIM导出。\n--allow-transfer还须输入中逐卡approvedTransfers；不会修改旧订单、支付或充值归属。');
     return;
   }
+  stage = 'NODE_VERSION';
+  assert(Number(process.versions.node.split('.')[0]) >= 18, '需要Node.js 18或更高版本；当前为' + process.version);
+  stage = 'INPUT';
   let input = readInput(options.input); normalizeInput(input);
+  stage = 'ENV_FILE';
+  if (options.envFile) readableFile(options.envFile, 'ENV_FILE', 1024 * 1024);
+  stage = 'DEPENDENCY';
+  const dependency = dependencyRequire(options.depsDir);
+  const mysqlPath = dependencyPath(dependency, 'mysql2/promise');
+  const dotenvPath = options.envFile ? dependencyPath(dependency, 'dotenv') : null;
   if (options.envFile) {
     // 仅显式指定的dotenv文件；不自动读取仓库.env，不加载业务配置。
-    const result = require('dotenv').config({ path: options.envFile, quiet: true, override: false });
+    stage = 'ENV_FILE';
+    const dotenv = loadDependency(dependency, 'dotenv');
+    const result = dotenv.config({ path: options.envFile, quiet: true, override: false });
     assert(!result.error, '指定的环境文件读取失败；未输出文件内容。');
   }
+  stage = 'DB_CONFIG';
   const connectionOptions = dbOptions(process.env);
+  if (options.fetch) assert(typeof process.env.AIRALO_ACCESS_TOKEN === 'string' && process.env.AIRALO_ACCESS_TOKEN.length > 0,
+    '--fetch需要AIRALO_ACCESS_TOKEN；未显示令牌值。');
+  if (options.checkEnv) {
+    console.log('启动预检通过：没有连接数据库、请求Airalo或执行关联。');
+    console.log('工作目录：' + process.cwd());
+    console.log('输入文件：' + path.resolve(options.input) + '（11张字符串ICCID，未显示卡号）');
+    console.log('环境文件：' + (options.envFile || '仅当前进程环境') + '（未显示任何变量值）');
+    console.log('依赖目录：' + dependency.directory);
+    console.log('mysql2：' + mysqlPath);
+    if (dotenvPath) console.log('dotenv：' + dotenvPath);
+    console.log('DB_HOST / DB_PORT / DB_USER / DB_PASSWORD / DB_NAME：已设置（未显示值）');
+    return;
+  }
+  stage = 'REPORT_PATH';
   const filename = options.report || path.join(ROOT, '.tools', 'review-esims-report-' + Date.now() + '-' + crypto.randomBytes(4).toString('hex') + '.json');
   const save = reportWriter(filename);
-  const mysql = require('mysql2/promise');
+  stage = 'DEPENDENCY';
+  const mysql = loadDependency(dependency, 'mysql2/promise');
+  stage = 'AIRALO_FETCH';
   if (options.fetch) input = await fetchProviderInput(input);
   let conn;
   try {
+    stage = 'DB_CONNECT';
     conn = await mysql.createConnection(connectionOptions);
+    stage = 'ASSOCIATION';
     const result = await associate(conn, input, { ...options, fetch: false }, save);
     console.log((options.apply ? '已提交本地数据库关联事务' : 'dry-run完成：零数据库写入') + '；11张卡；报告：' + filename + '；状态：' + result.state);
-  } finally { if (conn) await conn.end(); }
+  } finally { if (conn) { try { await conn.end(); } catch (_) { /* 不让关闭连接的错误掩盖原诊断或已提交结果。 */ } } }
+  } catch (error) { throw new ReviewError(diagnosticMessage(error, stage)); }
 }
 module.exports = { normalizeInput, cleanSim, copyOrder, preflight, validateValues, associate, parseArgs,
-  readInput, reportWriter, dbOptions, fetchProviderInput, ReviewError, SIM_FIELDS, ORDER_COPY, REQUIRED, tag };
+  readInput, reportWriter, dbOptions, fetchProviderInput, main, readableFile, dependencyRequire, dependencyPath, loadDependency,
+  diagnosticMessage, ReviewError, SIM_FIELDS, ORDER_COPY, REQUIRED, tag };
 if (require.main === module) main().catch(error => {
-  console.error(error instanceof ReviewError ? error.message : '脚本失败：请核对输入文件、依赖及DB连接；未输出敏感错误详情。');
+  console.error(error instanceof ReviewError ? error.message : diagnosticMessage(error));
   process.exitCode = 1;
 });

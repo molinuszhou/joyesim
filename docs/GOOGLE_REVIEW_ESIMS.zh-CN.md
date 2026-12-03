@@ -16,7 +16,7 @@
 
 ## 准备环境
 
-需要 Node.js 18+，后台现有依赖 `mysql2`、`dotenv`。无需启动后端服务，不要运行数据库初始化或支付建表命令。运行机器需要保留仓库目录结构，并在仓库根目录创建私有 `.tools` 目录。
+需要 Node.js 18+，后台现有依赖 `mysql2`、`dotenv`。无需启动后端服务，不要运行数据库初始化或支付建表命令。脚本正常位于 `backend/scripts/` 或实际部署后端的 `After-end/scripts/`；默认输入及报告目录为后端目录上一层的 `.tools`。显式 `--input`、`--env-file`、`--deps-dir` 相对路径则基于命令的当前工作目录解析。
 
 由有数据库权限的操作者准备私有 `.tools/review-db.env`，内容格式如下。替换为正确连接信息，不要把真实内容贴入聊天或提交 Git。
 
@@ -32,6 +32,31 @@ AIRALO_ACCESS_TOKEN=有效访问令牌
 ```
 
 脚本仅读取明确指定的环境文件或当前进程环境，无默认主机/数据库/账号，不加载业务 `database.js`，以免触发该模块的启动查询。已有进程环境优先。通过不可信网络连接数据库时应配置受信任 TLS；脚本不提供关闭证书校验选项。输入、令牌和报告均须限制文件权限；Windows 需 NTFS ACL，Linux 可使用 `chmod 600`。
+
+## Ubuntu 的 After-end 目录与启动排查
+
+若服务器为 `~/workspace/After-end`（真实后端及已有依赖）和 `~/workspace/backend`（新复制的脚本），不要反复在两份脚本之间试错。推荐将最新脚本复制到 `After-end/scripts/assign-review-esims.cjs`，复用真实后端依赖。真实清单及环境文件不会随 Git 自动出现，需要单独复制/创建在 `~/workspace/.tools`。普通 `ls` 不显示 `.tools`，不能仅凭 `ls` 输出判断它不存在。
+
+```sh
+cd ~/workspace
+mkdir -p .tools
+# 将本机真实review-esims.json复制到该目录，另行准备review-db.env；不要复制虚构example代替真实清单。
+ls -l .tools/review-esims.json .tools/review-db.env
+chmod 600 .tools/review-esims.json .tools/review-db.env
+
+# 仅启动预检：不连接DB、不请求Airalo、不生成报告、不执行关联。
+node After-end/scripts/assign-review-esims.cjs \
+  --deps-dir "$PWD/After-end" \
+  --input "$PWD/.tools/review-esims.json" \
+  --env-file "$PWD/.tools/review-db.env" \
+  --check-env
+```
+
+`--deps-dir` 指向后端目录，不是 `node_modules` 子目录。它让脚本从该后端解析 `mysql2/promise` 和 `dotenv`，无须在空的 `backend` 副本目录重复安装。如果脚本仍放在 `backend/scripts/`，可保留该脚本路径并使用相同的 `--deps-dir "$PWD/After-end"`。预检会显示文件/模块路径以及必需环境变量“已设置”，不会显示变量值；预检通过只代表启动配置完整，不代表数据库连接或 schema 已验收。
+
+常见诊断：`INPUT:ENOENT` 表示清单不存在或路径错误；`ENV_FILE:ENOENT` 表示环境文件不存在；`DEPENDENCY:MODULE_NOT_FOUND` 表示所选后端没有对应依赖；`DB_CONFIG` 会说明缺哪个变量。数据库连接阶段会区分 `ER_ACCESS_DENIED_ERROR`（账号/密码/来源主机授权）、`ER_BAD_DB_ERROR`（数据库名不存在）、`ECONNREFUSED`（端口拒绝）、`ETIMEDOUT`（网络超时）等，不输出原始异常、密码或连接字符串。
+
+预检通过后，在同一命令中去掉 `--check-env` 即做默认数据库只读检查。本地缺卡时增加 `--fetch`，并确保环境文件含有效 Airalo Token。全部验证通过后才增加 `--apply`。先把完整的去敏错误提示交给维护者排查，不要粘贴 `.env` 内容或生产密码。
 
 ## 默认只读检查，再执行事务
 
@@ -90,7 +115,7 @@ node backend/scripts/assign-review-esims.cjs --input .tools/review-esims.json --
 
 ## 测试与审核检查
 
-运行 `node --test backend/scripts/assign-review-esims.test.cjs`，本次 **29 项离线测试通过**。测试只使用内存数据库和模拟 HTTP，包括事务回滚、幂等、共享订单精确拆分、他人充值保护、真实导出映射、只读 API 导入、缺 Token/404/错误卡号/回收卡拒绝、敏感报告和提交结果不确定。测试不会访问生产服务，也不等于部署数据库验收。
+运行 `node --test backend/scripts/assign-review-esims.test.cjs`，本次 **35 项离线测试通过**。测试只使用内存数据库、模拟 HTTP 和临时虚构环境文件，包括事务回滚、幂等、共享订单精确拆分、他人充值保护、真实导出映射、只读 API 导入、缺 Token/404/错误卡号/回收卡拒绝、敏感报告和提交结果不确定，以及清单缺失、环境文件缺失、After-end 依赖解析、不联网启动预检和数据库分阶段诊断。测试不会访问生产服务，也不等于部署数据库验收。
 
 执行关联后，用审核账户登录客户端，检查 11 张卡是否全部出现在“我的 eSIM”，逐张打开安装说明，确认默认 Android 且能切换 iOS。仅查看不会由本脚本激活卡片；Google 审核员实际安装或使用后，卡片可能激活并消耗套餐，不要期望始终保持 `Not active`。
 

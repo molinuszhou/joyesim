@@ -329,3 +329,82 @@ test('签名二维码URL变化可刷新，但真实LPA/激活ID不一致仍拒�
   assert.equal(cleanSim(original, exported, ICCIDS[0]).qrcode_url, exported.qrcode_url);
   assert.throws(() => cleanSim(original, { ...exported, matching_id: 'wrong' }, ICCIDS[0]), /冲突/);
 });
+
+
+function startupFixture(t, mysqlSource = 'throw new Error("CHECK_ENV_MUST_NOT_LOAD_MYSQL");') {
+  const fs = require('node:fs'), path = require('node:path');
+  const privateRoot = path.resolve(__dirname, '../../.tools');
+  fs.mkdirSync(privateRoot, { recursive: true });
+  const root = fs.mkdtempSync(path.join(privateRoot, 'review-startup-test-'));
+  const backend = path.join(root, 'After-end');
+  fs.mkdirSync(path.join(backend, 'node_modules/mysql2'), { recursive: true });
+  fs.mkdirSync(path.join(backend, 'node_modules/dotenv'), { recursive: true });
+  fs.writeFileSync(path.join(backend, 'package.json'), '{"name":"offline-backend"}');
+  fs.writeFileSync(path.join(backend, 'node_modules/mysql2/promise.js'), mysqlSource);
+  fs.writeFileSync(path.join(backend, 'node_modules/dotenv/index.js'), 'exports.config=()=>({parsed:{}});');
+  const json = path.join(root, 'review-esims.json'), env = path.join(root, 'review-db.env');
+  fs.writeFileSync(json, JSON.stringify(input())); fs.writeFileSync(env, '# offline fixture only\n');
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  return { root, backend, json, env };
+}
+async function withStartupEnv(operation) {
+  const fake = { DB_HOST: 'fake.invalid', DB_PORT: '3306', DB_USER: 'offline-user', DB_PASSWORD: 'OFFLINE_SECRET_PASSWORD', DB_NAME: 'offline-db', AIRALO_ACCESS_TOKEN: 'OFFLINE_SECRET_TOKEN' };
+  const before = Object.fromEntries(Object.keys(fake).map(key => [key, process.env[key]]));
+  Object.assign(process.env, fake);
+  try { return await operation(); }
+  finally { for (const [key, value] of Object.entries(before)) { if (value === undefined) delete process.env[key]; else process.env[key] = value; } }
+}
+
+test('输入缺失/错误JSON显示明确路径，不显示文件正文或卡号', t => {
+  const { readInput } = require('./assign-review-esims.cjs');
+  const fs = require('node:fs'), path = require('node:path');
+  const f = startupFixture(t);
+  assert.throws(() => readInput(path.join(f.root, 'missing.json')), /INPUT:ENOENT.*单独复制/);
+  fs.writeFileSync(f.json, '{ "password": "DO_NOT_ECHO_ME" invalid');
+  assert.throws(() => readInput(f.json), error => /INPUT:INVALID_JSON/.test(error.message) && !error.message.includes('DO_NOT_ECHO_ME'));
+});
+
+test('After-end节点依赖可由--deps-dir解析，无须在脚本副本目录重复安装', t => {
+  const { dependencyRequire, dependencyPath } = require('./assign-review-esims.cjs');
+  const path = require('node:path'), fs = require('node:fs');
+  const f = startupFixture(t);
+  const dep = dependencyRequire(f.backend);
+  assert.equal(dependencyPath(dep, 'mysql2/promise'), path.join(f.backend, 'node_modules/mysql2/promise.js'));
+  const empty = path.join(f.root, 'backend'); fs.mkdirSync(empty);
+  assert.throws(() => dependencyPath(dependencyRequire(empty), 'mysql2/promise'), /DEPENDENCY:MODULE_NOT_FOUND.*After-end/);
+});
+
+test('环境文件缺失在依赖和数据库前报错，不显示凭据', async t => {
+  const { main } = require('./assign-review-esims.cjs');
+  const path = require('node:path'); const f = startupFixture(t);
+  await assert.rejects(main(['--check-env','--input',f.json,'--env-file',path.join(f.root,'missing.env'),'--deps-dir',f.backend]), /ENV_FILE:ENOENT/);
+});
+
+test('--check-env只解析mysql模块，不加载驱动、不联网、不写报告，不显示变量值', async t => {
+  const { main } = require('./assign-review-esims.cjs'); const f = startupFixture(t);
+  const logs = [], oldLog = console.log;
+  try {
+    console.log = message => logs.push(message);
+    await withStartupEnv(() => main(['--check-env','--fetch','--input',f.json,'--env-file',f.env,'--deps-dir',f.backend]));
+  } finally { console.log = oldLog; }
+  const output = logs.join('\n');
+  assert(output.includes('启动预检通过')); assert(output.includes('After-end'));
+  assert(!output.includes('OFFLINE_SECRET_PASSWORD') && !output.includes('OFFLINE_SECRET_TOKEN') && !output.includes(ICCIDS[0]));
+  assert.throws(() => parseArgs(['--check-env','--apply']), /不得与--apply/);
+});
+
+test('数据库认证/网络诊断给出安全错误码及建议，不输出原始错误正文', () => {
+  const { diagnosticMessage } = require('./assign-review-esims.cjs');
+  for (const code of ['ER_ACCESS_DENIED_ERROR','ER_BAD_DB_ERROR','ECONNREFUSED','ETIMEDOUT','ENOTFOUND','MODULE_NOT_FOUND']) {
+    const message = diagnosticMessage({ code, message: 'SECRET_PASSWORD mysql://secret-user@private-host' }, 'DB_CONNECT');
+    assert(message.includes(code)); assert(!message.includes('SECRET_PASSWORD') && !message.includes('private-host'));
+  }
+});
+
+test('真实CLI数据库连接失败保留DB_CONNECT阶段，不吞成通用错误', async t => {
+  const { main } = require('./assign-review-esims.cjs');
+  const f = startupFixture(t, 'exports.createConnection=async()=>{throw Object.assign(new Error("PRIVATE_PASSWORD"),{code:"ECONNREFUSED"});};');
+  await withStartupEnv(async () => {
+    await assert.rejects(main(['--input',f.json,'--env-file',f.env,'--deps-dir',f.backend]), error => /DB_CONNECT:ECONNREFUSED/.test(error.message) && !error.message.includes('PRIVATE_PASSWORD'));
+  });
+});
