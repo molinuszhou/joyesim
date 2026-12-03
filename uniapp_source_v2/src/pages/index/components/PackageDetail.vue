@@ -940,9 +940,9 @@ onUnmounted(() => {
   left: 0; 
   top: 0;
   right: 0; 
-  bottom: 0;
+  bottom: calc(60px + env(safe-area-inset-bottom, 0px));
   width: 100vw;
-  height: 100dvh;
+  height: calc(100dvh - 60px - env(safe-area-inset-bottom, 0px));
   min-height: 0;
   background: rgba(0, 0, 0, 0.35);
   z-index: 9999;
@@ -953,7 +953,7 @@ onUnmounted(() => {
 
 .package-detail-full {
   width: 100vw;
-  height: 100dvh;
+  height: 100%;
   min-height: 0;
   box-sizing: border-box;
   overflow: hidden;
@@ -1562,7 +1562,7 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: fixed;
+  position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
