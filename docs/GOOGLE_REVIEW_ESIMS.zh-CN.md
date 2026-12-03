@@ -1,0 +1,100 @@
+# 将 11 张审核 eSIM 关联到 molinus
+
+脚本为 `backend/scripts/assign-review-esims.cjs`。真实输入为本机 `.tools/review-esims.json`，仅含两张截图中的 11 张 `Not active` 卡号，已排除过期卡，ICCID 全部按字符串保存。真实输入不会提交 GitHub，请单独安全传输到后台机器。仓库中的 `review-esims.example.json` 仅为虚构格式示例。
+
+**本次只完成脚本及离线验证，没有连接生产数据库、执行关联、激活卡片或创建真实订单。** 需要在后台机器配置数据库连接并实际运行 `--apply`，才会完成生产账户关联。
+
+## 账户与关联方式
+
+先用现有邮箱注册流程建立用户名精确为 `molinus` 的账户，账户必须正常启用且唯一。脚本不会创建账户或修改密码。给 Google 审核员的是此账户的**登录邮箱和密码**，`molinus` 是脚本查找用户名，不要只给审核员用户名。密码不要写入脚本、清单、GitHub 或测试报告。
+
+实际归属链是 `sims.order_id → orders.id → orders.user_id → users.id`，不是修改不存在的 `sims.user_id`。客户端“我的 eSIM”按用户查询订单，筛选 `is_archived=0`，再加载每笔订单的 SIM。
+
+已有完整卡片若已经属于目标账户、订单已完成且未归档，脚本保持不变。需要导入或拆分时，每张卡创建一笔明确标记的**零收费本地赠送审核订单**：`quantity=1`、`price=0`、`status=completed`、`is_archived=0`、`airalo_id=NULL`。这里只表示卡已交付、可在列表中显示，不表示审核账户付过款，也不会生成支付记录、收据、供应商新订单或充值。
+
+原有订单、原用户、原价款和其他卡均不修改。来源 JSON 标记保存原订单 ID、原用户 ID、真实供应商来源 ID 与赠送标记。重复运行是幂等的，不重复创建审核订单。
+
+## 准备环境
+
+需要 Node.js 18+，后台现有依赖 `mysql2`、`dotenv`。无需启动后端服务，不要运行数据库初始化或支付建表命令。运行机器需要保留仓库目录结构，并在仓库根目录创建私有 `.tools` 目录。
+
+由有数据库权限的操作者准备私有 `.tools/review-db.env`，内容格式如下。替换为正确连接信息，不要把真实内容贴入聊天或提交 Git。
+
+```dotenv
+DB_HOST=数据库主机
+DB_PORT=3306
+DB_USER=数据库用户名
+DB_PASSWORD=数据库密码
+DB_NAME=数据库名
+# 如数据库支持且需要受信任TLS，可加 DB_SSL=true
+# 仅在使用 --fetch 时需要，从自己的Airalo API认证流程取得有效Token：
+AIRALO_ACCESS_TOKEN=有效访问令牌
+```
+
+脚本仅读取明确指定的环境文件或当前进程环境，无默认主机/数据库/账号，不加载业务 `database.js`，以免触发该模块的启动查询。已有进程环境优先。通过不可信网络连接数据库时应配置受信任 TLS；脚本不提供关闭证书校验选项。输入、令牌和报告均须限制文件权限；Windows 需 NTFS ACL，Linux 可使用 `chmod 600`。
+
+## 默认只读检查，再执行事务
+
+以下命令从仓库根目录运行。没有 `--apply` 时只做检查，零数据库 DML；同时仍需要有效数据库连接。
+
+```sh
+# 本地已有完整SIM/订单，或输入中已有真实供应商导出：
+node backend/scripts/assign-review-esims.cjs --input .tools/review-esims.json --env-file .tools/review-db.env
+
+# 如本地没有卡片资料，先尝试从Airalo官方接口只读获取：
+node backend/scripts/assign-review-esims.cjs --input .tools/review-esims.json --env-file .tools/review-db.env --fetch
+
+# 检查成功后实际应用；有 --fetch 的路线应用时同样保留该参数：
+node backend/scripts/assign-review-esims.cjs --input .tools/review-esims.json --env-file .tools/review-db.env --fetch --apply
+```
+
+正式应用前应确认目标数据库，并保留现有受保护数据库备份/恢复点。脚本会检查实际 schema、唯一索引和相关记录；全部 11 张卡均通过后，才在一个事务中写入。任意缺卡、来源冲突、他人充值、写入错误或报告写入错误会停止或回滚整批，不会留下前十张已修改、第十一张失败的状态。
+
+### 只读取卡的范围与门户限制
+
+`--fetch` 只向固定官方主机发送 11 次 `GET /v2/sims/{ICCID}?include=order,order.status`，不扫描其他卡。它验证返回的 ICCID 和真实安装信息，读取 `order` 或 `simable` 中的原订单，并聚合来源资料。请求在连接数据库、开始关联事务之前完成，访问令牌及响应正文不输出、不保存至公开文件。不会请求订单创建、充值、激活或门户分配接口。[1]
+
+**Airalo 官方明确该详情接口只支持通过 API 购买的 eSIM。** 如果卡片是合作伙伴门户直接购买，接口可能返回 404/无法读取；此时整批停止，不会改用重新下单。[1] 可改用原成功订单响应或由合作伙伴管理员/供应商支持提供的真实订单及 SIM 导出。
+
+手工导出放入私有输入的 `provider.orders`，不能与 `--fetch` 同时使用。格式如下，真实订单对象取原响应 `data`，不是整个 HTTP 响应，也不能自行编造：
+
+```json
+"provider": {
+  "source": "airalo-order-export",
+  "exportedAt": "真实非未来的ISO时间",
+  "orders": ["这里放真实订单对象，不是字符串"]
+}
+```
+
+每个订单应含真实 `id`、`code`、`package_id`、`package`、`data`、`validity`、`currency`、`type=sim` 和原始 `sims` 数组。每张 SIM 至少含真实 `id`、字符串 `iccid`、`lpa`、`matching_id`、`qrcode`，LPA 字符串须与地址/激活 ID 一致。单纯截图或卡号 CSV 没有安装凭据，不足以导入。真实安装码与二维码 URL 是敏感资料，不得公开。最多 11 个来源订单；同订单中非白名单卡片会被忽略。
+
+### 如果卡已属于其他本地账户
+
+默认拒绝移动他人卡。诊断会给出卡号哈希标记和 `fromOrderId/fromUserId`。确认确有转移授权后，在输入中加入逐卡批准，例如以下虚构数据：
+
+```json
+"approvedTransfers": [
+  {"iccid":"990000000000000000","fromOrderId":"123","fromUserId":"456"}
+]
+```
+
+再给应用命令增加 `--allow-transfer`。该参数仅移动明确批准的白名单 SIM，不移动整个旧订单。若卡片存在其他用户的充值记录或未知直接支付关联，脚本仍会停止，避免留下不一致归属。
+
+## Schema 与报告
+
+脚本按已有业务源码映射 `users`、`orders`、`sims`、`sim_topups`。运行时要求相关表为 InnoDB，存在正常 SIM→订单→用户外键链和 `sims.iccid` 完整单列唯一索引。ICCID 列必须为可容纳本次最长卡号的字符列（此次最长 20 位），不能用数值列。字段缺失、不可空来源字段、字符长度/数值精度不符、未知触发器等会给出明确诊断，不自动更改数据库结构。部署 schema 尚未连接验证；若不符，需依据真实表结构适配，不应填假字段绕过。
+
+报告写入已忽略的 `.tools/review-esims-report-*.json`，可用 `--report .tools/新报告名.json` 指定，不覆盖现有文件。报告包含拟执行动作、原归属 ID 和新订单 ID，但不含完整 ICCID、邮箱、激活码、二维码、令牌或密码。它是去敏审计报告，**不是可恢复数据库备份**。
+
+写入后脚本逐卡验证目标用户、订单完成状态和未归档状态。若 COMMIT 时连接异常，会报告“提交结果不确定”，必须检查实际数据库结果，不可盲目重跑或断言已回滚。提交成功后最终报告更新失败也会明确说明已提交。
+
+## 测试与审核检查
+
+运行 `node --test backend/scripts/assign-review-esims.test.cjs`，本次 **29 项离线测试通过**。测试只使用内存数据库和模拟 HTTP，包括事务回滚、幂等、共享订单精确拆分、他人充值保护、真实导出映射、只读 API 导入、缺 Token/404/错误卡号/回收卡拒绝、敏感报告和提交结果不确定。测试不会访问生产服务，也不等于部署数据库验收。
+
+执行关联后，用审核账户登录客户端，检查 11 张卡是否全部出现在“我的 eSIM”，逐张打开安装说明，确认默认 Android 且能切换 iOS。仅查看不会由本脚本激活卡片；Google 审核员实际安装或使用后，卡片可能激活并消耗套餐，不要期望始终保持 `Not active`。
+
+## References
+
+[1]: https://developers.partners.airalo.com/get-esim-11883028e0 "Airalo 官方 Get eSIM 详情接口与API购买限制"
+[2]: https://developers.partners.airalo.com/get-esims-list-11883027e0 "Airalo 官方 ICCID 与最终用户映射说明"

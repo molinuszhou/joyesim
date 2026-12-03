@@ -1,6 +1,6 @@
 # JoyeSIM Android 发布与本地测试
 
-本分支的正式应用 ID 为 `com.joyelleasia.esim`，发布版本为 `1.0.0`，`versionCode=105`。Android 源码 namespace 保留 `com.joyesim.app`，这是内部代码命名空间，不是 Google Play 包名。Manifest 使用完整 Activity 类名以避免更改应用 ID 影响启动。
+本分支的正式应用 ID 为 `com.joyelleasia.esim`，发布版本为 `1.0.0`，`versionCode=106`。本次二维码安装修复递增内部版本号，对外仍为 1.0.0。Android 源码 namespace 保留 `com.joyesim.app`，这是内部代码命名空间，不是 Google Play 包名。Manifest 使用完整 Activity 类名以避免更改应用 ID 影响启动。
 
 ## 保存签名资料
 
@@ -32,8 +32,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Release.
 
 产物位于 `release-output/`：
 
-- `JoyeSIM-1.0.0-105-release.aab`：上传 Google Play Console 的签名 App Bundle。
-- `JoyeSIM-1.0.0-105-local-test.apk`：同一 release 构建、同一上传密钥签名的本地安装测试包。
+- `JoyeSIM-1.0.0-106-release.aab`：上传 Google Play Console 的签名 App Bundle。
+- `JoyeSIM-1.0.0-106-local-test.apk`：同一 release 构建、同一上传密钥签名的本地安装测试包。
 - `release-report.json`：实际应用 ID、版本、证书 SHA256、产物 SHA256 及本次验证状态。
 
 本地测试 APK 不是 debug 构建，所以应重点测试真实的启动、邮箱登录、套餐浏览、结算、二维码及手动安装说明。签名校验和单元测试不能代替真机测试；本次构建不会替你发起真实订单或付款。

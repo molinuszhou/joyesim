@@ -15,6 +15,7 @@ backend/.cache/
 # Local release credentials, tooling and artifacts (never commit private keys).
 .signing/
 .tools/
+.manus/
 release-output/
 signing.properties
 *.p12

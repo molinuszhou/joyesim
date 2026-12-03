@@ -20,7 +20,7 @@ android {
         applicationId = "com.joyelleasia.esim"
         minSdk = 28
         targetSdk = 36
-        versionCode = 105
+        versionCode = 106
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

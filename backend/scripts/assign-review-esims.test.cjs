@@ -1,0 +1,331 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {
+  normalizeInput, cleanSim, associate, parseArgs, dbOptions, validateValues,
+  SIM_FIELDS, ORDER_COPY, REQUIRED, tag
+} = require('./assign-review-esims.cjs');
+// 所有编号/安装信息都是虚构测试数据；无mysql连接、HTTP、dotenv或业务模块导入。
+const ICCIDS = Array.from({ length: 11 }, (_, i) => '9900000000000000' + String(i).padStart(2, '0'));
+const clone = value => JSON.parse(JSON.stringify(value));
+function input() {
+  return { version: 1, targetUsername: 'molinus', expectedCount: 11,
+    screenshotStatus: 'Not active', iccids: [...ICCIDS], approvedTransfers: [] };
+}
+function sim(index, orderId = 1) {
+  const s = Object.fromEntries(SIM_FIELDS.map(k => [k, null]));
+  Object.assign(s, { id: index + 1, order_id: orderId, airalo_id: 1000 + index,
+    iccid: ICCIDS[index], lpa: 'fake.invalid', matching_id: 'FAKE-' + index,
+    qrcode: 'LPA:1$fake.invalid$FAKE-' + index, is_roaming: 0, apn: '{"value":"fake"}' });
+  return s;
+}
+function order(overrides = {}) {
+  return { id: 1, user_id: 7, code: 'FAKE-ORDER', airalo_id: 222, quantity: 11,
+    description: '虚构测试订单', status: 'completed', is_archived: 0, price: '5.00',
+    package_id: 'fake-package', package: '虚构套餐', data: '1 GB', validity: 7,
+    currency: 'USD', type: 'sim', created_at: '2026-01-01 00:00:00', ...overrides };
+}
+function providerInput() {
+  const i = input();
+  i.provider = { source: 'airalo-order-export', exportedAt: '2026-01-01T00:00:00Z', orders: [{
+    ...order(), id: 222, sims: ICCIDS.map((_, n) => {
+      const s = sim(n); s.id = s.airalo_id; delete s.airalo_id; delete s.order_id; return s;
+    })
+  }] };
+  return i;
+}
+function schema() {
+  const tables = new Map();
+  const numeric = new Set(['id', 'user_id', 'order_id', 'airalo_id', 'quantity', 'validity',
+    'status', 'is_archived', 'is_first_order', 'is_roaming']);
+  for (const [t, required] of Object.entries(REQUIRED)) {
+    const keys = new Set([...required, ...(t === 'orders' ? [...ORDER_COPY, 'is_first_order'] : [])]);
+    const cols = new Map();
+    for (const c of keys) {
+      const type = c === 'price' || c === 'net_price' ? 'decimal' : numeric.has(c) && !(t !== 'users' && c === 'status') ? 'int' : 'varchar';
+      cols.set(c, { t, c, type, fullType: type, nullable: c === 'id' ? 'NO' : 'YES',
+        def: null, extra: c === 'id' ? 'auto_increment' : '', maxLen: type === 'varchar' ? 8192 : null,
+        prec: type === 'decimal' ? 10 : null, scale: type === 'decimal' ? 2 : null });
+    }
+    tables.set(t, cols);
+  }
+  return { tables, fks: [{ t: 'sims', c: 'order_id', rt: 'orders', rc: 'id' },
+    { t: 'orders', c: 'user_id', rt: 'users', rc: 'id' }] };
+}
+class MockConnection {
+  constructor({ sims, orders, users, topups } = {}) {
+    this.sims = sims === undefined ? ICCIDS.map((_, n) => sim(n)) : clone(sims);
+    this.orders = orders === undefined ? [order()] : clone(orders);
+    this.users = users === undefined ? [{ id: 7, username: 'molinus', email: 'fake@example.invalid', status: 1 }] : clone(users);
+    this.topups = clone(topups || []);
+    this.schema = schema(); this.calls = []; this.writes = 0; this.commits = 0; this.rollbacks = 0;
+    this.snapshot = null; this.failureAtWrite = 0; this.extraRelated = []; this.triggers = [];
+    this.locked = 1; this.engine = 'InnoDB'; this.uniqueIndex = true;
+  }
+  async beginTransaction() { this.snapshot = clone({ sims: this.sims, orders: this.orders }); }
+  async rollback() {
+    this.rollbacks++;
+    if (this.snapshot) { this.sims = this.snapshot.sims; this.orders = this.snapshot.orders; this.snapshot = null; }
+  }
+  async commit() { this.commits++; this.snapshot = null; }
+  async execute(sql, params = []) {
+    this.calls.push({ sql, params });
+    if (sql.includes('GET_LOCK')) return [[{ acquired: this.locked }]];
+    if (sql.includes('RELEASE_LOCK')) return [[{ released: 1 }]];
+    if (sql.includes('information_schema.COLUMNS')) return [[...this.schema.tables.values()].flatMap(cols => [...cols.values()])];
+    if (sql.includes('information_schema.TABLES')) return [[...this.schema.tables.keys()].map(t => ({ t, engine: this.engine }))];
+    if (sql.includes('information_schema.TRIGGERS')) return [this.triggers];
+    if (sql.includes('information_schema.KEY_COLUMN_USAGE')) return [this.schema.fks];
+    if (sql.includes('information_schema.STATISTICS')) return [this.uniqueIndex
+      ? [{ t: 'sims', n: 'uk_iccid', nonUnique: 0, c: 'iccid', prefixLen: null }] : []];
+    if (sql.startsWith('SET TRANSACTION')) return [[]];
+    if (sql.startsWith('START TRANSACTION')) { await this.beginTransaction(); return [[]]; }
+    if (sql.includes('FROM users WHERE username')) return [clone(this.users)];
+    if (sql.includes('FROM sims WHERE iccid')) return [clone(this.sims.filter(s => s.iccid === params[0]))];
+    if (sql.includes('FROM sims WHERE airalo_id')) return [this.sims.filter(s => String(s.airalo_id) === String(params[0]) && s.iccid !== params[1]).map(s => ({ id: s.id }))];
+    if (sql.includes('FROM orders WHERE id')) return [clone(this.orders.filter(o => String(o.id) === String(params[0])))];
+    if (sql.includes('FROM orders WHERE code')) return [clone(this.orders.filter(o => o.code === params[0]).map(o => ({ id: o.id })))];
+    if (sql.includes('FROM sims WHERE order_id')) return [this.sims.filter(s => String(s.order_id) === String(params[0])).map(s => ({ id: s.id }))];
+    if (sql.includes('FROM `sim_topups`')) return [clone(this.topups.filter(t => t.iccid === params[0]))];
+    if (sql.includes('FROM `extra_records`')) return [clone(this.extraRelated)];
+    if (sql.includes('FROM sims s JOIN orders o')) {
+      return [this.sims.filter(s => s.iccid === params[0] && this.orders.some(o =>
+        String(o.id) === String(s.order_id) && String(o.user_id) === String(params[1])
+        && o.status === params[2] && o.is_archived === params[3])).map(s => ({ id: s.id }))];
+    }
+    if (/^(INSERT|UPDATE)/.test(sql)) {
+      this.writes++;
+      if (this.failureAtWrite === this.writes) throw Object.assign(new Error('包含秘密的数据库错误，不可输出'), { code: 'ER_TEST' });
+      if (sql.startsWith('INSERT')) {
+        const table = sql.includes('`orders`') ? 'orders' : 'sims';
+        const cols = sql.slice(sql.indexOf('(') + 1, sql.indexOf(')')).split(',').map(k => k.trim().replace(/`/g, ''));
+        const row = Object.fromEntries(cols.map((k, i) => [k, params[i]]));
+        row.id = table === 'orders' ? this.orders.length + 500 : this.sims.length + 100;
+        this[table].push(row); return [{ insertId: row.id, affectedRows: 1 }];
+      }
+      const keys = sql.slice(sql.indexOf('SET ') + 4, sql.indexOf(' WHERE')).split(',').map(s => s.trim().split(' ')[0].replace(/`/g, ''));
+      const found = this.sims.find(s => String(s.id) === String(params.at(-2)) && String(s.order_id) === String(params.at(-1)));
+      if (!found) return [{ affectedRows: 0 }];
+      keys.forEach((k, i) => { found[k] = params[i]; }); return [{ affectedRows: 1 }];
+    }
+    throw new Error('未匹配模拟SQL: ' + sql);
+  }
+}
+
+test('模块导入不加载mysql2、dotenv或业务数据库', () => {
+  assert(!Object.keys(require.cache).some(p => /[\\/]config[\\/]database\.js$/.test(p)));
+  assert(!Object.keys(require.cache).some(p => /[\\/]node_modules[\\/](mysql2|dotenv)[\\/]/.test(p)));
+});
+test('11项白名单、字符串长度、用户名、快照和重复严格验证', () => {
+  assert.equal(normalizeInput(input()).iccids.length, 11);
+  for (const change of [i => i.iccids.pop(), i => i.iccids.push(ICCIDS[0]), i => i.iccids[0] = Number(ICCIDS[0]),
+    i => i.iccids[0] = '123', i => i.iccids[0] = '9'.repeat(23), i => i.iccids[1] = i.iccids[0],
+    i => i.targetUsername = 'other', i => i.screenshotStatus = 'Active', i => i.extra = 'x']) {
+    const i = input(); change(i); assert.throws(() => normalizeInput(i));
+  }
+});
+test('CLI默认dry-run；未知/重复参数、fetch不会隐式开启', () => {
+  assert.equal(parseArgs([]).apply, false); assert.equal(parseArgs([]).fetch, false);
+  assert.throws(() => parseArgs(['--apply', '--apply'])); assert.throws(() => parseArgs(['--unknown']));
+  assert.throws(() => parseArgs(['--input']));
+});
+test('连接参数必须显式指定且禁用多语句', () => {
+  assert.throws(() => dbOptions({}));
+  const env = { DB_HOST: 'fake.invalid', DB_PORT: '3306', DB_USER: 'fake', DB_PASSWORD: 'fake', DB_NAME: 'fake' };
+  assert.equal(dbOptions(env).multipleStatements, false); assert.equal(dbOptions(env).bigNumberStrings, true);
+  assert.throws(() => dbOptions({ ...env, DB_PORT: '0' }));
+});
+test('真实安装元数据必须完整、一致；无凭空二维码或覆盖冲突', () => {
+  const s = sim(0); assert.equal(cleanSim(s, null, ICCIDS[0]).qrcode, s.qrcode);
+  assert.throws(() => cleanSim({ ...s, qrcode: null }, null, ICCIDS[0]), /qrcode/);
+  assert.throws(() => cleanSim({ ...s, qrcode: 'https://fake.invalid/qr' }, null, ICCIDS[0]), /LPA/);
+  assert.throws(() => cleanSim({ ...s, lpa: 'different.invalid' }, null, ICCIDS[0]), /不一致/);
+  assert.throws(() => cleanSim(s, { ...s, id: s.airalo_id, matching_id: 'OTHER' }, ICCIDS[0]), /冲突/);
+  assert.throws(() => cleanSim({ ...s, apn: 'not-json' }, null, ICCIDS[0]), /JSON/);
+});
+test('导出严格数量、来源、重复、SIM长编号类型；其他卡不导入', () => {
+  const i = providerInput(); i.provider.orders[0].sims.push({ id: 999, iccid: '990000000000001299' });
+  assert.equal(normalizeInput(i).exports.size, 11);
+  const duplicate = providerInput(); duplicate.provider.orders[0].sims.push(duplicate.provider.orders[0].sims[0]);
+  assert.throws(() => normalizeInput(duplicate), /重复/);
+  const numeric = providerInput(); numeric.provider.orders[0].sims[0].iccid = 123;
+  assert.throws(() => normalizeInput(numeric), /字符串/);
+  const wrong = providerInput(); wrong.provider.source = 'screenshot'; assert.throws(() => normalizeInput(wrong), /真实/);
+});
+test('供应商SIM ID在导出或数据库中对应不同ICCID时停止', async () => {
+  const i = providerInput(); i.provider.orders[0].sims[1].id = i.provider.orders[0].sims[0].id;
+  assert.throws(() => normalizeInput(i), /SIM id/);
+  const db = new MockConnection(); db.sims[1].airalo_id = db.sims[0].airalo_id;
+  await assert.rejects(associate(db, input(), { apply: true }), /其他ICCID/); assert.equal(db.writes, 0);
+});
+test('dry-run零写入、回滚、报告不含真实安装信息或邮箱', async () => {
+  const db = new MockConnection(); const reports = [];
+  const result = await associate(db, input(), {}, async r => reports.push(clone(r)));
+  assert.equal(db.writes, 0); assert.equal(db.commits, 0); assert.equal(db.rollbacks, 1);
+  assert.equal(result.state, 'dry-run-no-writes'); assert.equal(result.cards.length, 11);
+  assert(db.calls.some(c => c.sql.includes('READ ONLY')));
+  const text = JSON.stringify(reports);
+  for (const forbidden of ['LPA:', 'FAKE-0', 'fake@example.invalid', ICCIDS[0]]) assert(!text.includes(forbidden));
+});
+test('目标账户缺失、停用、重名和大小写差异均无写入', async () => {
+  for (const users of [[], [{ id: 7, username: 'molinus', email: 'f@example.invalid', status: 0 }],
+    [{ id: 7, username: 'Molinus', email: 'f@example.invalid', status: 1 }],
+    [{ id: 7, username: 'molinus', email: 'f@example.invalid', status: 1 }, { id: 8, username: 'molinus', email: 'f2@example.invalid', status: 1 }]]) {
+    const db = new MockConnection({ users }); await assert.rejects(associate(db, input(), { apply: true }), /账户/); assert.equal(db.writes, 0);
+  }
+});
+test('已有有效关联apply幂等，不创建订单或支付', async () => {
+  const db = new MockConnection(); await associate(db, input(), { apply: true }); await associate(db, input(), { apply: true });
+  assert.equal(db.writes, 0); assert.equal(db.commits, 2); assert.equal(db.orders.length, 1);
+});
+test('第11张卡缺失且无导出，之前十张不写入', async () => {
+  const db = new MockConnection({ sims: ICCIDS.slice(0, 10).map((_, n) => sim(n)) });
+  await assert.rejects(associate(db, input(), { apply: true }), /airalo_id/);
+  assert.equal(db.writes, 0); assert.equal(db.commits, 0); assert.equal(db.rollbacks, 1);
+});
+test('重复本地SIM及孤立order_id安全拒绝', async () => {
+  const duplicate = new MockConnection(); duplicate.sims.push(sim(0));
+  await assert.rejects(associate(duplicate, input(), { apply: true }), /重复SIM/); assert.equal(duplicate.writes, 0);
+  const orphan = new MockConnection(); orphan.sims[0].order_id = 999;
+  await assert.rejects(associate(orphan, input(), { apply: true }), /孤立/); assert.equal(orphan.writes, 0);
+});
+test('他人SIM无旗标或无精确逐卡审批，拒绝', async () => {
+  for (const opts of [{ apply: true }, { apply: true, allowTransfer: true }]) {
+    const db = new MockConnection({ orders: [order({ user_id: 8 })] });
+    await assert.rejects(associate(db, input(), opts), /归属他人/); assert.equal(db.writes, 0);
+  }
+  const i = input(); i.approvedTransfers = [{ iccid: ICCIDS[0], fromOrderId: '2', fromUserId: '8' }];
+  const db = new MockConnection({ orders: [order({ user_id: 8 })] });
+  await assert.rejects(associate(db, i, { apply: true, allowTransfer: true }), /归属他人/);
+});
+test('精确允许转移只拆白名单SIM，原订单/价款/其他SIM不动；重复执行幂等', async () => {
+  const i = input(); i.approvedTransfers = ICCIDS.map(iccid => ({ iccid, fromOrderId: '1', fromUserId: '8' }));
+  const old = order({ user_id: 8 }); const extra = { ...sim(0), id: 100, airalo_id: 9999, iccid: '990000000000001299' };
+  const db = new MockConnection({ orders: [old], sims: [...ICCIDS.map((_, n) => sim(n)), extra] });
+  await associate(db, i, { apply: true, allowTransfer: true });
+  assert.deepEqual(db.orders[0], old); assert.deepEqual(db.sims.find(s => s.id === 100), extra);
+  assert.equal(db.orders.length, 12);
+  for (const o of db.orders.slice(1)) {
+    assert.equal(o.price, 0); assert.equal(o.status, 'completed'); assert.equal(o.is_archived, 0);
+    assert.equal(o.airalo_id, null); assert.equal(o.user_id, 7); assert.equal(o.quantity, 1);
+    assert.equal(JSON.parse(o.description).complimentary, true);
+  }
+  const before = db.writes; await associate(db, i, { apply: true, allowTransfer: true }); assert.equal(db.writes, before);
+  assert(!db.calls.some(c => /UPDATE orders|INSERT INTO `.*payment|UPDATE .*topup/i.test(c.sql)));
+});
+test('portal-only真实导出一次导入11张，一卡一个零收费订单；第二次不写入', async () => {
+  const i = providerInput(); const db = new MockConnection({ sims: [], orders: [] });
+  await associate(db, i, { apply: true }); assert.equal(db.orders.length, 11); assert.equal(db.sims.length, 11);
+  assert(db.orders.every(o => o.price === 0 && o.airalo_id === null));
+  const before = db.writes; await associate(db, i, { apply: true }); assert.equal(db.writes, before);
+});
+test('缺失真实套餐/来源订单不得伪造审核订单', async () => {
+  const i = providerInput(); delete i.provider.orders[0].package_id;
+  const db = new MockConnection({ sims: [], orders: [] });
+  await assert.rejects(associate(db, i, { apply: true }), /package_id/); assert.equal(db.writes, 0);
+  const missingSource = new MockConnection({ orders: [order({ is_archived: 1, airalo_id: null })] });
+  await assert.rejects(associate(missingSource, input(), { apply: true }), /来源订单/); assert.equal(missingSource.writes, 0);
+});
+test('允许转移仍不迁移他人充值；同目标充值仅保留不改动', async () => {
+  const other = new MockConnection({ topups: [{ id: 1, user_id: 8, iccid: ICCIDS[0], status: 'completed' }] });
+  await assert.rejects(associate(other, input(), { apply: true, allowTransfer: true }), /他人充值/); assert.equal(other.writes, 0);
+  const own = new MockConnection({ topups: [{ id: 1, user_id: 7, iccid: ICCIDS[0], status: 'completed' }] });
+  const before = clone(own.topups); await associate(own, input(), { apply: true }); assert.deepEqual(own.topups, before);
+});
+test('未知直接SIM关联且涉及拆分，保守停止', async () => {
+  const db = new MockConnection({ orders: [order({ is_archived: 1 })] });
+  db.schema.tables.set('extra_records', new Map([['id', { t: 'extra_records', c: 'id' }], ['sim_id', { t: 'extra_records', c: 'sim_id' }]]));
+  db.extraRelated = [{ id: 1, sim_id: 1 }];
+  await assert.rejects(associate(db, input(), { apply: true }), /直接引用SIM/); assert.equal(db.writes, 0);
+});
+test('第11次写入异常使全部导入回滚，敏感数据库错误不外泄', async () => {
+  const db = new MockConnection({ sims: [], orders: [] }); db.failureAtWrite = 11;
+  await assert.rejects(associate(db, providerInput(), { apply: true }), e => e.message.includes('ER_TEST') && !e.message.includes('秘密'));
+  assert.equal(db.orders.length, 0); assert.equal(db.sims.length, 0); assert.equal(db.commits, 0); assert.equal(db.rollbacks, 1);
+});
+test('安全预写报告失败不写DB，提交前报告失败全部回滚', async () => {
+  const db = new MockConnection({ sims: [], orders: [] });
+  await assert.rejects(associate(db, providerInput(), { apply: true }, async () => { throw new Error('secret'); }));
+  assert.equal(db.writes, 0); assert.equal(db.commits, 0);
+  const db2 = new MockConnection({ sims: [], orders: [] }); let calls = 0;
+  await assert.rejects(associate(db2, providerInput(), { apply: true }, async () => { if (++calls === 2) throw new Error('secret'); }));
+  assert.equal(db2.orders.length, 0); assert.equal(db2.sims.length, 0); assert.equal(db2.commits, 0);
+});
+test('提交阶段连接故障明确返回结果不确定而非成功或回滚断言', async () => {
+  const db = new MockConnection(); const reports = [];
+  db.commit = async () => { throw Object.assign(new Error('秘密连接信息'), { code: 'ECONNRESET' }); };
+  await assert.rejects(associate(db, input(), { apply: true }, async r => reports.push(clone(r))), /提交结果不确定/);
+  assert.equal(reports.at(-1).state, 'commit-outcome-unknown'); assert.equal(db.commits, 0);
+});
+test('schema缺列、数值ICCID、非InnoDB、触发器、缺唯一索引和外键均停止', async () => {
+  for (const change of [db => db.schema.tables.get('orders').delete('description'),
+    db => db.schema.tables.get('sims').get('iccid').type = 'bigint', db => db.engine = 'MyISAM',
+    db => db.triggers = [{ t: 'sims' }], db => db.uniqueIndex = false, db => db.schema.fks = []]) {
+    const db = new MockConnection(); change(db); await assert.rejects(associate(db, input(), { apply: true })); assert.equal(db.writes, 0);
+  }
+});
+test('实际schema必填新字段、长度及数值精度阻止导入', async () => {
+  const db = new MockConnection({ sims: [], orders: [] });
+  db.schema.tables.get('orders').set('required_extra', { t: 'orders', c: 'required_extra', nullable: 'NO', def: null, extra: '' });
+  await assert.rejects(associate(db, providerInput(), { apply: true }), /必填字段/); assert.equal(db.writes, 0);
+  const s = schema(); s.tables.get('sims').get('matching_id').maxLen = 2;
+  assert.throws(() => validateValues(s, 'sims', { matching_id: 'LONG' }), /列长度/);
+  assert.throws(() => validateValues(s, 'orders', { price: '123456789.123' }), /精度/);
+});
+test('并发锁占用与fetch均禁止读写业务数据', async () => {
+  const db = new MockConnection(); db.locked = 0;
+  await assert.rejects(associate(db, input(), { apply: true }), /正在运行/); assert.equal(db.writes, 0);
+  const fetched = new MockConnection(); await assert.rejects(associate(fetched, input(), { fetch: true }), /事务之前/);
+  assert.equal(fetched.calls.length, 0);
+});
+test('逐卡审核标记稳定且不暴露ICCID', () => { assert.equal(tag(ICCIDS[0]).length, 12); assert.equal(tag(ICCIDS[0]), tag(ICCIDS[0])); });
+
+
+test('字符列只需容纳本次白名单最长ICCID，不强迫已有18/20位列改为22位', async () => {
+  const db = new MockConnection();
+  db.schema.tables.get('sims').get('iccid').maxLen = 18;
+  db.schema.tables.get('sim_topups').get('iccid').maxLen = 18;
+  await associate(db, input());
+  assert.equal(db.writes, 0);
+});
+
+test('已验证Airalo接口仅GET白名单11张，simable原订单聚合，不读取用户PII', async () => {
+  const { fetchProviderInput } = require('./assign-review-esims.cjs');
+  const calls = [];
+  const enriched = await fetchProviderInput(input(), { AIRALO_ACCESS_TOKEN: 'offline-token' }, async (url, options) => {
+    calls.push({ url, options });
+    const iccid = decodeURIComponent(new URL(url).pathname.split('/').at(-1));
+    const index = ICCIDS.indexOf(iccid);
+    const s = sim(index); s.id = s.airalo_id;
+    const original = { ...order(), id: 222, status: { slug: 'completed' }, user: { email: 'provider-secret@example.invalid' } };
+    return { ok: true, status: 200, text: async () => JSON.stringify({ data: { ...s, recycled: false, recycled_at: null, order: null, simable: original } }) };
+  });
+  assert.equal(calls.length, 11);
+  assert(calls.every(call => call.options.method === 'GET' && call.options.redirect === 'error'));
+  assert(calls.every(call => call.url.startsWith('https://partners-api.airalo.com/v2/sims/')));
+  assert.equal(enriched.provider.orders.length, 1);
+  assert.equal(normalizeInput(enriched).exports.size, 11);
+  assert(!JSON.stringify(enriched).includes('provider-secret'));
+  const db = new MockConnection({ sims: [], orders: [] });
+  await associate(db, enriched, { apply: true });
+  assert.equal(db.sims.length, 11); assert.equal(db.orders.length, 11);
+});
+
+test('Airalo只读取卡拒绝缺Token、门户404、错误ICCID和已回收卡，不泄漏凭据', async () => {
+  const { fetchProviderInput } = require('./assign-review-esims.cjs');
+  let calls = 0;
+  await assert.rejects(fetchProviderInput(input(), {}, async () => { calls++; }), /AIRALO_ACCESS_TOKEN/);
+  assert.equal(calls, 0);
+  await assert.rejects(fetchProviderInput(input(), { AIRALO_ACCESS_TOKEN: 'offline-token' }, async () => ({ ok: false, status: 404 })), /HTTP 404/);
+  for (const data of [{ iccid: 'wrong' }, { iccid: ICCIDS[0], recycled: true }]) {
+    await assert.rejects(fetchProviderInput(input(), { AIRALO_ACCESS_TOKEN: 'offline-token' }, async () => ({ ok: true, text: async () => JSON.stringify({data}) })), /ICCID|回收/);
+  }
+  await assert.rejects(fetchProviderInput(input(), { AIRALO_ACCESS_TOKEN: 'offline-token' }, async () => { throw new Error('offline-token secret detail'); }), error => !error.message.includes('secret detail') && !error.message.includes('offline-token'));
+});
+
+test('签名二维码URL变化可刷新，但真实LPA/激活ID不一致仍拒绝', () => {
+  const original = { ...sim(0), qrcode_url: 'https://qr.example.invalid/old' };
+  const exported = { ...original, id: original.airalo_id, qrcode_url: 'https://qr.example.invalid/new' };
+  assert.equal(cleanSim(original, exported, ICCIDS[0]).qrcode_url, exported.qrcode_url);
+  assert.throws(() => cleanSim(original, { ...exported, matching_id: 'wrong' }, ICCIDS[0]), /冲突/);
+});

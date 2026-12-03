@@ -77,14 +77,9 @@
       <view class="install-section">
         <text class="section-title">{{ t('esim.installEsim') }}</text>
         <view class="install-options">
-          <!-- <view class="install-option">
+          <view class="install-option" @click="handleShowInstallModal">
             <text class="download-icon iconfont icon-xiazai"></text>
-            <text class="device-text">{{ t('esim.androidDevice') }}</text>
-            <text class="arrow-icon iconfont icon-arrowright"></text>
-          </view> -->
-          <view class="install-option" @click="handleShowIOSInstallModal">
-            <text class="download-icon iconfont icon-xiazai"></text>
-            <text class="device-text">{{ t('esim.iosDevice') }}</text>
+            <text class="device-text">{{ t('install.entry') }}</text>
             <text class="arrow-icon iconfont icon-arrowright"></text>
           </view>
         </view>
@@ -260,11 +255,11 @@
       @close="handleMoreInfoClose"
     />
     
-    <!-- iOS安装详情弹框 -->
-    <IOSInstallModal
-      :visible="showIOSInstallModal"
+    <!-- 安装详情默认 Android，可独立切换 iOS 指引 -->
+    <ESIMInstallModal
+      :visible="showInstallModal"
       :esim-data="esimData"
-      @close="handleIOSInstallClose"
+      @close="handleInstallClose"
     />
 
     <!-- 操作菜单下拉面板 -->
@@ -344,7 +339,7 @@ import { requestAnimationFrame } from '@/utils/ios-compatibility.js'
 import "@/static/fonts/iconfont.css"
 import "@/static/fonts2/iconfont.css"
 import MoreInfoModal from './MoreInfoModal.vue'
-import IOSInstallModal from './IOSInstallModal.vue'
+import ESIMInstallModal from './ESIMInstallModal.vue'
 import SuccessNotification from './SuccessNotification.vue'
 import CoverageModal from './CoverageModal.vue'
 import { archiveOrder, unarchiveOrder } from '@/api/order.js'
@@ -386,7 +381,7 @@ const topupSection = ref(null)
 const modalContent = ref(null)
 const scrollTop = ref(0)
 const showMoreInfoModal = ref(false)
-const showIOSInstallModal = ref(false)
+const showInstallModal = ref(false)
 const showActionMenu = ref(false)
 const showArchiveConfirm = ref(false)
 const selectedTopupPlan = ref(null)
@@ -949,12 +944,12 @@ const handleMoreInfoClose = () => {
   showMoreInfoModal.value = false
 }
 
-const handleShowIOSInstallModal = () => {
-  showIOSInstallModal.value = true
+const handleShowInstallModal = () => {
+  showInstallModal.value = true
 }
 
-const handleIOSInstallClose = () => {
-  showIOSInstallModal.value = false
+const handleInstallClose = () => {
+  showInstallModal.value = false
 }
 
 // 更多操作菜单
