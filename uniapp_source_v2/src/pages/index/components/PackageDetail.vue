@@ -1,5 +1,5 @@
 <template>
-  <view v-if="visible" class="package-detail-mask">
+  <view v-if="visible" class="package-detail-mask" :style="{ bottom: bottomInset }">
     <view class="package-detail-full">
       <view class="modal-header">
         <view class="back-button" @click="handleClose">
@@ -9,7 +9,7 @@
         <view class="header-spacer"></view>
       </view>
 
-      <scroll-view scroll-y class="modal-scroll-content" :class="{ 'has-footer': selectedPackage }">
+      <scroll-view scroll-y class="modal-scroll-content">
         <view v-if="loading" class="loading-container">
           <view class="loading-spinner"></view>
           <text class="loading-text">{{ t('common.loading') }}</text>
@@ -138,7 +138,9 @@
         </template>
       </scroll-view>
 
-      <view v-if="selectedPackage" class="modal-footer-fixed">
+      <!-- Never leave this button above the checkout: it only opens the checkout,
+           it does not create/pay an order. The checkout has its own action bar. -->
+      <view v-if="selectedPackage && !showSecureCheckoutModal" class="modal-footer-fixed">
         <view class="footer-price-container">
           <view class="price-info">
             <text class="footer-price-label">{{ t('order.price') }}</text>
@@ -195,6 +197,7 @@ import {
 } from '@/utils/discount.js'
 import SecureCheckoutModal from '@/components/SecureCheckoutModal.vue'
 import CoverageModal from '@/components/CoverageModal.vue'
+import { useCheckoutBottomInset } from '@/utils/checkout-diagnostics.js'
 import '@/static/fonts/iconfont.css'
 import '@/static/fonts2/iconfont.css'
 const props = defineProps({
@@ -214,6 +217,7 @@ const props = defineProps({
 
 const emit = defineEmits(['close', 'buy-now'])
 
+const bottomInset = useCheckoutBottomInset()
 const slug = ref('')
 const countryName = ref('')
 const countryFlag = ref('')
@@ -942,7 +946,7 @@ onUnmounted(() => {
   right: 0; 
   bottom: calc(60px + env(safe-area-inset-bottom, 0px));
   width: 100vw;
-  height: calc(100dvh - 60px - env(safe-area-inset-bottom, 0px));
+  height: auto;
   min-height: 0;
   background: rgba(0, 0, 0, 0.35);
   z-index: 9999;
@@ -1562,12 +1566,9 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: relative;
   flex-shrink: 0;
-  z-index: 10010;
+  z-index: 10;
   box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.1);
 }
 

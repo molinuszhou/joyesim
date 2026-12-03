@@ -1,5 +1,5 @@
 <template>
-  <view v-if="visible" class="secure-checkout-mask">
+  <view v-if="visible" class="secure-checkout-mask" :style="{ bottom: bottomInset }">
     <view class="secure-checkout-full">
       <!-- 加载效果 -->
       <view v-if="loading" class="loading-container">
@@ -108,36 +108,32 @@
         
         <!-- 设备兼容性确认 -->
         <view class="compatibility-section">
-          <view class="checkbox-container">
-            <view class="checkbox" :class="{ checked: deviceCompatible }" @click="toggleDeviceCompatible"></view>
+          <view class="checkbox-container" @click="toggleDeviceCompatible" role="checkbox" :aria-checked="deviceCompatible">
+            <view class="checkbox" :class="{ checked: deviceCompatible }"></view>
             <text class="checkbox-text">
               {{ t('checkout.deviceCompatibilityText') }}
-              <text class="learn-more" @click="showDeviceCompatibility">{{ t('checkout.learnMore') }}</text>
+              <text class="learn-more" @click.stop="showDeviceCompatibility">{{ t('checkout.learnMore') }}</text>
             </text>
           </view>
         </view>
       </view>
-      
+
+      <view v-if="!showOrderCompleted" class="checkout-diagnostic-status" aria-live="polite">
+        <text>{{ diagnosticBuild }} · 原生支付：{{ nativePaymentAvailable ? '可用' : '不可用' }}</text>
+        <text>{{ paymentStageText }}</text>
+      </view>
+
       <!-- 底部操作栏 -->
-      <view class="checkout-footer" :class="{ 'english-layout': isEnglish }">
+      <view v-if="!loading && !showOrderCompleted" class="checkout-footer" :class="{ 'english-layout': isEnglish }">
         <view class="amount-section">
           <text class="amount-label">{{ t('checkout.pendingAmount') }}</text>
           <text class="amount-value" :class="{ 'english-text': isEnglish }">{{ formatPrice(productData.price) }}</text>
           <!-- <span class="amount-arrow"></span> -->
         </view>
-        <button class="complete-btn" :class="{ 'english-text': isEnglish }" @click="completeOrder" :disabled="submitting">
+        <button class="complete-btn" :class="{ 'english-text': isEnglish }" @click="completeOrder" :disabled="submitting || uncertainOrderState">
           <span v-if="submitting" class="loading-spinner"></span>
-          {{ submitting ? t('checkout.creatingOrder') : t('checkout.completeOrder') }}
+          {{ uncertainOrderState ? '请先检查订单' : submitting ? t('checkout.creatingOrder') : t('checkout.completeOrder') }}
         </button>
-      </view>
-      
-      <!-- 页面蒙层 Loading -->
-      <view v-if="submitting" class="page-loading-mask">
-        <view class="loading-submit-container">
-          <view class="loading-icon iconfont icon-loading">
-          </view>
-          <text class="loading-text">{{ t('checkout.creatingOrder') }}</text>
-        </view>
       </view>
     </view>
     
@@ -157,13 +153,14 @@
       @accept="acceptDeviceCompatibility"
     />
     
-    <!-- 错误提示 -->
-    <ErrorModal
-      v-if="showError"
-      :visible="showError"
-      :message="errorMessage"
-      @close="showError = false"
-    />
+    <!-- Local highest-layer dialog; do not rely on a toast hidden below nested modals. -->
+    <view v-if="showError" class="checkout-error-mask" @click.stop>
+      <view class="checkout-error-dialog" role="alertdialog" aria-modal="true">
+        <text class="checkout-error-title">付款未能继续</text>
+        <view class="checkout-error-content"><text class="checkout-error-message">{{ diagnosticErrorMessage }}</text></view>
+        <button class="checkout-error-close" @click="showError = false">知道了</button>
+      </view>
+    </view>
     
     <!-- 订单完成弹框 -->
     <OrderCompletedModal
@@ -186,15 +183,14 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, onUnmounted, onErrorCaptured, computed } from 'vue'
 import { t, getLocale } from '@/utils/i18n.js'
 import PaymentMethodModal from './PaymentMethodModal.vue'
 import DeviceCompatibilityModal from './DeviceCompatibilityModal.vue'
-import ErrorModal from './ErrorModal.vue'
 import OrderCompletedModal from './OrderCompletedModal.vue'
 import CoverageModal from './CoverageModal.vue'
 import { createOrder, createTopupOrder, verifyOrder, verifyTopupOrder } from '@/api/order.js'
-import { getUserInfo } from '@/api/auth.js'
+import { getUserInfo, checkLoginStatus } from '@/api/auth.js'
 import { createPaymentOrder, confirmPayment, createPaymentWithSavedCard, verifyPaymentStatus, verifyAndFulfillOrder, verifyMergedOrder, payWithSavedCard } from '@/api/payment.js'
 import "@/static/fonts/iconfont.css"
 import "@/static/fonts2/iconfont.css"
@@ -202,6 +198,7 @@ import { getSimUsage } from '@/api/order.js'
 import ApplePayLogo from '@/static/img/Applepay.png'
 import { getDiscountFromCache } from '@/utils/discount.js'
 import { isNativeStripePaymentAvailable, presentNativeStripePayment } from '@/utils/native-payment.js'
+import { CHECKOUT_DIAGNOSTIC_BUILD, safeCheckoutMessage, checkoutFailure, unwrapCheckoutResponse, awaitCheckoutStep, useCheckoutBottomInset } from '@/utils/checkout-diagnostics.js'
 
 const props = defineProps({
   visible: Boolean,
@@ -227,6 +224,59 @@ const showCoverageModal = ref(false)
 const productDataLocal = ref({})
 const isEnglish = computed(() => getLocale() === 'en')
 const submitting = ref(false)
+const uncertainOrderState = ref(false)
+const bottomInset = useCheckoutBottomInset()
+const diagnosticBuild = CHECKOUT_DIAGNOSTIC_BUILD
+const nativePaymentAvailable = computed(() => isNativeStripePaymentAvailable())
+const paymentStage = ref('READY')
+const paymentStageText = ref('等待选择付款方式并确认设备兼容性')
+const paymentTrace = ref([])
+const failureCode = ref('')
+const diagnosticErrorMessage = computed(() => [
+  diagnosticBuild,
+  `阶段：${paymentStage.value} / ${paymentStageText.value}`,
+  `错误码：${failureCode.value || 'CHECKOUT_ERROR'}`,
+  safeCheckoutMessage(errorMessage.value),
+  `付款方式：${selectedPayment.value?.method || '未选择'}；设备确认：${deviceCompatible.value ? '已勾选' : '未勾选'}`,
+  `原生 Stripe 桥接：${isNativeStripePaymentAvailable() ? '可用' : '不可用'}`,
+  `流程：${paymentTrace.value.join(' → ')}`
+].join('\n'))
+
+function setPaymentStage(code, text) {
+  paymentStage.value = code
+  paymentStageText.value = text
+  paymentTrace.value = [...paymentTrace.value.slice(-7), code]
+}
+
+function capturePaymentError(error) {
+  failureCode.value = String(error?.code || 'CHECKOUT_ERROR')
+  errorMessage.value = safeCheckoutMessage(error?.message || error?.errMsg || error)
+  if (['REQUEST_TIMEOUT', 'PAYMENT_RESULT_TIMEOUT'].includes(failureCode.value) || ['VERIFY_PAYMENT', 'FULFILL_ORDER'].includes(paymentStage.value)) {
+    uncertainOrderState.value = true
+    if (['VERIFY_PAYMENT', 'FULFILL_ORDER'].includes(paymentStage.value)) {
+      errorMessage.value = `Stripe 已返回付款完成，但订单状态未能确认。请先检查订单，不要再次付款。\n${errorMessage.value}`
+    }
+  }
+  showError.value = true
+}
+
+function captureRuntimeError(event) {
+  if (!props.visible || showOrderCompleted.value) return
+  capturePaymentError(event.reason || event.error || event.message || '运行时异常')
+}
+
+onErrorCaptured((error) => { capturePaymentError(error); return false })
+onMounted(() => {
+  if (typeof window === 'undefined') return
+  document.getElementById('joyesim-api-diagnostic')?.remove()
+  window.addEventListener('error', captureRuntimeError)
+  window.addEventListener('unhandledrejection', captureRuntimeError)
+})
+onUnmounted(() => {
+  if (typeof window === 'undefined') return
+  window.removeEventListener('error', captureRuntimeError)
+  window.removeEventListener('unhandledrejection', captureRuntimeError)
+})
 
 // 格式化价格
 const formatPrice = (price) => {
@@ -305,6 +355,7 @@ function showPaymentModal() {
 function selectPayment(payment) {
   selectedPayment.value = payment
   showPaymentSelector.value = false
+  setPaymentStage('PAYMENT_SELECTED', '已选择付款方式，请确认设备兼容性后点击完成订单')
 }
 
 // 显示设备兼容性信息
@@ -336,126 +387,64 @@ function getPaymentLogoSrc(type) {
   return logoMap[type] || '/static/img/visa.svg' // 默认返回visa
 }
 
-// 完成订单
+// Complete Order is the only button that creates an order and starts payment.
 async function completeOrder() {
-  if (!selectedPayment.value) {
-    errorMessage.value = t('checkout.pleaseSelectPayment')
-    showError.value = true
-    return
-  }
-  
-  if (!deviceCompatible.value) {
-    errorMessage.value = t('checkout.pleaseConfirmDevice')
-    showError.value = true
-    return
-  }
-  // 防止重复提交
-  if (submitting.value) {
-    return
-  }
-
+  if (submitting.value || uncertainOrderState.value) return
+  paymentTrace.value = []
+  failureCode.value = ''
+  showError.value = false
+  setPaymentStage('VALIDATE', '已收到购买点击，正在检查付款方式和设备确认')
   submitting.value = true
-
   try {
-    // 获取套餐ID
-    const operator = props.productData.operator || {}
-    const packages = Array.isArray(operator.packages) ? operator.packages : []
-    const selectedId = String(props.productData.id || '')
-    const packageInfo = packages.find(p =>
-      String(p.id || '') === selectedId || String(p.package_id || '') === selectedId
-    )
-    if (!packageInfo) {
-      errorMessage.value = t('checkout.orderCreateFailed') || '无法找到所选套餐，请返回后重新选择'
-      showError.value = true
-      return
+    if (!selectedPayment.value) throw checkoutFailure('PAYMENT_NOT_SELECTED', t('checkout.pleaseSelectPayment'))
+    if (!deviceCompatible.value) throw checkoutFailure('DEVICE_NOT_CONFIRMED', t('checkout.pleaseConfirmDevice'))
+    const userInfo = getUserInfo()
+    if (!checkLoginStatus() || !userInfo?.id) throw checkoutFailure('LOGIN_REQUIRED', '登录信息已失效，请重新登录后再购买')
+    // H5 has no UniApp native payment provider. Fail visibly before creating any order.
+    if (['temp-payment', 'card-input'].includes(selectedPayment.value.method) &&
+        !isNativeStripePaymentAvailable() && typeof plus === 'undefined') {
+      throw checkoutFailure('BRIDGE_UNAVAILABLE', '未检测到 Android 原生 Stripe 付款接口（JoyePayment）。请确认重新编译并安装的是最新轻量版工程，而不是仅刷新网页。')
     }
-    const packageId = packageInfo.package_id || packageInfo.id || props.productData.id
+    const packages = props.productData.operator?.packages || []
+    const selectedId = String(props.productData.id ?? '')
+    const packageInfo = Array.isArray(packages) && selectedId ? packages.find(p =>
+      (p.id != null && String(p.id) === selectedId) ||
+      (p.package_id != null && String(p.package_id) === selectedId)
+    ) : null
+    if (!packageInfo) throw checkoutFailure('PACKAGE_NOT_FOUND', '无法找到所选套餐，请返回后重新选择')
+    const packageId = packageInfo.package_id || packageInfo.id
     const packageType = packageInfo.type || props.productData.type || 'sim'
-
-    // 构建订单数据
-    // 从localstorage中获取用户信息
-    let userInfo = getUserInfo()
-
-    if(packageType === 'sim'){
-      const requestData = {
-        userId: userInfo.id, // 这里应该从用户状态中获取实际的用户ID
-        packageId: packageId,
-        quantity: 1,
-        description: `${packageInfo.title}`
-      }
-      if(props.productData.orderId){
-        requestData.orderId = props.productData.orderId
-      }
-      // 调用创建订单API
-      const response = await createOrder(requestData)
-
-      if (response && response.success !== false) {
-        console.log('订单创建成功:', response)
-        const { id, price} = response.data;
-        
-        // 创建订单后进入 Stripe 或已保存银行卡支付流程
-        await handlePayment(id, userInfo, packageType, packageId, packageInfo.title, price)
-
-        // 直接设置订单数据并跳转到订单完成页面
-        // orderData.value = {
-        //   email: userInfo.email,
-        //   result: response.data
-        // }
-        // if(response.data.sims.length > 0){
-        //   let simUsage = await getSimUsage(response.data.sims[0].iccid)
-        //   if(simUsage.success && simUsage.data){
-        //     orderData.value.result.simUsage = simUsage.data.data;
-        //   }
-        // }else{
-        //   orderData.value.result.simUsage = {};
-        // }
-        
-        // // 显示订单完成页面
-        // showOrderCompleted.value = true
-        
-        // // 触发订单完成事件（可选，用于父组件监听）
-        // emit('order-completed', {
-        //   product: props.productData,
-        //   payment: selectedPayment.value,
-        //   orderData: response.data
-        // })
-      } else {
-        // API返回失败
-        errorMessage.value = response?.message || t('checkout.orderCreateFailed')
-        showError.value = true
-      }
-    }else if(packageType === 'topup'){
-      let { iccid, esimPackage } = props.productData
-      if(!iccid && esimPackage){
-        iccid = esimPackage.sims[0].iccid
-      }
-      const requestData = {
-        userId: userInfo.id,
-        packageId: packageId,
-        iccid: iccid, 
-        description: packageInfo.title
-      }
-      if(props.productData.orderId){
-        requestData.topupId = props.productData.orderId
-      }
-      const response = await createTopupOrder(requestData)
-      if (response && response.success !== false) {
-        console.log('充值订单创建成功:', response)
-        const { id ,price} = response.data;
-        
-        // 调用支付流程
-        await handlePayment(id, userInfo, packageType, packageId, packageInfo.title, price)
-      } else {
-        errorMessage.value = response?.message || t('checkout.orderCreateFailed')
-        showError.value = true
-      }
+    if (!['sim', 'topup'].includes(packageType)) throw checkoutFailure('UNSUPPORTED_PACKAGE_TYPE', `不支持的套餐类型：${packageType}`)
+    setPaymentStage('CREATE_ORDER', '正在创建订单（不会自动重试）')
+    // Give the WebView a chance to render before the synchronous Android API bridge call.
+    await new Promise(resolve => setTimeout(resolve, 50))
+    let response
+    if (packageType === 'sim') {
+      response = await awaitCheckoutStep(createOrder({
+        userId: userInfo.id, packageId, quantity: 1, description: packageInfo.title,
+        ...(props.productData.orderId ? { orderId: props.productData.orderId } : {})
+      }), '创建订单')
+    } else {
+      const iccid = props.productData.iccid || props.productData.esimPackage?.sims?.[0]?.iccid
+      if (!iccid) throw checkoutFailure('TOPUP_ICCID_MISSING', '充值订单缺少 eSIM 的 ICCID，请返回重新选择')
+      response = await awaitCheckoutStep(createTopupOrder({
+        userId: userInfo.id, packageId, iccid, description: packageInfo.title,
+        ...(props.productData.orderId ? { topupId: props.productData.orderId } : {})
+      }), '创建充值订单')
     }
+    const order = unwrapCheckoutResponse(response, '创建订单失败：后台未返回有效订单数据')
+    if (!order.id) throw checkoutFailure('ORDER_ID_MISSING', '后台回应缺少订单 ID，无法开始付款。请先检查订单列表，不要重复购买。')
+    if (!Number.isFinite(Number(order.price)) || Number(order.price) <= 0) {
+      throw checkoutFailure('ORDER_AMOUNT_INVALID', '后台返回的订单金额无效，请先检查订单状态')
+    }
+    await handlePayment(order.id, userInfo, packageType, packageId, packageInfo.title, order.price)
   } catch (error) {
-    console.error('创建订单失败:', error)
-    errorMessage.value = t('checkout.orderCreateError') || '创建订单失败，请重试'
-    showError.value = true
+    capturePaymentError(error)
   } finally {
     submitting.value = false
+    if (!showError.value && !showOrderCompleted.value) {
+      paymentStageText.value = '付款未完成，请查看提示后再继续'
+    }
   }
 }
 
@@ -520,24 +509,15 @@ function startPay(productId, productIds = []) {
 }
 
 async function handlePayment(orderId, userInfo, type, packageId, description, price) {
-  try {
-    // 根据选择的支付方式进行不同的处理
-    if (selectedPayment.value.method === 'applepay') {
-      // 苹果支付流程
-      await handleApplePayment(orderId, userInfo, type, packageId, description, price)
-    } else if (selectedPayment.value.method === 'saved-card') {
-      // 使用已保存银行卡支付流程
-      await handleSavedCardPayment(orderId, userInfo, type, packageId, description)
-    } else if (selectedPayment.value.method === 'temp-payment' || selectedPayment.value.method === 'card-input') {
-      // 临时支付流程（原有逻辑）
-      await handleStripePayment(orderId, userInfo, type, packageId, description, price)
-    } else {
-      throw new Error('不支持的支付方式')
-    }
-  } catch (error) {
-    console.error('支付流程失败:', error)
-    errorMessage.value = error.message || t('checkout.paymentFailed') || '支付失败，请重试'
-    showError.value = true
+  if (selectedPayment.value.method === 'applepay') {
+    setPaymentStage('APPLE_PAYMENT', '正在打开 Apple 支付')
+    await handleApplePayment(orderId, userInfo, type, packageId, description, price)
+  } else if (selectedPayment.value.method === 'saved-card') {
+    await handleSavedCardPayment(orderId, userInfo, type, packageId, description)
+  } else if (['temp-payment', 'card-input'].includes(selectedPayment.value.method)) {
+    await handleStripePayment(orderId, userInfo, type, packageId, description, price)
+  } else {
+    throw checkoutFailure('UNSUPPORTED_PAYMENT_METHOD', `不支持的付款方式：${selectedPayment.value.method}`)
   }
 }
 
@@ -573,7 +553,8 @@ async function handleApplePayment(orderId, userInfo, type, packageId, descriptio
       showError.value = true
     }
   } catch (error) {
-    console.error('苹果支付流程失败:', error);
+    capturePaymentError(error)
+    return
     
     // 根据错误类型显示不同的错误信息
     if (error.message === 'Apple IAP provider not found') {
@@ -588,167 +569,73 @@ async function handleApplePayment(orderId, userInfo, type, packageId, descriptio
   }
 }
 
-// 处理已保存银行卡支付
-async function handleSavedCardPayment(orderId, userInfo, type, packageId, description) {
-  try {
-    // 使用新的payWithSavedCard接口，自动完成支付和履约
-    const paymentResult = await payWithSavedCard(
-      selectedPayment.value.id, // bankCardId
-      orderId, // orderId
-      type // orderType
-    )
-    
-    if (paymentResult && paymentResult.success !== false) {
-      await handlePaymentSuccess(paymentResult.data.fulfillResult, userInfo, type)
-    } else {
-      errorMessage.value = paymentResult?.message || t('checkout.paymentFailed') || '支付失败'
-      showError.value = true
-    }
-  } catch (error) {
-    console.error('已保存银行卡支付流程失败:', error)
-    errorMessage.value = error.message || '支付失败，请重试'
-    showError.value = true
-  }
+// Saved-card payments retain the existing backend flow, with explicit diagnostics.
+async function handleSavedCardPayment(orderId, userInfo, type) {
+  setPaymentStage('SAVED_CARD_PAYMENT', '正在处理已保存银行卡付款')
+  const response = await awaitCheckoutStep(payWithSavedCard(selectedPayment.value.id, orderId, type), '已保存银行卡付款')
+  const result = unwrapCheckoutResponse(response, '已保存银行卡付款失败')
+  if (!result.fulfillResult) throw checkoutFailure('FULFILL_RESULT_MISSING', '后台未返回履约结果，请先检查订单状态')
+  setPaymentStage('FULFILL_ORDER', '正在更新订单信息')
+  await handlePaymentSuccess(result.fulfillResult, userInfo, type)
 }
 
-// 处理Stripe银行卡支付
+// Backend-generated keys/client secrets only; never expose them in diagnostics.
 async function handleStripePayment(orderId, userInfo, type, packageId, description, price) {
-  try {
-    // 创建支付订单获取PaymentIntent
-    const paymentData = {
-      // amount: parseFloat(props.productData.price),
-      amount: parseFloat(price),
-      currency: 'USD',
-      description: description,
-      bankCardId: selectedPayment.value.id, // 银行卡ID
-      userId: userInfo.id,
-      metadata: {
-        order_id: orderId,
-        package_id: packageId,
-        type: type
-      }
-    }
-    
-    const paymentOrder = await createPaymentOrder(paymentData)
-    
-    if (paymentOrder && paymentOrder.success !== false) {
-      // 构建Stripe支付订单信息
-      let data = paymentOrder.data
-      const orderInfo = {
-        customer: data.customer || '', // Stripe的Customer对象
-        ephemeralKey: data.ephemeralKey || '', // Stripe的Customer Ephemeral Key
-        isAllowDelay: data.isAllowDelay || false, // 是否支持延迟支付
-        merchantName: data.merchantName || 'eSIM Store', // 商户名称
-        paymentIntent: data.paymentIntent || '', // PaymentIntent的client_secret
-        publishKey: data.publishKey || '', // 公钥
-        billingDetails: data.billingDetails || {
-          name: userInfo.username || userInfo.firstName || '',
-          email: userInfo.email || '',
-          phone: userInfo.phone || '',
-          address: {
-            city: userInfo.city || '',
-            country: userInfo.country || 'CN',
-            line1: userInfo.address || '',
-            line2: '',
-            postalCode: userInfo.postalCode || '',
-            state: userInfo.state || ''
-          }
-        }
-      }
-      
-      console.log('Stripe支付订单信息:', orderInfo)
-      
-      // Android WebView 使用原生 Stripe PaymentSheet，卡号不会进入 WebView。
-      // 其他 UniApp 目标继续使用原有 provider 回退流程。
-      let paymentResult
-      if (isNativeStripePaymentAvailable()) {
-        const paymentIntentClientSecret = data.paymentIntent || data.paymentIntentClientSecret || ''
-        const paymentIntentId = data.paymentIntentId || String(paymentIntentClientSecret).split('_secret_')[0]
-        paymentResult = await presentNativeStripePayment({
-          requestId: `stripe-${orderId}-${Date.now()}`,
-          publishableKey: data.publishKey || data.publishableKey || '',
-          paymentIntentClientSecret,
-          merchantDisplayName: data.merchantName || 'JoyeSIM'
-        })
-        paymentResult.paymentIntentId = paymentIntentId
-      } else {
-        paymentResult = await requestStripePayment(orderInfo)
-      }
-      console.log('Stripe支付结果:', paymentResult)
-      
-      if (paymentResult && paymentResult.success) {
-        // 使用合并验证并履约订单接口（推荐使用）
-        console.log('开始验证并履约订单，paymentIntentId:', paymentResult.paymentIntentId, 'orderId:', orderId, 'orderType:', type);
-        const receiptVerify = await verifyMergedOrder(paymentResult.paymentIntentId, orderId, type);
-        
-        console.log('后端接口返回的receiptVerify：', receiptVerify);
-        
-        if (receiptVerify && receiptVerify.success) {
-          await handlePaymentSuccess(receiptVerify.data, userInfo, type)
-        } else {
-          errorMessage.value = receiptVerify?.message || t('checkout.paymentVerificationFailed')
-          showError.value = true
-        }
-      } else {
-        errorMessage.value = paymentResult?.message || t('checkout.paymentFailed')
-        showError.value = true
-      }
-    } else {
-      errorMessage.value = paymentOrder?.message || t('checkout.paymentFailed')
-      showError.value = true
-    }
-  } catch (error) {
-    console.error('Stripe支付流程失败:', error)
-    errorMessage.value = error.message || t('checkout.paymentFailed') || '支付失败，请重试'
-    showError.value = true
+  setPaymentStage('CREATE_PAYMENT_INTENT', '订单已创建，正在获取 Stripe 付款配置')
+  await new Promise(resolve => setTimeout(resolve, 50))
+  const response = await awaitCheckoutStep(createPaymentOrder({
+    amount: Number(price), currency: 'USD', description, userId: userInfo.id,
+    ...(selectedPayment.value.id ? { bankCardId: selectedPayment.value.id } : {}),
+    metadata: { order_id: orderId, package_id: packageId, type }
+  }), '获取 Stripe 付款配置')
+  const data = unwrapCheckoutResponse(response, '后台未返回 Stripe 付款配置')
+  const paymentIntentClientSecret = data.paymentIntent || data.paymentIntentClientSecret || ''
+  const publishableKey = data.publishKey || data.publishableKey || ''
+  if (!String(publishableKey).startsWith('pk_')) throw checkoutFailure('STRIPE_KEY_MISSING', '后台未返回有效的 Stripe publishable key（publishKey/publishableKey）')
+  if (!String(paymentIntentClientSecret).startsWith('pi_') || !String(paymentIntentClientSecret).includes('_secret_')) {
+    throw checkoutFailure('STRIPE_CLIENT_SECRET_MISSING', '后台未返回有效的 PaymentIntent client secret（paymentIntent/paymentIntentClientSecret）')
   }
-}
-
-// 检查是否支持Stripe支付
-function getStripeProvider() {
-  return new Promise((resolve) => {
-    uni.getProvider({
-      service: 'payment',
-      success: function(res) {
-        console.log('支付提供商:', res)
-        // 检查provider数组是否包含stripe
-        const hasStripe = res.provider && res.provider.includes('stripe')
-        resolve(hasStripe)
-      },
-      fail: function(err) {
-        console.error('获取支付提供商失败:', err)
-        resolve(false)
-      }
+  const paymentIntentId = String(paymentIntentClientSecret).split('_secret_')[0]
+  setPaymentStage('OPEN_PAYMENT_SHEET', '正在打开 Stripe 付款界面；关闭或失败会显示具体信息')
+  let paymentResult
+  if (isNativeStripePaymentAvailable()) {
+    paymentResult = await presentNativeStripePayment({
+      requestId: `stripe-${orderId}-${Date.now()}`,
+      publishableKey, paymentIntentClientSecret,
+      merchantDisplayName: data.merchantName || 'JoyeSIM',
+      onProgress: setPaymentStage
     })
-  })
+  } else if (typeof plus !== 'undefined') {
+    paymentResult = await requestStripePayment({
+      customer: data.customer || '', ephemeralKey: data.ephemeralKey || '',
+      paymentIntent: paymentIntentClientSecret, publishKey: publishableKey,
+      merchantName: data.merchantName || 'JoyeSIM', isAllowDelay: false
+    })
+  } else {
+    throw checkoutFailure('BRIDGE_UNAVAILABLE', 'Android 原生 Stripe 接口不可用，无法打开付款界面')
+  }
+  if (!paymentResult?.success) throw checkoutFailure(paymentResult?.canceled ? 'PAYMENT_CANCELED' : 'PAYMENT_SHEET_FAILED', paymentResult?.message || 'Stripe 付款界面未能完成付款')
+  setPaymentStage('VERIFY_PAYMENT', 'Stripe 已完成付款，正在由后台验证并履约')
+  await new Promise(resolve => setTimeout(resolve, 50))
+  const verified = await awaitCheckoutStep(verifyMergedOrder(paymentIntentId, orderId, type), '验证付款并履约')
+  const result = unwrapCheckoutResponse(verified, '付款验证失败，请先检查订单状态，不要重复付款')
+  setPaymentStage('FULFILL_ORDER', '正在更新订单信息')
+  await handlePaymentSuccess(result, userInfo, type)
 }
 
-// 发起Stripe支付
+// Only for other native UniApp builds. H5 never silently falls into this path.
 function requestStripePayment(orderInfo) {
-  return new Promise((resolve, reject) => {
+  return awaitCheckoutStep(new Promise((resolve, reject) => {
+    if (typeof uni.requestPayment !== 'function') {
+      reject(checkoutFailure('PROVIDER_UNAVAILABLE', '当前环境没有 UniApp 原生付款能力'))
+      return
+    }
     uni.requestPayment({
-      provider: 'stripe',
-      orderInfo: orderInfo,
-      success: function(res) {
-        // 从支付结果中提取PaymentIntent ID
-        const paymentIntentId = res.paymentIntentId || orderInfo.paymentIntent
-        resolve({
-          success: true,
-          paymentIntentId: paymentIntentId,
-          result: res
-        })
-      },
-      fail: function(err) {
-        // "errMsg": "requestPayment:fail 用户取消,https://ask.dcloud.net.cn/article/282","code": -2
-        console.error('Stripe支付失败:', err)
-        resolve({
-          success: false,
-          message: getPaymentErrorMessage(err),
-          error: err
-        })
-      }
+      provider: 'stripe', orderInfo,
+      success: () => resolve({ success: true }),
+      fail: (error) => reject(checkoutFailure(error.code || 'PROVIDER_FAILED', error.errMsg || getPaymentErrorMessage(error)))
     })
-  })
+  }), '等待付款结果', 10 * 60 * 1000)
 }
 
 // 根据错误码获取国际化的错误消息
@@ -890,6 +777,7 @@ async function handlePaymentSuccess(resultData, userInfo, type) {
       price: revenue
     }
     // 显示订单完成页面
+    setPaymentStage('COMPLETED', '付款与履约已完成')
     showOrderCompleted.value = true
 
     // 触发订单完成事件（可选，用于父组件监听）
@@ -900,8 +788,7 @@ async function handlePaymentSuccess(resultData, userInfo, type) {
     })
   } catch (error) {
     console.error('处理支付成功逻辑失败:', error)
-    errorMessage.value = t('checkout.orderProcessFailed') || '订单处理失败'
-    showError.value = true
+    capturePaymentError(error)
   }
 }
 
@@ -920,11 +807,11 @@ function handleOrderCompletedClose() {
   left: 0;
   top: 0;
   right: 0;
-  bottom: 0;
+  bottom: calc(var(--joyesim-tabbar-height, 60px) + env(safe-area-inset-bottom, 0px));
   width: 100vw;
-  height: 100dvh;
+  height: auto;
   background: rgba(0, 0, 0, 0.35);
-  z-index: 10001;
+  z-index: 20000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -932,8 +819,10 @@ function handleOrderCompletedClose() {
 
 .secure-checkout-full {
   width: 100vw;
-  height: 100dvh;
-  max-height: 100dvh;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
   box-sizing: border-box;
   background: #f5f5f5;
   display: flex;
@@ -941,10 +830,7 @@ function handleOrderCompletedClose() {
   position: relative;
   max-width: 100vw;
   margin: 0;
-  /* 为iPhone状态栏预留空间 */
-  padding-top: env(safe-area-inset-top, max(4vh, 2rem));
-  /* 确保在Android设备上也有适当的顶部间距 */
-  padding-top: max(env(safe-area-inset-top, max(4vh, 2rem)), max(4vh, 2rem));
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 // 加载效果
@@ -1053,10 +939,13 @@ function handleOrderCompletedClose() {
 
 // 主要内容
 .checkout-content {
-  flex: 1;
+  flex: 1 1 0;
+  min-height: 0;
+  height: 0;
   overflow-y: auto;
   box-sizing: border-box;
-  padding: max(2vh, 1rem) max(2vh, 1rem) calc(7rem + env(safe-area-inset-bottom, 0px));
+  padding: 0 1rem 1rem;
+  overscroll-behavior: contain;
 }
 
 .checkout-header {
@@ -1428,6 +1317,7 @@ function handleOrderCompletedClose() {
 .checkbox {
   width: 1.2rem;
   height: 1.2rem;
+  flex-shrink: 0;
   border: 2px solid #ddd;
   border-radius: 0.2rem;
   margin-top: 0.1rem;
@@ -1473,19 +1363,18 @@ function handleOrderCompletedClose() {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 20;
-  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
-  gap: 2rem;
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  gap: 0.75rem;
 }
 
 .amount-section {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .amount-label {
@@ -1512,7 +1401,11 @@ function handleOrderCompletedClose() {
   color: #fff;
   border: none;
   border-radius: 0.5rem;
-  padding: 0rem 1rem;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  line-height: 1.4;
+  min-height: 44px;
+  flex-shrink: 0;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -1578,19 +1471,74 @@ function handleOrderCompletedClose() {
 
 /* iOS设备优化 */
 @media screen and (-webkit-min-device-pixel-ratio: 2) {
-  .secure-checkout-full {
-    padding-top: max(env(safe-area-inset-top, max(4vh, 2rem)), max(4vh, 2rem));
-  }
-  
   .checkout-content {
     -webkit-overflow-scrolling: touch;
   }
 }
 
-/* Android设备优化 */
-@media screen and (-webkit-min-device-pixel-ratio: 1.5) {
-  .secure-checkout-full {
-    padding-top: max(env(safe-area-inset-top, max(4vh, 2rem)), max(4vh, 2rem));
-  }
+.checkout-diagnostic-status {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  background: #eee8f5;
+  color: #514063;
+  font-size: 11px;
+  line-height: 1.4;
+  word-break: break-word;
+  text { display: block; }
+}
+
+.checkout-error-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 2147483647;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.checkout-error-dialog {
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.checkout-error-title {
+  display: block;
+  flex-shrink: 0;
+  padding: 16px;
+  background: #ffebee;
+  color: #b71c1c;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.checkout-error-content {
+  padding: 16px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.checkout-error-message {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #333;
+  font: 13px/1.65 monospace;
+}
+
+.checkout-error-close {
+  flex-shrink: 0;
+  margin: 0 16px 16px;
+  color: white;
+  background: #764ba2;
+  border-radius: 8px;
 }
 </style>

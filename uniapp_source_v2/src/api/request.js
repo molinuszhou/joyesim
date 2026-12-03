@@ -1,6 +1,7 @@
 // axios工具类 - 统一处理HTTP请求
 import { getToken, logout } from './auth.js'
 import { getLocale, t } from '../utils/i18n.js'
+import { safeCheckoutMessage } from '../utils/checkout-diagnostics.js'
 
 // 基础配置
 const BASE_URL = 'https://www.joyelleasia.com/api'
@@ -106,6 +107,8 @@ const isAndroidAssetHost = () => typeof window !== 'undefined' && window.locatio
 
 const showApiDiagnostic = (title, detail) => {
   if (!isAndroidAssetHost() || typeof document === 'undefined') return
+  // Checkout owns a visible modal; an old fixed API panel must not cover its button.
+  if (document.querySelector('.secure-checkout-mask')) return
   const id = 'joyesim-api-diagnostic'
   let panel = document.getElementById(id)
   if (!panel) {
@@ -114,7 +117,7 @@ const showApiDiagnostic = (title, detail) => {
     panel.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;max-height:42vh;overflow:auto;margin:0;padding:12px;border-radius:10px;background:#3b1f4f;color:#fff;font:12px/1.45 monospace;white-space:pre-wrap;box-shadow:0 4px 16px rgba(0,0,0,.3)'
     document.body.appendChild(panel)
   }
-  panel.textContent = `${title}\n${detail}`
+  panel.textContent = safeCheckoutMessage(`${title}\n${detail}`)
 }
 
 const browserFetchRequest = async (url, method, data, headers) => {
@@ -151,14 +154,14 @@ const handleResponse = (response) => {
 }
 
 const handleError = (error) => {
-  console.error('请求错误:', error)
-  if (error && error.errMsg && error.errMsg.indexOf('timeout') !== -1) {
-    return { success: false, message: t('error.requestTimeout') }
+  const detail = safeCheckoutMessage(error?.errMsg || error?.message || error)
+  const timedOut = /timeout|timed out|超时/i.test(detail)
+  return {
+    success: false,
+    code: timedOut ? 'REQUEST_TIMEOUT' : 'NETWORK_ERROR',
+    message: timedOut ? `${t('error.requestTimeout')}。结果未确认，请先检查订单，不要重复购买。` : t('error.networkError'),
+    detail
   }
-  if (error && error.errMsg && error.errMsg.indexOf('fail') !== -1) {
-    return { success: false, message: t('error.networkConnectionFailed') }
-  }
-  return { success: false, message: t('error.networkError') }
 }
 
 const request = async (method, url, data = undefined, headers = {}, params = undefined) => {
