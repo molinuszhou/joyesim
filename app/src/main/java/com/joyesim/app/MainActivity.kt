@@ -65,6 +65,9 @@ class MainActivity : ComponentActivity() {
 
         assetLoader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            // UniApp H5 emits absolute /static/... URLs. Map them to the packaged assets as well
+            // as /assets/... so Lottie JSON, images and fonts work inside the local WebView.
+            .addPathHandler("/static/", WebViewAssetLoader.AssetsPathHandler(this))
             .build()
 
         ContextCompat.registerReceiver(

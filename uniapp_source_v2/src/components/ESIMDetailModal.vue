@@ -239,12 +239,18 @@
 
       <!-- 底部购买按钮 -->
       <view v-if="selectedTopupPlan" class="topup-modal-footer-fixed">
-        <view class="topup-footer-price-container">
-          <text v-if="selectedTopupPlan.discount_rate > 0" class="topup-footer-price">{{ formatTopupPrice(selectedTopupPlan.planData?.discounted_price || selectedTopupPlan.discounted_price) }}</text>
-          <text v-else class="topup-footer-price">{{ formatTopupPrice(selectedTopupPlan.planData?.price || selectedTopupPlan.price) }}</text>
+        <view class="topup-footer-summary">
+          <view class="topup-footer-price-container">
+            <text class="topup-footer-label">{{ t('order.price') }}</text>
+            <text class="topup-footer-price">{{ formatTopupPrice(getTopupFinalPrice(selectedTopupPlan)) }}</text>
+          </view>
+          <view v-if="selectedTopupPlan.discount_rate > 0" class="topup-footer-discount">
+            <text class="topup-footer-original">{{ formatTopupPriceWithoutUnit(selectedTopupPlan.price) }}</text>
+            <text class="topup-footer-discount-badge">{{ formatTopupDiscount(selectedTopupPlan.discount_rate) }}</text>
+          </view>
         </view>
         <button class="topup-footer-btn" @click="handleTopupBuyNow">{{ t('buyNow.purchase') }}</button>
-        </view>
+      </view>
       </view>
 
     <!-- 更多信息弹框 -->
@@ -844,6 +850,16 @@ const formatTopupPriceWithoutUnit = (price) => {
   return `$${parseFloat(price).toFixed(2)}`
 }
 
+const getTopupFinalPrice = (plan) => {
+  if (!plan) return 0
+  const discounted = plan.planData?.discounted_price || plan.discounted_price
+  if (discounted !== undefined && discounted !== null && discounted !== '') return discounted
+  const original = Number(plan.planData?.price ?? plan.price ?? 0)
+  const rawRate = Number(plan.discount_rate || 0)
+  const rate = rawRate > 1 ? rawRate / 100 : rawRate
+  return rate > 0 ? original * (1 - rate) : original
+}
+
 const formatTopupDiscount = (discountRate) => {
   if (!discountRate || discountRate <= 0) return ''
   const locale = getLocale()
@@ -1276,9 +1292,9 @@ onUnmounted(() => {
   contain: layout style paint;
 }
 
-// .modal-content.has-footer {
-//   padding-bottom: max(calc(2vh + 80rpx + env(safe-area-inset-bottom)), calc(16rpx + 80rpx + env(safe-area-inset-bottom)));
-// }
+.modal-content.has-footer {
+  padding-bottom: calc(150rpx + env(safe-area-inset-bottom, 0px));
+}
 
 .modal-header {
   display: flex;
@@ -1902,28 +1918,68 @@ onUnmounted(() => {
 }
 
 .topup-modal-footer-fixed {
-  background: #fff;
+  background: #f3f3f3;
   border-top: 1px solid #ddd;
-  padding: 0.5rem 1.5rem;
-  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 88rpx;
+  padding: 12rpx 24rpx calc(12rpx + env(safe-area-inset-bottom, 0px));
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: sticky;
+  position: fixed;
+  left: 0;
   bottom: 0;
-  z-index: 100;
+  z-index: 10010;
   box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.1);
 }
 
+.topup-footer-summary {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rpx;
+}
+
+.topup-footer-price-container {
+  display: flex;
+  align-items: baseline;
+  gap: 10rpx;
+}
+
+.topup-footer-label {
+  color: #666;
+  font-size: 22rpx;
+}
+
 .topup-footer-price {
-  font-size: max(1.1rem, 22rpx);
+  font-size: max(1.1rem, 28rpx);
   font-weight: 600;
-  color: #333;
+  color: #d81e06;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  flex-shrink: 0;
-  margin-right: auto;
+}
+
+.topup-footer-discount {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.topup-footer-original {
+  color: #888;
+  font-size: 20rpx;
+  text-decoration: line-through;
+}
+
+.topup-footer-discount-badge {
+  color: #d81e06;
+  background: #ffe5e5;
+  border-radius: 6rpx;
+  padding: 2rpx 8rpx;
+  font-size: 20rpx;
 }
 
 .topup-footer-btn {
@@ -1937,7 +1993,8 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: max(0.5rem, 10rpx);
-  min-width: max(6rem, 120rpx);
+  min-width: max(6rem, 150rpx);
+  min-height: 72rpx;
   justify-content: center;
   flex-shrink: 0;
   margin-right: 0;
