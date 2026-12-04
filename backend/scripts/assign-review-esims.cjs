@@ -659,7 +659,7 @@ async function fetchProviderInput(rawInput, env = process.env, fetchImpl = globa
     if (!response?.ok) {
       const status = response?.status || '未知';
       const hint = status === 401 ? '认证被拒绝：Token可能过期或错误，Client Secret不能当作Token；401不代表门户购卡。'
-        : status === 404 ? '未找到此卡：请核对供应商账户与API购卡来源；门户卡可能需要真实订单+SIM导出。'
+        : status === 404 ? '当前凭据和详情接口未找到完整ICCID；请用diagnose-review-airalo.cjs交叉核对SIM/订单列表及真实原订单，不要猜补卡号。'
         : status === 403 ? '访问权限被拒绝，请核对供应商账户权限。'
         : status === 429 ? '取卡接口限流，请稍后再试。' : '请核对供应商账户、接口与卡片来源。';
       fail('卡标记 ' + tag(iccid) + ' 的Airalo只读查询返回HTTP ' + status + '；' + hint + '未连接数据库，未输出响应或凭据。');
