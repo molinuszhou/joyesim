@@ -487,7 +487,7 @@ async function associate(conn, rawInput, options = {}, saveReport = async () => 
 }
 function parseArgs(args) {
   const options = { input: path.join(ROOT, '.tools/review-esims.json'), apply: false, allowTransfer: false, fetch: false };
-  const valued = { '--input': 'input', '--report': 'report', '--env-file': 'envFile', '--deps-dir': 'depsDir' };
+  const valued = { '--input': 'input', '--report': 'report', '--env-file': 'envFile', '--deps-dir': 'depsDir', '--airalo-config': 'airaloConfig' };
   const flags = { '--apply': 'apply', '--allow-transfer': 'allowTransfer', '--fetch': 'fetch', '--help': 'help', '--check-env': 'checkEnv' };
   const seen = new Set();
   for (let i = 0; i < args.length; i++) {
@@ -498,6 +498,7 @@ function parseArgs(args) {
     else fail('未知参数；请使用--help。');
   }
   assert(!(options.checkEnv && options.apply), '--check-env不得与--apply同时使用；预检不执行数据库操作。');
+  assert(!options.airaloConfig || options.fetch, '--airalo-config仅用于--fetch认证；不用于数据库配置。');
   return options;
 }
 function readableFile(filename, role, maxBytes = MAX_INPUT_BYTES) {
@@ -590,15 +591,63 @@ function dbOptions(env) {
   if (env.DB_SSL === 'true') options.ssl = { rejectUnauthorized: true };
   return options;
 }
+function airaloAuthOptions(env) {
+  const valid = value => typeof value === 'string' && value.length > 0 && value.length <= 4096 && !/[\r\n\0]/.test(value);
+  if (env.AIRALO_CLIENT_ID !== undefined || env.AIRALO_CLIENT_SECRET !== undefined) {
+    assert(valid(env.AIRALO_CLIENT_ID) && valid(env.AIRALO_CLIENT_SECRET),
+      '[AIRALO_AUTH_CONFIG] AIRALO_CLIENT_ID和AIRALO_CLIENT_SECRET须同时设置；不能只提供其中一个。');
+    return { clientId: env.AIRALO_CLIENT_ID, clientSecret: env.AIRALO_CLIENT_SECRET };
+  }
+  assert(valid(env.AIRALO_ACCESS_TOKEN),
+    '[AIRALO_AUTH_CONFIG] --fetch需要AIRALO_CLIENT_ID+AIRALO_CLIENT_SECRET、--airalo-config constant.js，或有效AIRALO_ACCESS_TOKEN；Client Secret不是Access Token。');
+  return { token: env.AIRALO_ACCESS_TOKEN };
+}
+function providerAuthEnv(options, dependency, env = process.env) {
+  if (!options.airaloConfig) { airaloAuthOptions(env); return env; }
+  const filename = readableFile(options.airaloConfig, 'AIRALO_AUTH_CONFIG', 1024 * 1024);
+  let config;
+  // 仅显式指定的可信纯常量模块，不导入airalo.js/SDK/database.js，DB配置仍来自原环境。
+  try { config = dependency.loader(filename); }
+  catch (_) { fail('[AIRALO_AUTH_CONFIG:LOAD_FAILED] 指定常量模块加载失败；须为可信纯配置模块，未输出原始错误或密钥。'); }
+  const selected = { ...env, AIRALO_CLIENT_ID: config?.AIRALO_CLIENT_ID, AIRALO_CLIENT_SECRET: config?.AIRALO_CLIENT_SECRET };
+  assert(typeof selected.AIRALO_CLIENT_ID === 'string' && typeof selected.AIRALO_CLIENT_SECRET === 'string',
+    '[AIRALO_AUTH_CONFIG] 常量模块须导出AIRALO_CLIENT_ID和AIRALO_CLIENT_SECRET。');
+  airaloAuthOptions(selected); return selected;
+}
+async function requestAiraloToken(env, fetchImpl = globalThis.fetch) {
+  const auth = airaloAuthOptions(env);
+  assert(typeof fetchImpl === 'function', '--fetch需要Node.js 18+的fetch能力。');
+  if (auth.token) return auth.token;
+  const body = new URLSearchParams({ client_id: auth.clientId, client_secret: auth.clientSecret, grant_type: 'client_credentials' });
+  let response;
+  try {
+    response = await fetchImpl('https://partners-api.airalo.com/v2/token', { method: 'POST', redirect: 'error',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString(), signal: AbortSignal.timeout(20000) });
+  } catch (_) { fail('[AIRALO_AUTH:NETWORK] 令牌认证请求失败或超时，未连接数据库；未输出客户端密钥或原始错误。'); }
+  if (!response?.ok) {
+    const status = response?.status || '未知';
+    const hint = status === 429 ? '认证接口限流，请稍后再试，不要连续重跑。' : '请核对生产环境Client ID和Client Secret是否匹配且有效。';
+    fail('[AIRALO_AUTH:HTTP_' + status + '] Airalo令牌认证失败；' + hint + '未连接数据库，未输出响应或密钥。');
+  }
+  let payload;
+  try {
+    const text = await response.text(); assert(Buffer.byteLength(text, 'utf8') <= MAX_INPUT_BYTES, '令牌响应过大。');
+    payload = JSON.parse(text);
+  } catch (_) { fail('[AIRALO_AUTH:INVALID_RESPONSE] 令牌响应不是有效JSON；未连接数据库，未输出响应正文。'); }
+  const data = payload?.data;
+  assert(plain(data) && typeof data.access_token === 'string' && data.access_token.length > 0 && data.access_token.length <= 4096
+    && !/[\r\n\0]/.test(data.access_token) && typeof data.token_type === 'string' && data.token_type.toLowerCase() === 'bearer',
+    '[AIRALO_AUTH:INVALID_RESPONSE] 缺少有效Bearer access_token；未连接数据库，未输出令牌。');
+  // 本次运行内存中复用一个Token，不写文件、不放入进程环境、JSON或报告。
+  return data.access_token;
+}
 // 官方 GET /v2/sims/{sim_iccid}?include=order,order.status；只支持通过API购买的卡。
-// Token仅来自显式环境变量，不导入业务SDK，不扫描其他卡，不下单、不激活。
+// 先用客户端凭据认证或使用明确提供的Token；不导入业务SDK，不下单、不激活。
 async function fetchProviderInput(rawInput, env = process.env, fetchImpl = globalThis.fetch) {
   const normalized = normalizeInput(rawInput);
   assert(!rawInput.provider || rawInput.provider.orders.length === 0, '--fetch与手工provider.orders导出请二选一。');
-  const token = env.AIRALO_ACCESS_TOKEN;
-  assert(typeof token === 'string' && token.length > 0 && token.length <= 4096 && !/[\r\n]/.test(token),
-    '--fetch须在私有环境设置AIRALO_ACCESS_TOKEN，不能将Token写入JSON或命令行。');
-  assert(typeof fetchImpl === 'function', '--fetch需要Node.js 18+的fetch能力。');
+  const token = await requestAiraloToken(env, fetchImpl);
   const orders = new Map();
   for (const iccid of normalized.iccids) {
     const url = 'https://partners-api.airalo.com/v2/sims/' + encodeURIComponent(iccid) + '?include=order%2Corder.status';
@@ -607,8 +656,14 @@ async function fetchProviderInput(rawInput, env = process.env, fetchImpl = globa
       response = await fetchImpl(url, { method: 'GET', redirect: 'error',
         headers: { Accept: 'application/json', Authorization: 'Bearer ' + token }, signal: AbortSignal.timeout(20000) });
     } catch (_) { fail('卡标记 ' + tag(iccid) + ' 的Airalo只读查询失败或超时，未连接数据库；请核对网络/Token或提供真实导出。'); }
-    assert(response?.ok, '卡标记 ' + tag(iccid) + ' 的Airalo只读查询返回HTTP ' + (response?.status || '未知')
-      + '；此接口只支持API购买的卡，门户卡可能需要真实导出，未连接数据库。');
+    if (!response?.ok) {
+      const status = response?.status || '未知';
+      const hint = status === 401 ? '认证被拒绝：Token可能过期或错误，Client Secret不能当作Token；401不代表门户购卡。'
+        : status === 404 ? '未找到此卡：请核对供应商账户与API购卡来源；门户卡可能需要真实订单+SIM导出。'
+        : status === 403 ? '访问权限被拒绝，请核对供应商账户权限。'
+        : status === 429 ? '取卡接口限流，请稍后再试。' : '请核对供应商账户、接口与卡片来源。';
+      fail('卡标记 ' + tag(iccid) + ' 的Airalo只读查询返回HTTP ' + status + '；' + hint + '未连接数据库，未输出响应或凭据。');
+    }
     let payload;
     try {
       const body = await response.text();
@@ -646,7 +701,7 @@ async function main(args = process.argv.slice(2)) {
   try {
   const options = parseArgs(args);
   if (options.help) {
-    console.log('用法：node backend/scripts/assign-review-esims.cjs [--input 私有JSON] [--env-file 私有环境文件] [--deps-dir 实际后端目录] [--report .tools/新报告.json] [--check-env] [--fetch] [--apply] [--allow-transfer]\n默认dry-run，仍须连接您明确指定的数据库；本脚本交付不代表生产已执行。\n清单支持10或11张，expectedCount须与iccids实际数量严格一致；删除清单项不会删除数据库卡片。\n--check-env只检查文件、环境变量是否设置及模块解析路径，不连接数据库、不请求Airalo、不生成报告。\n--deps-dir可指向After-end以复用该目录已有node_modules；不要混用两份后端副本。\n--fetch使用AIRALO_ACCESS_TOKEN只读查询本次白名单卡，仅支持通过API购买的卡；门户卡无法读取时须提供真实订单+SIM导出。\n--allow-transfer还须输入中逐卡approvedTransfers；不会修改旧订单、支付或充值归属。');
+    console.log('用法：node backend/scripts/assign-review-esims.cjs [--input 私有JSON] [--env-file 私有环境文件] [--deps-dir 实际后端目录] [--airalo-config 可信constant.js] [--report .tools/新报告.json] [--check-env] [--fetch] [--apply] [--allow-transfer]\n默认dry-run，仍须连接您明确指定的数据库；本脚本交付不代表生产已执行。\n清单支持10或11张，expectedCount须与iccids实际数量严格一致；删除清单项不会删除数据库卡片。\n--check-env只检查配置，不连接数据库、不认证Airalo、不生成报告。\n--deps-dir可指向After-end以复用已有node_modules。\n--airalo-config显式读取可信纯常量模块的AIRALO_CLIENT_ID和AIRALO_CLIENT_SECRET，不使用其DB_CONFIG。\n--fetch先POST /v2/token获取访问令牌（客户端凭据模式），然后仅GET本次白名单卡；Token只在本次内存复用，不下单。没有客户端凭据时仍支持有效AIRALO_ACCESS_TOKEN。\n401是认证失败，不证明门户购卡；404需核对账户和购卡来源。\n--allow-transfer仍须逐卡approvedTransfers，不修改旧订单、支付或充值归属。');
     return;
   }
   stage = 'NODE_VERSION';
@@ -668,8 +723,8 @@ async function main(args = process.argv.slice(2)) {
   }
   stage = 'DB_CONFIG';
   const connectionOptions = dbOptions(process.env);
-  if (options.fetch) assert(typeof process.env.AIRALO_ACCESS_TOKEN === 'string' && process.env.AIRALO_ACCESS_TOKEN.length > 0,
-    '--fetch需要AIRALO_ACCESS_TOKEN；未显示令牌值。');
+  let authEnv = process.env;
+  if (options.fetch) { stage = 'AIRALO_AUTH_CONFIG'; authEnv = providerAuthEnv(options, dependency); }
   if (options.checkEnv) {
     console.log('启动预检通过：没有连接数据库、请求Airalo或执行关联。');
     console.log('工作目录：' + process.cwd());
@@ -679,6 +734,7 @@ async function main(args = process.argv.slice(2)) {
     console.log('mysql2：' + mysqlPath);
     if (dotenvPath) console.log('dotenv：' + dotenvPath);
     console.log('DB_HOST / DB_PORT / DB_USER / DB_PASSWORD / DB_NAME：已设置（未显示值）');
+    if (options.fetch) console.log('Airalo认证：' + (airaloAuthOptions(authEnv).clientId ? 'Client ID + Client Secret（运行时换取Token）' : '显式Access Token') + '；未显示凭据值。');
     return;
   }
   stage = 'REPORT_PATH';
@@ -687,7 +743,7 @@ async function main(args = process.argv.slice(2)) {
   stage = 'DEPENDENCY';
   const mysql = loadDependency(dependency, 'mysql2/promise');
   stage = 'AIRALO_FETCH';
-  if (options.fetch) input = await fetchProviderInput(input);
+  if (options.fetch) input = await fetchProviderInput(input, authEnv);
   let conn;
   try {
     stage = 'DB_CONNECT';
@@ -700,7 +756,7 @@ async function main(args = process.argv.slice(2)) {
 }
 module.exports = { normalizeInput, cleanSim, copyOrder, preflight, validateValues, associate, parseArgs,
   readInput, reportWriter, dbOptions, fetchProviderInput, main, readableFile, dependencyRequire, dependencyPath, loadDependency,
-  diagnosticMessage, ReviewError, SIM_FIELDS, ORDER_COPY, REQUIRED, tag };
+  diagnosticMessage, airaloAuthOptions, providerAuthEnv, requestAiraloToken, ReviewError, SIM_FIELDS, ORDER_COPY, REQUIRED, tag };
 if (require.main === module) main().catch(error => {
   console.error(error instanceof ReviewError ? error.message : diagnosticMessage(error));
   process.exitCode = 1;

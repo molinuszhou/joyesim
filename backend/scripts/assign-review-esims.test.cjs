@@ -517,3 +517,88 @@ test('10卡最后一张缺少真实导出或最后写入失败，不留下部分
   await assert.rejects(associate(failed, tenInput(true), { apply: true }), /ER_TEST/);
   assert.deepEqual(failed.sims, [kept]); assert.deepEqual(failed.orders, [old]); assert.equal(failed.commits, 0);
 });
+
+const FAKE_AUTH = { AIRALO_CLIENT_ID: 'offline-client-id', AIRALO_CLIENT_SECRET: 'offline-secret-&=+#' };
+test('客户端凭据用官方URL编码POST换取Bearer Token，不把Client Secret当Token', async () => {
+  const { requestAiraloToken } = require('./assign-review-esims.cjs'); let calls = 0;
+  const token = await requestAiraloToken(FAKE_AUTH, async (url, options) => {
+    calls++; assert.equal(url, 'https://partners-api.airalo.com/v2/token'); assert.equal(options.method, 'POST');
+    assert.equal(options.redirect, 'error'); assert.equal(options.headers['Content-Type'], 'application/x-www-form-urlencoded');
+    const form = new URLSearchParams(options.body);
+    assert.equal(form.get('client_id'), FAKE_AUTH.AIRALO_CLIENT_ID); assert.equal(form.get('client_secret'), FAKE_AUTH.AIRALO_CLIENT_SECRET);
+    assert.equal(form.get('grant_type'), 'client_credentials'); assert(!options.headers.Authorization);
+    return { ok: true, text: async () => JSON.stringify({ data: { access_token: 'offline-issued-token', token_type: 'Bearer', expires_in: 86400 } }) };
+  });
+  assert.equal(token, 'offline-issued-token'); assert.equal(calls, 1);
+});
+test('单个客户端凭据拒绝，不请求网络；无客户端凭据时仍可使用显式Token', async () => {
+  const { requestAiraloToken } = require('./assign-review-esims.cjs'); let calls = 0;
+  const fetch = async () => { calls++; throw new Error('MUST_NOT_FETCH'); };
+  for (const env of [{ AIRALO_CLIENT_ID: 'only-id' }, { AIRALO_CLIENT_SECRET: 'only-secret' }]) {
+    await assert.rejects(requestAiraloToken(env, fetch), /同时设置/);
+  }
+  assert.equal(await requestAiraloToken({ AIRALO_ACCESS_TOKEN: 'offline-manual-token' }, fetch), 'offline-manual-token');
+  assert.equal(calls, 0);
+});
+test('认证401/422/429、网络错误或无效响应停止，错误不泄漏Client Secret或响应正文', async () => {
+  const { requestAiraloToken, fetchProviderInput } = require('./assign-review-esims.cjs');
+  for (const status of [401, 422, 429]) {
+    await assert.rejects(requestAiraloToken(FAKE_AUTH, async () => ({ ok: false, status, text: async () => { throw new Error('MUST_NOT_READ_AUTH_ERROR'); } })),
+      error => error.message.includes('HTTP_' + status) && !error.message.includes(FAKE_AUTH.AIRALO_CLIENT_SECRET));
+  }
+  await assert.rejects(requestAiraloToken(FAKE_AUTH, async () => { throw new Error(FAKE_AUTH.AIRALO_CLIENT_SECRET); }), /AIRALO_AUTH:NETWORK/);
+  for (const payload of ['PRIVATE_INVALID_JSON', JSON.stringify({ data: { access_token: 'PRIVATE_TOKEN', token_type: 'wrong' } })]) {
+    await assert.rejects(requestAiraloToken(FAKE_AUTH, async () => ({ ok: true, text: async () => payload })),
+      error => /INVALID_RESPONSE/.test(error.message) && !error.message.includes('PRIVATE_'));
+  }
+  await assert.rejects(fetchProviderInput(tenInput(), { AIRALO_ACCESS_TOKEN: 'offline-token' }, async () => ({ ok: false, status: 401 })),
+    error => error.message.includes('401不代表门户购卡') && !error.message.includes('门户卡可能需要真实导出'));
+});
+test('显式constant.js只取两个Airalo字段，不采用其中DB_CONFIG或修改原环境', t => {
+  const { providerAuthEnv, dependencyRequire } = require('./assign-review-esims.cjs');
+  const fs = require('node:fs'), path = require('node:path'), f = startupFixture(t);
+  const config = path.join(f.root, 'constant.js');
+  fs.writeFileSync(config, 'module.exports={AIRALO_CLIENT_ID:"offline-config-id",AIRALO_CLIENT_SECRET:"offline-config-secret",DB_CONFIG:{user:"DO_NOT_USE_DB_CONFIG"},AIRALO_ACCESS_TOKEN:"DO_NOT_USE_CONFIG_TOKEN"};');
+  const env = { DB_USER: 'original-db-user', AIRALO_ACCESS_TOKEN: 'old-manual-token', AIRALO_CLIENT_ID: 'old-id', AIRALO_CLIENT_SECRET: 'old-secret' };
+  const selected = providerAuthEnv({ airaloConfig: config }, dependencyRequire(f.backend), env);
+  assert.equal(selected.AIRALO_CLIENT_ID, 'offline-config-id'); assert.equal(selected.AIRALO_CLIENT_SECRET, 'offline-config-secret');
+  assert.equal(selected.DB_USER, 'original-db-user'); assert(!selected.DB_CONFIG); assert.equal(env.AIRALO_CLIENT_ID, 'old-id');
+  assert.equal(parseArgs(['--fetch', '--airalo-config', config]).airaloConfig, config);
+  assert.throws(() => parseArgs(['--airalo-config', config]), /仅用于--fetch/);
+});
+test('配置预检可读可信常量但不认证、不加载mysql驱动、不显示配置值', async t => {
+  const { main } = require('./assign-review-esims.cjs'); const fs = require('node:fs'), path = require('node:path'), f = startupFixture(t);
+  const config = path.join(f.root, 'constant.js'); fs.writeFileSync(config, 'module.exports={AIRALO_CLIENT_ID:"PRIVATE_CLIENT_ID",AIRALO_CLIENT_SECRET:"PRIVATE_CLIENT_SECRET"};');
+  const log = console.log, fetch = globalThis.fetch, logs = [];
+  try {
+    console.log = message => logs.push(message); globalThis.fetch = async () => { throw new Error('CHECK_ENV_MUST_NOT_FETCH'); };
+    await withStartupEnv(() => main(['--check-env', '--fetch', '--airalo-config', config, '--input', f.json, '--env-file', f.env, '--deps-dir', f.backend]));
+  } finally { console.log = log; globalThis.fetch = fetch; }
+  assert(logs.join('\n').includes('Client ID + Client Secret'));
+  for (const secret of ['PRIVATE_CLIENT_ID', 'PRIVATE_CLIENT_SECRET', 'OFFLINE_SECRET_TOKEN']) assert(!logs.join('\n').includes(secret));
+});
+test('客户端模式一趟认证后10次GET复用Token，旧Token忽略且输出没有Token或Secret', async () => {
+  const { fetchProviderInput } = require('./assign-review-esims.cjs'); let authCalls = 0, simCalls = 0;
+  const enriched = await fetchProviderInput(tenInput(), { ...FAKE_AUTH, AIRALO_ACCESS_TOKEN: 'old-wrong-token' }, async (url, options) => {
+    if (options.method === 'POST') { authCalls++; return { ok: true, text: async () => JSON.stringify({ data: { token_type: 'Bearer', access_token: 'offline-fresh-token' } }) }; }
+    assert.equal(options.method, 'GET'); assert.equal(options.headers.Authorization, 'Bearer offline-fresh-token'); simCalls++;
+    const iccid = decodeURIComponent(new URL(url).pathname.split('/').at(-1)); assert.notEqual(iccid, ICCIDS[0]);
+    const s = sim(ICCIDS.indexOf(iccid)); s.id = s.airalo_id;
+    return { ok: true, text: async () => JSON.stringify({ data: { ...s, order: { ...order(), id: 222 } } }) };
+  });
+  assert.equal(authCalls, 1); assert.equal(simCalls, 10); assert.equal(normalizeInput(enriched).exports.size, 10);
+  const text = JSON.stringify(enriched);
+  for (const secret of ['offline-fresh-token', 'old-wrong-token', FAKE_AUTH.AIRALO_CLIENT_SECRET]) assert(!text.includes(secret));
+});
+test('真实CLI令牌认证失败必须停在数据库连接之前', async t => {
+  const { main } = require('./assign-review-esims.cjs'); const fs = require('node:fs'), path = require('node:path');
+  const f = startupFixture(t, 'exports.createConnection=async()=>{throw new Error("DATABASE_MUST_NOT_CONNECT");};');
+  const config = path.join(f.root, 'constant.js'); fs.writeFileSync(config, 'module.exports={AIRALO_CLIENT_ID:"offline-id",AIRALO_CLIENT_SECRET:"offline-secret"};');
+  const fetch = globalThis.fetch; let calls = 0;
+  try {
+    globalThis.fetch = async (url, options) => { calls++; assert.equal(url, 'https://partners-api.airalo.com/v2/token'); assert.equal(options.method, 'POST'); return { ok: false, status: 401 }; };
+    await withStartupEnv(() => assert.rejects(main(['--fetch', '--airalo-config', config, '--input', f.json, '--env-file', f.env, '--deps-dir', f.backend]),
+      error => /AIRALO_AUTH:HTTP_401/.test(error.message) && !error.message.includes('DATABASE_MUST_NOT_CONNECT')));
+  } finally { globalThis.fetch = fetch; }
+  assert.equal(calls, 1);
+});

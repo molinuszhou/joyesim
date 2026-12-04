@@ -139,3 +139,15 @@ node backend/scripts/assign-review-esims.cjs --input .tools/review-esims.json --
 新10张清单通过--fetch或真实SIM+原订单导出补全资料；--fetch按清单只GET10次，不查询被排除卡，也不下单。先dry-run成功再--apply；无需--allow-transfer。用户9的卡和原订单保持原样。接口不支持门户购买卡时需真实导出，不可编造安装信息或重新购买替代。
 
 关联脚本回归现为44项，加上用户9工具5项、归属查询6项、清单准备3项，共58项离线测试通过。新增测试验证10卡数量一致、只读抓取范围、零写入预演、精确导入、幂等和最后一张异常时整批回滚，明确检查用户9原卡和订单不变。本助手没有直接连接生产服务器或执行导入。
+
+## 最新认证修复：Client ID + Client Secret先换取Token
+
+2026-12-04服务器--fetch返回401，用户指出constant.js有两项Airalo配置。后台确实使用AIRALO_CLIENT_ID和AIRALO_CLIENT_SECRET初始化SDK，而旧运维脚本只支持手动Token。两项客户端凭据必须先向官方POST /v2/token发送client_id、client_secret和grant_type=client_credentials换取data.access_token，再Bearer认证取卡；Client Secret不是Access Token。[5]
+
+最新版在--fetch时可追加 `--airalo-config "$PWD/After-end/src/config/constant.js"`，显式读取可信纯常量模块中的两个Airalo字段；不采纳其DB_CONFIG，不加载airalo.js/SDK/database.js，不输出密钥。也支持环境变量AIRALO_CLIENT_ID+AIRALO_CLIENT_SECRET；仅提供有效AIRALO_ACCESS_TOKEN的旧方式仍兼容。配置预检不进行认证。
+
+本节覆盖前文“--fetch只GET”和“仅支持AIRALO_ACCESS_TOKEN”的旧限制：客户端凭据模式先一次Token POST，再按清单10/11次GET。Token只在本次内存中复用，不落盘或写入报告。401只说明认证被拒绝，不证明门户购卡；404才提示核对供应商账户和购卡来源。认证失败不会连接数据库。详细命令见[10卡导入与认证说明](IMPORT_REMAINING_REVIEW_ESIMS.zh-CN.md)。
+
+最新关联脚本51项，加其他工具14项，共65项离线测试通过。没有直接连接用户Ubuntu或发送真实认证请求，生产导入仍未执行。
+
+[5]: https://developers.partners.airalo.com/request-access-token-11883021e0 "Airalo官方客户端凭据换取访问令牌"
