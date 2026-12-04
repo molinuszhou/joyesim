@@ -129,3 +129,13 @@ node backend/scripts/assign-review-esims.cjs --input .tools/review-esims.json --
 [2]: https://developers.partners.airalo.com/get-esims-list-11883027e0 "Airalo 官方 ICCID 与最终用户映射说明"
 [3]: https://dev.mysql.com/doc/refman/8.4/en/sql-prepared-statements.html "MySQL 允许预处理的 SQL 语句范围"
 [4]: https://raw.githubusercontent.com/sidorares/node-mysql2/master/lib/base/connection.js "mysql2 事务辅助方法使用 query 文本协议"
+
+## 最新要求：保留用户9的1张，只导入剩余10张
+
+2026-12-04 用户服务器的归属查询显示，原11卡中1张属于用户9，其余10张没有本地SIM记录。用户最新要求保留用户9的卡，只导入剩余10张给molinus。本节覆盖前文原11张全部关联的执行与验收要求；原11卡格式仍保持兼容。
+
+最新脚本支持expectedCount=10或11，必须与iccids实际数量严格一致。仅删除一项而保留expectedCount=11会被拒绝。推荐保留原JSON，使用prepare-review-esims-10.cjs按查询报告的卡标记生成新.tools/review-esims-10.json；不删除数据库卡片。详细步骤见[剩余10张导入说明](IMPORT_REMAINING_REVIEW_ESIMS.zh-CN.md)。
+
+新10张清单通过--fetch或真实SIM+原订单导出补全资料；--fetch按清单只GET10次，不查询被排除卡，也不下单。先dry-run成功再--apply；无需--allow-transfer。用户9的卡和原订单保持原样。接口不支持门户购买卡时需真实导出，不可编造安装信息或重新购买替代。
+
+关联脚本回归现为44项，加上用户9工具5项、归属查询6项、清单准备3项，共58项离线测试通过。新增测试验证10卡数量一致、只读抓取范围、零写入预演、精确导入、幂等和最后一张异常时整批回滚，明确检查用户9原卡和订单不变。本助手没有直接连接生产服务器或执行导入。

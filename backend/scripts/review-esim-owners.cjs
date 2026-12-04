@@ -59,7 +59,7 @@ function buildReport(input, rows) {
     completedUnarchivedCardCount: user.completedUnarchivedTags.size, cardTags: [...user.cardTags], orderIds: [...user.orderIds] }));
   return { version: 1, queriedAt: new Date().toISOString(), mode: 'read-only',
     statusEvidence: 'Not active仅为原截图声明；未查询供应商实时激活状态。',
-    countScope: '只统计这11张白名单卡，不代表用户的全部卡数。',
+    countScope: '只统计这' + input.expectedCount + '张白名单卡，不代表用户的全部卡数。',
     expectedCount: input.iccids.length, foundLocalCards: found, missingLocalCards: missing,
     brokenRelationCards: broken, duplicateLocalCards: duplicate,
     user9CardCountInList: owners.find(user => user.userId === '9')?.cardCountInList || 0,
@@ -94,7 +94,7 @@ function printReport(report) {
     用户状态: row.userStatus ?? '-', 订单状态: row.orderStatus ?? '-', 已归档: row.orderArchived ?? '-',
     结果: row.result === 'missing-local' ? '本地找不到' : labels[row.result], 本地记录数: card.localRowCount
   })));
-  console.log('逐卡归属（完整清单11张，含用户9；不显示完整ICCID或安装码）：'); console.table(cards);
+  console.log('逐卡归属（本次清单' + report.expectedCount + '张；不显示完整ICCID或安装码）：'); console.table(cards);
   console.log('用户汇总（仅清单内卡数，不是用户全部卡数）：');
   console.table(report.users.map(user => ({ 用户_ID: user.userId, 用户名: user.username || '-', 登录邮箱: user.loginEmail || '-',
     用户状态: user.userStatus ?? '-', 清单内卡数: user.cardCountInList, 已完成且未归档卡数: user.completedUnarchivedCardCount,
@@ -109,7 +109,7 @@ async function main(args = process.argv.slice(2)) {
   try {
     const options = parseArgs(args);
     if (options.help) {
-      console.log('用法：node After-end/scripts/review-esim-owners.cjs --deps-dir After-end --input .tools/review-esims.json --env-file .tools/review-db.env [--report .tools/新报告.json]\n只读查询全部11张卡的本地用户归属；不修改密码、不转移卡、不查询实时激活状态。'); return;
+      console.log('用法：node After-end/scripts/review-esim-owners.cjs --deps-dir After-end --input .tools/review-esims.json --env-file .tools/review-db.env [--report .tools/新报告.json]\n只读查询本次清单10或11张卡的本地用户归属；不修改密码、不转移卡、不查询实时激活状态。'); return;
     }
     stage = 'INPUT'; const input = readInput(options.input); normalizeInput(input);
     stage = 'DEPENDENCY'; const dependency = dependencyRequire(options.depsDir);

@@ -60,10 +60,11 @@ function date(value, label) {
 function normalizeInput(input) {
   exactKeys(input, ['version', 'targetUsername', 'expectedCount', 'screenshotStatus',
     'iccids', 'approvedTransfers', 'provider'], '输入');
-  assert(input.version === 1 && input.expectedCount === COUNT && input.targetUsername === TARGET,
-    '仅支持version=1、expectedCount=11、targetUsername=molinus。');
+  assert(input.version === 1 && [COUNT - 1, COUNT].includes(input.expectedCount) && input.targetUsername === TARGET,
+    '仅支持version=1、expectedCount=10或11、targetUsername=molinus。');
   assert(input.screenshotStatus === 'Not active', '必须保留截图状态声明 Not active（不是实时证明）。');
-  assert(Array.isArray(input.iccids) && input.iccids.length === COUNT, 'ICCID白名单必须恰好11项。');
+  assert(Array.isArray(input.iccids) && input.iccids.length === input.expectedCount,
+    'ICCID白名单数量须与expectedCount严格相同；排除1张后须同时将expectedCount改为10。');
   const seen = new Set();
   for (const value of input.iccids) {
     assert(typeof value === 'string' && /^\d{18,22}$/.test(value), 'ICCID必须为18至22位数字字符串。');
@@ -360,7 +361,7 @@ async function associate(conn, rawInput, options = {}, saveReport = async () => 
   let locked = false, transaction = false, committed = false, commitAttempted = false;
   let phase = 'LOCK';
   const report = { version: 1, timestamp: new Date().toISOString(), mode: options.apply ? 'apply' : 'dry-run',
-    state: 'preflight', targetUsername: TARGET, expectedCount: COUNT, cards: [],
+    state: 'preflight', targetUsername: TARGET, expectedCount: input.expectedCount, cards: [],
     warnings: ['Not active仅为截图快照，未查询实时状态。', '不激活、不下单、不充值、不迁移供应商账号、不创建支付。',
       '本报告不含安装码；它不是完整数据库备份。执行前需DBA做受保护备份。'] };
   try {
@@ -431,7 +432,7 @@ async function associate(conn, rawInput, options = {}, saveReport = async () => 
           : (Object.keys(changed).length ? 'enrich-existing-sim' : 'already-associated'),
         relatedRecords: relations, afterOrderId: source && !splitting ? String(source.id) : null });
     }
-    assert(plans.length === COUNT, '计划必须覆盖全部11张卡。');
+    assert(plans.length === input.expectedCount, '计划必须覆盖本次清单的全部' + input.expectedCount + '张卡。');
     report.state = 'validated-before-write';
     await saveReport(report); // 任何写入前，安全结构快照必须成功保存。
     if (!options.apply) {
@@ -460,7 +461,7 @@ async function associate(conn, rawInput, options = {}, saveReport = async () => 
       const verified = await rows(conn, `SELECT s.id FROM sims s JOIN orders o ON o.id = s.order_id
         WHERE s.iccid = ? AND o.user_id = ? AND o.status = ? AND o.is_archived = ? FOR UPDATE`,
       [iccid, target.id, 'completed', 0]);
-      assert(verified.length === 1, '写入后验证失败；全部11张卡事务回滚。');
+      assert(verified.length === 1, '写入后验证失败；本次清单全部卡片事务回滚。');
     }
     report.state = 'validated-before-commit'; await saveReport(report);
     phase = 'ASSOCIATION_COMMIT';
@@ -645,7 +646,7 @@ async function main(args = process.argv.slice(2)) {
   try {
   const options = parseArgs(args);
   if (options.help) {
-    console.log('用法：node backend/scripts/assign-review-esims.cjs [--input 私有JSON] [--env-file 私有环境文件] [--deps-dir 实际后端目录] [--report .tools/新报告.json] [--check-env] [--fetch] [--apply] [--allow-transfer]\n默认dry-run，仍须连接您明确指定的数据库；本脚本交付不代表生产已执行。\n--check-env只检查文件、环境变量是否设置及模块解析路径，不连接数据库、不请求Airalo、不生成报告。\n--deps-dir可指向After-end以复用该目录已有node_modules；不要混用两份后端副本。\n--fetch使用AIRALO_ACCESS_TOKEN只读查询白名单11张卡，仅支持通过API购买的卡；门户卡无法读取时须提供真实订单+SIM导出。\n--allow-transfer还须输入中逐卡approvedTransfers；不会修改旧订单、支付或充值归属。');
+    console.log('用法：node backend/scripts/assign-review-esims.cjs [--input 私有JSON] [--env-file 私有环境文件] [--deps-dir 实际后端目录] [--report .tools/新报告.json] [--check-env] [--fetch] [--apply] [--allow-transfer]\n默认dry-run，仍须连接您明确指定的数据库；本脚本交付不代表生产已执行。\n清单支持10或11张，expectedCount须与iccids实际数量严格一致；删除清单项不会删除数据库卡片。\n--check-env只检查文件、环境变量是否设置及模块解析路径，不连接数据库、不请求Airalo、不生成报告。\n--deps-dir可指向After-end以复用该目录已有node_modules；不要混用两份后端副本。\n--fetch使用AIRALO_ACCESS_TOKEN只读查询本次白名单卡，仅支持通过API购买的卡；门户卡无法读取时须提供真实订单+SIM导出。\n--allow-transfer还须输入中逐卡approvedTransfers；不会修改旧订单、支付或充值归属。');
     return;
   }
   stage = 'NODE_VERSION';
@@ -672,7 +673,7 @@ async function main(args = process.argv.slice(2)) {
   if (options.checkEnv) {
     console.log('启动预检通过：没有连接数据库、请求Airalo或执行关联。');
     console.log('工作目录：' + process.cwd());
-    console.log('输入文件：' + path.resolve(options.input) + '（11张字符串ICCID，未显示卡号）');
+    console.log('输入文件：' + path.resolve(options.input) + '（' + input.expectedCount + '张字符串ICCID，未显示卡号）');
     console.log('环境文件：' + (options.envFile || '仅当前进程环境') + '（未显示任何变量值）');
     console.log('依赖目录：' + dependency.directory);
     console.log('mysql2：' + mysqlPath);
@@ -693,7 +694,7 @@ async function main(args = process.argv.slice(2)) {
     conn = await mysql.createConnection(connectionOptions);
     stage = 'ASSOCIATION';
     const result = await associate(conn, input, { ...options, fetch: false }, save);
-    console.log((options.apply ? '已提交本地数据库关联事务' : 'dry-run完成：零数据库写入') + '；11张卡；报告：' + filename + '；状态：' + result.state);
+    console.log((options.apply ? '已提交本地数据库关联事务' : 'dry-run完成：零数据库写入') + '；' + result.expectedCount + '张卡；报告：' + filename + '；状态：' + result.state);
   } finally { if (conn) { try { await conn.end(); } catch (_) { /* 不让关闭连接的错误掩盖原诊断或已提交结果。 */ } } }
   } catch (error) { throw new ReviewError(diagnosticMessage(error, stage)); }
 }

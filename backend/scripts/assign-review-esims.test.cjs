@@ -469,3 +469,51 @@ test('真实CLI数据库连接失败保留DB_CONNECT阶段，不吞成通用错�
     await assert.rejects(main(['--input',f.json,'--env-file',f.env,'--deps-dir',f.backend]), error => /DB_CONNECT:ECONNREFUSED/.test(error.message) && !error.message.includes('PRIVATE_PASSWORD'));
   });
 });
+
+function tenInput(withProvider = false) {
+  const i = withProvider ? providerInput() : input();
+  i.iccids = i.iccids.slice(1); i.expectedCount = 10; return i;
+}
+test('支持显式10张清单，不允许只删ICCID而未同步expectedCount或其他卡数', () => {
+  assert.equal(normalizeInput(tenInput()).iccids.length, 10);
+  const wrong = input(); wrong.iccids.shift(); assert.throws(() => normalizeInput(wrong), /expectedCount/);
+  for (const count of [0, 9, 12, '10', undefined]) {
+    const i = tenInput(); i.expectedCount = count; assert.throws(() => normalizeInput(i));
+  }
+});
+test('10张fetch只GET剩余白名单，不请求被排除的卡，不重新下单', async () => {
+  const { fetchProviderInput } = require('./assign-review-esims.cjs'); const requested = [];
+  const enriched = await fetchProviderInput(tenInput(), { AIRALO_ACCESS_TOKEN: 'offline-token' }, async (url, options) => {
+    assert.equal(options.method, 'GET'); const iccid = decodeURIComponent(new URL(url).pathname.split('/').at(-1)); requested.push(iccid);
+    const index = ICCIDS.indexOf(iccid), s = sim(index); s.id = s.airalo_id;
+    return { ok: true, status: 200, text: async () => JSON.stringify({ data: { ...s, order: { ...order(), id: 222 } } }) };
+  });
+  assert.deepEqual(requested, ICCIDS.slice(1)); assert.equal(enriched.expectedCount, 10);
+  assert.equal(normalizeInput(enriched).exports.size, 10); assert(!requested.includes(ICCIDS[0]));
+});
+test('10卡导入dry-run零写入，报告为10张，不查询或改变用户9原卡', async () => {
+  const old = order({ user_id: 9 }), kept = sim(0), db = new MockConnection({ sims: [kept], orders: [old] });
+  const result = await associate(db, tenInput(true));
+  assert.equal(result.expectedCount, 10); assert.equal(result.cards.length, 10); assert.equal(db.writes, 0);
+  assert.deepEqual(db.sims, [kept]); assert.deepEqual(db.orders, [old]);
+  assert(!db.calls.some(c => c.params.includes(ICCIDS[0])));
+  assert(result.cards.every(c => c.action === 'import-to-complimentary-review-order'));
+});
+test('10卡apply只导入剩余10张给molinus，用户9的卡和订单原样保留，重跑幂等', async () => {
+  const old = order({ user_id: 9 }), kept = sim(0), db = new MockConnection({ sims: [kept], orders: [old] });
+  const result = await associate(db, tenInput(true), { apply: true });
+  assert.equal(result.expectedCount, 10); assert.equal(result.state, 'committed');
+  assert.equal(db.sims.length, 11); assert.equal(db.orders.length, 11);
+  assert.deepEqual(db.sims.find(s => s.iccid === ICCIDS[0]), kept); assert.deepEqual(db.orders[0], old);
+  assert(db.orders.slice(1).every(o => o.user_id === 7 && o.price === 0 && o.quantity === 1 && o.airalo_id === null));
+  assert(!db.calls.some(c => c.params.includes(ICCIDS[0])));
+  const before = db.writes; await associate(db, tenInput(true), { apply: true }); assert.equal(db.writes, before);
+});
+test('10卡最后一张缺少真实导出或最后写入失败，不留下部分导入，也不碰用户9原卡', async () => {
+  const old = order({ user_id: 9 }), kept = sim(0), i = tenInput(true); i.provider.orders[0].sims.pop();
+  const db = new MockConnection({ sims: [kept], orders: [old] });
+  await assert.rejects(associate(db, i, { apply: true }), /airalo_id/); assert.equal(db.writes, 0);
+  const failed = new MockConnection({ sims: [kept], orders: [old] }); failed.failureAtWrite = 20;
+  await assert.rejects(associate(failed, tenInput(true), { apply: true }), /ER_TEST/);
+  assert.deepEqual(failed.sims, [kept]); assert.deepEqual(failed.orders, [old]); assert.equal(failed.commits, 0);
+});
