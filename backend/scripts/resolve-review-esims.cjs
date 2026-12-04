@@ -125,7 +125,7 @@ async function resolve(raw, map, env, options = {}) {
 function privateOutputPath(output, input, candidateMap) {
   const filename = path.resolve(output); const parent = path.dirname(filename);
   ensure(filename !== path.resolve(input) && filename !== path.resolve(candidateMap), '禁止覆盖输入或候选映射。');
-  ensure(path.basename(parent) === '.tools' && fs.existsSync(parent) && !fs.lstatSync(parent).isSymbolicLink(), '输出须在已存在、非符号链接的私有.tools目录。');
+  ensure((path.basename(parent) === '.tools' || parent === path.resolve(__dirname)) && fs.existsSync(parent) && !fs.lstatSync(parent).isSymbolicLink(), '输出须在已有非符号链接的.tools目录或本工具所在scripts目录；含安装资料，勿公开或提交Git。');
   ensure(!fs.existsSync(filename), '输出文件已存在；不覆盖、不联网，请换新文件名。');
   return filename;
 }

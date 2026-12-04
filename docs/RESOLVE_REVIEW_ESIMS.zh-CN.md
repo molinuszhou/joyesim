@@ -4,9 +4,9 @@
 
 ## 放置工具文件
 
-工具包里的 `resolve-review-esims.cjs` 与 `assign-review-esims.cjs` 放到服务器 `~/workspace/After-end/scripts/`。`review-candidate-map-10.json` 放到 `~/workspace/.tools/`。这个映射仅由本次用户提供的10条诊断证据生成，含旧卡标记、新候选标记、19位长度、原订单ID及Client ID指纹，不包含完整ICCID、密钥或安装码。映射没有提交Git；只部署Git源码时，也要单独复制这份私有映射。
+按用户要求，工具包里的两个 `.cjs` 文件、`review-esims-10.json` 和 `review-candidate-map-10.json` 统一通过FTP上传到服务器 `~/workspace/After-end/scripts/`。本机也已将两份JSON复制到 `backend/scripts/`。候选映射仅来自本次10条诊断证据，含旧/新去敏标记、长度、原订单ID及Client ID指纹，不含密钥或安装码。原10卡JSON含完整旧号码，仅用于对照。两份JSON均不提交Git；只更新Git源码时仍需单独上传它们。
 
-保留原 `.tools/review-esims-10.json` 不动。不要手工补0，也不要改expectedCount。新工具需要Node.js 18+，复用已有可信constant.js，两项客户端凭据只用于认证，不使用其中DB_CONFIG，不加载业务SDK或数据库模块。
+保留原 `.tools/review-esims-10.json` 不动，scripts内的是副本。不要手工补0，也不要改expectedCount。新工具需要Node.js 18+，复用已有可信constant.js，两项客户端凭据只用于认证，不使用其中DB_CONFIG，不加载业务SDK或数据库模块。新修正JSON也可以输出到工具所在scripts目录，但不得将该目录作为公开静态目录；输出含真实安装资料，勿公开或提交Git。
 
 ## 从真实响应生成新私有JSON
 
@@ -14,9 +14,9 @@
 cd ~/workspace
 node After-end/scripts/resolve-review-esims.cjs \
   --deps-dir "$PWD/After-end" \
-  --input "$PWD/.tools/review-esims-10.json" \
-  --candidate-map "$PWD/.tools/review-candidate-map-10.json" \
-  --output "$PWD/.tools/review-esims-10-resolved.json" \
+  --input "$PWD/After-end/scripts/review-esims-10.json" \
+  --candidate-map "$PWD/After-end/scripts/review-candidate-map-10.json" \
+  --output "$PWD/After-end/scripts/review-esims-10-resolved.json" \
   --airalo-config "$PWD/After-end/src/config/constant.js"
 ```
 
@@ -35,7 +35,7 @@ node After-end/scripts/resolve-review-esims.cjs \
 ```sh
 node After-end/scripts/assign-review-esims.cjs \
   --deps-dir "$PWD/After-end" \
-  --input "$PWD/.tools/review-esims-10-resolved.json" \
+  --input "$PWD/After-end/scripts/review-esims-10-resolved.json" \
   --env-file "$PWD/.tools/review-db.env"
 ```
 

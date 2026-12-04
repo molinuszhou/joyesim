@@ -132,10 +132,12 @@ test('最后一张失败不创建输出文件，也不修改原JSON', async t =>
   assert.equal(fs.existsSync(f.output), false);
   assert.deepEqual(JSON.parse(fs.readFileSync(f.input, 'utf8')), f.raw);
 });
-test('拒绝覆盖文件及非.tools输出；CLI不接受apply/猜号开关', t => {
+test('允许本工具scripts同目录输出，拒绝覆盖及任意公开目录；CLI无apply/猜号开关', t => {
   const f = files(t);
   assert.throws(() => privateOutputPath(f.input, f.input, f.mapFile));
   assert.throws(() => privateOutputPath(path.join(f.root, 'public.json'), f.input, f.mapFile));
+  const scriptOutput = path.join(__dirname, 'test-resolved-not-created-' + Date.now() + '.json');
+  assert.equal(privateOutputPath(scriptOutput, f.input, f.mapFile), scriptOutput);
   fs.writeFileSync(f.output, 'KEEP'); assert.throws(() => privateOutputPath(f.output, f.input, f.mapFile));
   assert.equal(fs.readFileSync(f.output, 'utf8'), 'KEEP');
   assert.throws(() => parseArgs(['--apply'])); assert.throws(() => parseArgs(['--guess-iccid']));
